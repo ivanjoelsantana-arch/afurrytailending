@@ -18,7 +18,7 @@ const HeroSection = () =>
       <motion.img
         src={logo}
         alt="A Furry Tail Ending"
-        className="mx-auto h-40 md:h-56 w-auto mb-8 drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)]"
+        className="mx-auto h-40 md:h-56 w-auto mb-4"
         initial={{ opacity: 0, scale: 0.85 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
