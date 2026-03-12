@@ -1,41 +1,41 @@
 import { motion } from "framer-motion";
-import groomingImg from "@/assets/grooming-v2.jpg";
-import daycareImg from "@/assets/daycare-v2.jpg";
-import boardingImg from "@/assets/boarding-new.jpg";
+import groomingImg from "@/assets/grooming.jpg";
+import daycareImg from "@/assets/daycare.jpg";
+import boardingImg from "@/assets/boarding.jpg";
 
 const CTA_URL = "#check-availability";
 
 const services = [
-  {
-    image: groomingImg,
-    title: "Grooming",
-    description:
-      "Full-service spa treatments from bath & brush to breed-specific styling. Your pup leaves looking and feeling their absolute best.",
-  },
-  {
-    image: daycareImg,
-    title: "Daycare",
-    description:
-      "A full day of structured play, socialization, and enrichment activities supervised by our expert team of dog lovers.",
-  },
-  {
-    image: boardingImg,
-    title: "Boarding",
-    description:
-      "Overnight stays in cozy, home-like suites with evening cuddles, bedtime routines, and round-the-clock care.",
-  },
-];
+{
+  image: groomingImg,
+  title: "Grooming",
+  description:
+  "Full-service spa treatments from bath & brush to breed-specific styling. Your pup leaves looking and feeling their absolute best."
+},
+{
+  image: daycareImg,
+  title: "Daycare",
+  description:
+  "A full day of structured play, socialization, and enrichment activities supervised by our expert team of dog lovers."
+},
+{
+  image: boardingImg,
+  title: "Boarding",
+  description:
+  "Overnight stays in cozy, home-like suites with evening cuddles, bedtime routines, and round-the-clock care."
+}];
 
-const ServicesSection = () => (
-  <section id="services" className="py-24 md:py-32 bg-warm-gradient">
+
+const ServicesSection = () =>
+<section id="services" className="py-24 md:py-32 bg-warm-gradient">
     <div className="container mx-auto px-4">
       <motion.div
-        className="text-center max-w-3xl mx-auto mb-16"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.7 }}
-      >
+      className="text-center max-w-3xl mx-auto mb-16"
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.7 }}>
+      
         <p className="text-primary font-bold text-sm tracking-widest uppercase mb-3">Our Services</p>
         <h2 className="font-display text-3xl md:text-5xl text-foreground mb-6">
           Tailored Care for{" "}
@@ -48,37 +48,37 @@ const ServicesSection = () => (
       </motion.div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {services.map((s, i) => (
-          <motion.div
-            key={s.title}
-            className="bg-card rounded-2xl overflow-hidden shadow-card hover:shadow-warm transition-shadow duration-300 group"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.15, duration: 0.6 }}
-          >
+        {services.map((s, i) =>
+      <motion.div
+        key={s.title}
+        className="bg-card rounded-2xl overflow-hidden shadow-card hover:shadow-warm transition-shadow duration-300 group"
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ delay: i * 0.15, duration: 0.6 }}>
+        
             <div className="overflow-hidden">
               <img
-                src={s.image}
-                alt={s.title}
-                className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-700"
-              />
+            src={s.image}
+            alt={s.title}
+            className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-700 border-4" />
+          
             </div>
             <div className="p-8">
               <h3 className="font-display text-2xl text-foreground mb-3">{s.title}</h3>
               <p className="text-muted-foreground text-sm leading-relaxed mb-6">{s.description}</p>
               <a
-                href={CTA_URL}
-                className="text-primary font-bold text-sm tracking-wide hover:text-primary/80 transition-colors"
-              >
+            href={CTA_URL}
+            className="text-primary font-bold text-sm tracking-wide hover:text-primary/80 transition-colors">
+            
                 Book Now →
               </a>
             </div>
           </motion.div>
-        ))}
+      )}
       </div>
     </div>
-  </section>
-);
+  </section>;
+
 
 export default ServicesSection;
