@@ -16,13 +16,13 @@ const HeroSection = () =>
 
     {/* Logo — direct child, top-center, flat overlay */}
     <motion.img
-      src={logo}
-      alt="A Furry Tail Ending"
-      className="relative z-10 mx-auto h-40 md:h-56 w-auto mt-6"
-      initial={{ opacity: 0, scale: 0.85 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
-    />
+    src={logo}
+    alt="A Furry Tail Ending"
+    className="relative z-10 mx-auto h-40 md:h-56 w-auto mt-6 opacity-90"
+    initial={{ opacity: 0, scale: 0.85 }}
+    animate={{ opacity: 1, scale: 1 }}
+    transition={{ duration: 0.8, ease: "easeOut" }} />
+  
   
 
     {/* Headline + CTA centered in remaining space */}
