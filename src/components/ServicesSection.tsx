@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import groomingImg from "@/assets/grooming.jpg";
+import groomingImg from "@/assets/grooming-new.jpg";
 import daycareImg from "@/assets/daycare.jpg";
 import boardingImg from "@/assets/boarding.jpg";
 
