@@ -4,24 +4,24 @@ import { useEffect, useState, useCallback } from "react";
 
 const testimonials = [
   {
-    name: "Sarah & Cooper",
-    text: "We've tried every daycare in the area — nothing compares. Cooper sprints to the door every morning. The staff genuinely knows and loves him.",
+    name: "Carlie Giesbrecht",
+    text: "Jessie and her team are so positive and have a love and passion for what they do. I always feel welcome when bringing my pup there. We have had a few one on one training sessions with Jessie which has helped my dog’s anxiety immensely. Worth every second! They also sell good quality raw dog food 🐶",
   },
   {
-    name: "James & Bella",
-    text: "Bella came back from her grooming looking like a show dog. The attention to detail is incredible, and she was so calm and happy afterwards.",
+    name: "Kallie Heinrichs",
+    text: "LOVE jessie and her team! My pup always goes to her for nail trims and has had some fun at daycare, too! Jessie is extremely professional and extremely knowledgeable about all things dogs! Very grateful to have a local 1 stop shop for my pup!",
   },
   {
-    name: "Maria & Duke",
-    text: "Duke stayed for a full week of boarding and I didn't worry once. The daily photo updates and the cozy suites made all the difference.",
+    name: "Jessica Plett",
+    text: "Very happy with our experience with Jessie and her crew. We had our dog there for a Stay and Train earlier this year and we were so impressed with the results. We, the dog owners, also got trained in the process, which was extremely helpful! Highly recommend.",
   },
   {
-    name: "Emily & Rosie",
-    text: "Rosie used to be so anxious around other dogs. After just a few weeks of daycare here, she's a completely different pup — confident and social!",
+    name: "Wendy",
+    text: "Jessie and her staff ensure my little chihuahuas are safe every time time they go to daycare. Her calmness allows my dogs to have their nails trimmed with ease or anxiety for my dogs as well. Highly recommend!",
   },
   {
-    name: "Tom & Murphy",
-    text: "From the moment we walked in, we knew this was the place. The facility is spotless, the team is warm, and Murphy has never been happier.",
+    name: "Jordan Froese",
+    text: "Jessie is so good with my dog! Plus the grooming is always top notch! 100% recommend",
   },
 ];
 
