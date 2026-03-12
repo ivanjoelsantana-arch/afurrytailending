@@ -1,11 +1,11 @@
 import { motion } from "framer-motion";
 import heroImg from "@/assets/hero-dogs.jpg";
-import logo from "@/assets/logo.avif";
+import logo from "@/assets/logo-new.png";
 
 const CTA_URL = "#check-availability";
 
 const HeroSection = () =>
-<section className="relative min-h-screen flex items-center justify-center overflow-hidden py-[46px]">
+<section className="relative min-h-screen flex items-center justify-center overflow-hidden">
     {/* Background image */}
     <img
     src={heroImg}
@@ -16,12 +16,13 @@ const HeroSection = () =>
 
     <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
       <motion.img
-      src={logo}
-      alt="A Furry Tail Ending"
-      className="mx-auto h-40 md:h-56 w-auto mb-8 drop-shadow-2xl opacity-40 object-fill"
-      initial={{ opacity: 0, scale: 0.85 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.8, ease: "easeOut" }} />
+        src={logo}
+        alt="A Furry Tail Ending"
+        className="mx-auto h-40 md:h-56 w-auto mb-4"
+        initial={{ opacity: 0, scale: 0.85 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+      />
     
 
       <motion.p
