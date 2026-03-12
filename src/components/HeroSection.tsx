@@ -5,12 +5,12 @@ import logo from "@/assets/logo-new.png";
 const CTA_URL = "#check-availability";
 
 const HeroSection = () =>
-<section className="relative min-h-screen flex flex-col overflow-hidden mt-14">
+<section className="relative min-h-screen flex flex-col overflow-hidden my-[54px]">
     {/* Background image */}
     <img
     src={heroImg}
     alt="Happy dogs playing at A Furry Tail Ending"
-    className="absolute inset-0 w-full h-full object-cover object-[center_35%]" />
+    className="absolute inset-0 w-full h-full object-cover" />
 
     <div className="absolute inset-0 bg-hero-overlay" />
 
@@ -18,7 +18,7 @@ const HeroSection = () =>
     <motion.img
     src={logo}
     alt="A Furry Tail Ending"
-    className="relative z-10 mx-auto h-40 md:h-56 w-auto mt-4 opacity-60"
+    className="relative z-10 mx-auto h-40 md:h-56 w-auto mt-6 opacity-60"
     initial={{ opacity: 0, scale: 0.85 }}
     animate={{ opacity: 1, scale: 1 }}
     transition={{ duration: 0.8, ease: "easeOut" }} />
@@ -32,7 +32,7 @@ const HeroSection = () =>
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.4, duration: 0.7 }}>
-        Premium Dog Daycare · Boarding · Grooming
+        Premium Grooming · Dog Daycare · Boarding                    
       </motion.p>
 
       <motion.h1
