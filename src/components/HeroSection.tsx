@@ -5,12 +5,12 @@ import logo from "@/assets/logo-new.png";
 const CTA_URL = "#check-availability";
 
 const HeroSection = () =>
-<section className="relative min-h-screen flex flex-col overflow-hidden my-[54px]">
+<section className="relative min-h-screen flex flex-col overflow-hidden mt-14">
     {/* Background image */}
     <img
     src={heroImg}
     alt="Happy dogs playing at A Furry Tail Ending"
-    className="absolute inset-0 w-full h-full object-cover" />
+    className="absolute inset-0 w-full h-full object-cover object-[center_35%]" />
 
     <div className="absolute inset-0 bg-hero-overlay" />
 
