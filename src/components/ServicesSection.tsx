@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import groomingImg from "@/assets/grooming-v2.jpg";
-import daycareImg from "@/assets/daycare.jpg";
+import daycareImg from "@/assets/daycare-new.jpg";
 import boardingImg from "@/assets/boarding.jpg";
 
 const CTA_URL = "#check-availability";
