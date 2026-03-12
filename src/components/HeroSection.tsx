@@ -5,7 +5,7 @@ import logo from "@/assets/logo-new.png";
 const CTA_URL = "#check-availability";
 
 const HeroSection = () =>
-<section className="relative min-h-screen flex flex-col overflow-hidden my-[29px]">
+<section className="relative min-h-screen flex flex-col overflow-hidden my-[54px]">
     {/* Background image */}
     <img
     src={heroImg}
