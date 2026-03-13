@@ -89,11 +89,14 @@ const Services = () => (
                 </h2>
               </div>
               <p className="text-muted-foreground leading-relaxed mb-6">
-                The complete pampering experience. Your pup receives a luxurious
-                bath with premium shampoo &amp; conditioner, a thorough hand
-                blow-dry, and a custom haircut tailored to their breed and your
-                preferences. Includes ear cleaning, nail trim, and a finishing
-                spritz of cologne.
+                We believe grooming is an essential part of your dog’s health.
+                Your pet will receive a revitalizing treatment using
+                high-performance, natural shampoos and conditioners curated for
+                their skin’s unique needs. Our process includes a thorough ear
+                and nail refinement, professional hand drying, and a full-body
+                brush-out to revitalize their coat. The experience concludes
+                with a master-level haircut of your choosing, ensuring your pup
+                looks—and feels—their absolute best.
               </p>
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Clock className="w-4 h-4" />
@@ -128,10 +131,13 @@ const Services = () => (
                 </h2>
               </div>
               <p className="text-muted-foreground leading-relaxed mb-6">
-                Perfect for pups who don't need a full cut. A deep cleansing
-                bath with deshedding treatment, hand blow-dry, and a neat
-                tidy-up of the face, feet, and sanitary areas. Your dog leaves
-                fresh, clean, and looking sharp.
+                When your pup just needs a little extra love and grooming
+                maintenance, our 'Bath &amp; Tidy' is the ideal choice. We
+                pamper them with a gentle, deep-cleaning bath using our premium
+                natural shampoos, finished with a professional brush-out to
+                revitalize their coat. We round out the experience with a neat,
+                precise trim of the face, feet, and bum to ensure they stay
+                tidy, soft, and fresh from nose to tail.
               </p>
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Clock className="w-4 h-4" />
