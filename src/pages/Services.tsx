@@ -8,8 +8,8 @@ import {
   AccordionItem,
   AccordionTrigger } from
 "@/components/ui/accordion";
-import groomImg from "@/assets/services-groom.jpg";
-import bathImg from "@/assets/services-bath.jpg";
+import groomImg from "@/assets/services-groom-new.png";
+import bathImg from "@/assets/services-bath-new.png";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -60,7 +60,7 @@ const Services = () =>
     </section>
 
     {/* Main Services */}
-    <section className="py-20 md:py-[5px]">
+    <section className="py-20 md:py-28">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
           {/* Full Groom */}
@@ -266,44 +266,17 @@ const Services = () =>
                   <p className="font-normal">
                     We kindly ask for <strong className="text-foreground">at least 24 hours' notice</strong> for any
                     cancellations or rescheduling. Late cancellations or no-shows
-                    may be subject to a fee.
+                    may be subject to a fee, barring emergencies.
                   </p>
                   <p>
                     If we do not receive notice or insufficient notice, you will be charged 50% of your original appointment to cover our time before another appointment can be made.
-                  
-
-                </p>
+                  </p>
                   <p>
-                    If there are two no shows/insufficient cancellations, the missed appointment needs to be paid in full before another can be made. We will also ask to have a credit card kept on file.  
- 
-
- 
-
- 
- 
-
-
-
-
-
-
-
-
- 
-
-
-  
- 
-
-
-
-
-
-                  
-                
-                
-                
-                </p>
+                    If there are two no shows/insufficient cancellations, the missed appointment needs to be paid in full before another can be made. We will also ask to have a credit card kept on file.
+                  </p>
+                  <p>
+                    If you are more than 15 minutes late into your appointment time, we may have to reschedule your service and apply the above stipulations to your account.
+                  </p>
                 </div>
               </AccordionContent>
             </AccordionItem>
