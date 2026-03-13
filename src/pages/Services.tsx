@@ -9,7 +9,7 @@ import {
   AccordionTrigger } from
 "@/components/ui/accordion";
 import groomImg from "@/assets/services-groom.jpg";
-import bathImg from "@/assets/services-bath.jpg";
+import bathImg from "@/assets/services-bath-new.png";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
