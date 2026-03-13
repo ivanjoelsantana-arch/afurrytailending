@@ -64,7 +64,7 @@ const ServicesSection = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.15, duration: 0.6 }}
-                onClick={isGrooming ? () => navigate("/services") : undefined}
+                onClick={isGrooming ? () => { navigate("/services"); window.scrollTo(0, 0); } : undefined}
               >
                 <div className="overflow-hidden">
                   <img
