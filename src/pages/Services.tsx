@@ -89,11 +89,14 @@ const Services = () => (
                 </h2>
               </div>
               <p className="text-muted-foreground leading-relaxed mb-6">
-                The complete pampering experience. Your pup receives a luxurious
-                bath with premium shampoo &amp; conditioner, a thorough hand
-                blow-dry, and a custom haircut tailored to their breed and your
-                preferences. Includes ear cleaning, nail trim, and a finishing
-                spritz of cologne.
+                We believe grooming is an essential part of your dog’s health.
+                Your pet will receive a revitalizing treatment using
+                high-performance, natural shampoos and conditioners curated for
+                their skin’s unique needs. Our process includes a thorough ear
+                and nail refinement, professional hand drying, and a full-body
+                brush-out to revitalize their coat. The experience concludes
+                with a master-level haircut of your choosing, ensuring your pup
+                looks—and feels—their absolute best.
               </p>
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Clock className="w-4 h-4" />
