@@ -8,7 +8,7 @@ import {
   AccordionItem,
   AccordionTrigger } from
 "@/components/ui/accordion";
-import groomImg from "@/assets/services-groom.jpg";
+import groomImg from "@/assets/services-groom-new.png";
 import bathImg from "@/assets/services-bath-new.png";
 
 const fadeUp = {
