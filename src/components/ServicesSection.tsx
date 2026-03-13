@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 import groomingImg from "@/assets/grooming-v2.jpg";
 import daycareImg from "@/assets/daycare-v2.jpg";
 import boardingImg from "@/assets/boarding-new.jpg";
