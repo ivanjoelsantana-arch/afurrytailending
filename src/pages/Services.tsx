@@ -8,8 +8,8 @@ import {
   AccordionItem,
   AccordionTrigger } from
 "@/components/ui/accordion";
-import groomImg from "@/assets/services-groom-new.png";
-import bathImg from "@/assets/services-bath-new.png";
+import groomImg from "@/assets/services-groom.jpg";
+import bathImg from "@/assets/services-bath.jpg";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -30,7 +30,7 @@ const Services = () =>
     <Navbar />
 
     {/* Header */}
-    <section className="pt-28 pb-16 md:pt-36 md:pb-20 bg-warm-gradient">
+    <section className="pt-28 pb-16 md:pt-36 md:pb-20 bg-warm-gradient py-[68px]">
       <div className="container mx-auto px-4 text-center">
         <motion.p
         className="text-primary font-bold text-sm tracking-widest uppercase mb-3"
@@ -60,7 +60,7 @@ const Services = () =>
     </section>
 
     {/* Main Services */}
-    <section className="py-20 md:py-28">
+    <section className="md:py-[5px] py-[17px]">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
           {/* Full Groom */}
@@ -266,17 +266,44 @@ const Services = () =>
                   <p className="font-normal">
                     We kindly ask for <strong className="text-foreground">at least 24 hours' notice</strong> for any
                     cancellations or rescheduling. Late cancellations or no-shows
-                    may be subject to a fee, barring emergencies.
+                    may be subject to a fee.
                   </p>
                   <p>
                     If we do not receive notice or insufficient notice, you will be charged 50% of your original appointment to cover our time before another appointment can be made.
-                  </p>
+                  
+
+                </p>
                   <p>
-                    If there are two no shows/insufficient cancellations, the missed appointment needs to be paid in full before another can be made. We will also ask to have a credit card kept on file.
-                  </p>
-                  <p>
-                    If you are more than 15 minutes late into your appointment time, we may have to reschedule your service and apply the above stipulations to your account.
-                  </p>
+                    If there are two no shows/insufficient cancellations, the missed appointment needs to be paid in full before another can be made. We will also ask to have a credit card kept on file.  
+ 
+
+ 
+
+ 
+ 
+
+
+
+
+
+
+
+
+ 
+
+
+  
+ 
+
+
+
+
+
+                  
+                
+                
+                
+                </p>
                 </div>
               </AccordionContent>
             </AccordionItem>
