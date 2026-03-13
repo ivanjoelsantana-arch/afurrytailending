@@ -266,7 +266,7 @@ const Services = () =>
                   <p className="font-normal">
                     We kindly ask for <strong className="text-foreground">at least 24 hours' notice</strong> for any
                     cancellations or rescheduling. Late cancellations or no-shows
-                    may be subject to a fee.
+                    may be subject to a fee, barring emergencies.
                   </p>
                   <p>
                     If we do not receive notice or insufficient notice, you will be charged 50% of your original appointment to cover our time before another appointment can be made.
