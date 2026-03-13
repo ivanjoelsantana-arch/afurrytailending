@@ -187,7 +187,9 @@ const Services = () => (
             </h3>
           </div>
           <p className="text-muted-foreground leading-relaxed">
-            Need a quick spruce-up? We welcome walk-in nail trims and "pawdicures" every Tuesday between <strong className="text-foreground">9:00 AM and 5:00 PM</strong>. Prefer a different time? We are happy to accommodate! Please contact us to schedule a dedicated appointment for your pup on any other day of the week.
+            Need a quick spruce-up? We welcome walk-in nail trims and 'pawdicures' every Tuesday between <strong className="text-foreground">9:00 AM and 5:00 PM</strong>. &gt;
+            <br />
+            Prefer a different time? We are happy to accommodate! Please contact us to schedule a dedicated appointment for your pup on any other day of the week.
           </p>
         </motion.div>
 
