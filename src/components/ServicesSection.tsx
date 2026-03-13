@@ -27,59 +27,69 @@ const services = [
   },
 ];
 
-const ServicesSection = () => (
-  <section id="services" className="py-24 md:py-32 bg-warm-gradient">
-    <div className="container mx-auto px-4">
-      <motion.div
-        className="text-center max-w-3xl mx-auto mb-16"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.7 }}
-      >
-        <p className="text-primary font-bold text-sm tracking-widest uppercase mb-3">Our Services</p>
-        <h2 className="font-display text-3xl md:text-5xl text-foreground mb-6">
-          Tailored Care for{" "}
-          <span className="italic">Every Pup</span>
-        </h2>
-        <p className="text-muted-foreground text-lg leading-relaxed">
-          Whether it's a day of play, a pampering session, or an overnight stay —
-          we've got your best friend covered.
-        </p>
-      </motion.div>
+const ServicesSection = () => {
+  const navigate = useNavigate();
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {services.map((s, i) => (
-          <motion.div
-            key={s.title}
-            className="bg-card rounded-2xl overflow-hidden shadow-card hover:shadow-warm transition-shadow duration-300 group"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.15, duration: 0.6 }}
-          >
-            <div className="overflow-hidden">
-              <img
-                src={s.image}
-                alt={s.title}
-                className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-700"
-              />
-            </div>
-            <div className="p-8">
-              <h3 className="font-display text-2xl text-foreground mb-3">{s.title}</h3>
-              <p className="text-muted-foreground text-sm leading-relaxed mb-6">{s.description}</p>
-              <a
-                href={CTA_URL}
-                className="text-primary font-bold text-sm tracking-wide hover:text-primary/80 transition-colors"
+  return (
+    <section id="services" className="py-24 md:py-32 bg-warm-gradient">
+      <div className="container mx-auto px-4">
+        <motion.div
+          className="text-center max-w-3xl mx-auto mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
+          <p className="text-primary font-bold text-sm tracking-widest uppercase mb-3">Our Services</p>
+          <h2 className="font-display text-3xl md:text-5xl text-foreground mb-6">
+            Tailored Care for{" "}
+            <span className="italic">Every Pup</span>
+          </h2>
+          <p className="text-muted-foreground text-lg leading-relaxed">
+            Whether it's a day of play, a pampering session, or an overnight stay —
+            we've got your best friend covered.
+          </p>
+        </motion.div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {services.map((s, i) => {
+            const isGrooming = s.title === "Grooming";
+            const card = (
+              <motion.div
+                key={s.title}
+                className={`bg-card rounded-2xl overflow-hidden shadow-card hover:shadow-warm transition-all duration-300 group ${
+                  isGrooming ? "cursor-pointer hover:-translate-y-1" : ""
+                }`}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.15, duration: 0.6 }}
+                onClick={isGrooming ? () => navigate("/services") : undefined}
               >
-                Book Now →
-              </a>
-            </div>
-          </motion.div>
-        ))}
+                <div className="overflow-hidden">
+                  <img
+                    src={s.image}
+                    alt={s.title}
+                    className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                </div>
+                <div className="p-8">
+                  <h3 className="font-display text-2xl text-foreground mb-3">{s.title}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed mb-6">{s.description}</p>
+                  <span
+                    className="text-primary font-bold text-sm tracking-wide hover:text-primary/80 transition-colors"
+                  >
+                    {isGrooming ? "Learn More →" : "Book Now →"}
+                  </span>
+                </div>
+              </motion.div>
+            );
+            return card;
+          })}
+        </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 export default ServicesSection;
