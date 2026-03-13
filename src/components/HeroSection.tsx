@@ -14,14 +14,15 @@ const HeroSection = () =>
 
     <div className="absolute inset-0 bg-hero-overlay" />
 
-    {/* Logo — direct child, top-center, flat overlay */}
+    {/* Logo — positioned higher, unlinked from hero flow */}
     <motion.img
-    src={logo}
-    alt="A Furry Tail Ending"
-    className="relative z-10 mx-auto h-40 md:h-56 w-auto mt-6 opacity-60"
-    initial={{ opacity: 0, scale: 0.85 }}
-    animate={{ opacity: 1, scale: 1 }}
-    transition={{ duration: 0.8, ease: "easeOut" }} />
+      src={logo}
+      alt="A Furry Tail Ending"
+      className="absolute top-0 left-1/2 -translate-x-1/2 z-20 h-40 md:h-56 w-auto -mt-8"
+      initial={{ opacity: 0, scale: 0.85 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.8, ease: "easeOut" }}
+    />
   
   
 
