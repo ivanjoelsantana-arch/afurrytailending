@@ -170,6 +170,27 @@ const Services = () => (
           </p>
         </motion.div>
 
+        {/* Professional Nail Care */}
+        <motion.div
+          className="max-w-2xl mx-auto bg-card rounded-2xl shadow-card p-8 md:p-10 mb-8"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+        >
+          <div className="flex items-center gap-3 mb-5">
+            <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
+              <PawPrint className="w-5 h-5 text-accent" />
+            </div>
+            <h3 className="font-display text-xl md:text-2xl text-foreground">
+              Professional Nail Care
+            </h3>
+          </div>
+          <p className="text-muted-foreground leading-relaxed">
+            Need a quick spruce-up? We welcome walk-in nail trims and "pawdicures" every Tuesday between <strong className="text-foreground">9:00 AM and 5:00 PM</strong>. Prefer a different time? We are happy to accommodate! Please contact us to schedule a dedicated appointment for your pup on any other day of the week.
+          </p>
+        </motion.div>
+
         <motion.div
           className="max-w-2xl mx-auto bg-card rounded-2xl shadow-card overflow-hidden"
           initial={{ opacity: 0, y: 20 }}
