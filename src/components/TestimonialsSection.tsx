@@ -1,11 +1,13 @@
 import { motion } from "framer-motion";
-import { Star } from "lucide-react";
-import { useEffect, useState, useCallback } from "react";
+import { Star, ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useState, useCallback, useRef } from "react";
+import useEmblaCarousel from "embla-carousel-react";
+import Autoplay from "embla-carousel-autoplay";
 
 const testimonials = [
   {
     name: "Carlie Giesbrecht",
-    text: "Jessie and her team are so positive and have a love and passion for what they do. I always feel welcome when bringing my pup there. We have had a few one on one training sessions with Jessie which has helped my dog’s anxiety immensely. Worth every second! They also sell good quality raw dog food 🐶",
+    text: "Jessie and her team are so positive and have a love and passion for what they do. I always feel welcome when bringing my pup there. We have had a few one on one training sessions with Jessie which has helped my dog's anxiety immensely. Worth every second! They also sell good quality raw dog food 🐶",
   },
   {
     name: "Kallie Heinrichs",
@@ -34,17 +36,28 @@ const Stars = () => (
 );
 
 const TestimonialsSection = () => {
-  const [current, setCurrent] = useState(0);
-  const count = testimonials.length;
+  const autoplayPlugin = useRef(
+    Autoplay({ delay: 5000, stopOnInteraction: false, stopOnMouseEnter: true })
+  );
 
-  const next = useCallback(() => {
-    setCurrent((c) => (c + 1) % count);
-  }, [count]);
+  const [emblaRef, emblaApi] = useEmblaCarousel(
+    { loop: true, dragFree: false, align: "center" },
+    [autoplayPlugin.current]
+  );
+
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [hovered, setHovered] = useState(false);
+
+  const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
+  const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
 
   useEffect(() => {
-    const id = setInterval(next, 5000);
-    return () => clearInterval(id);
-  }, [next]);
+    if (!emblaApi) return;
+    const onSelect = () => setSelectedIndex(emblaApi.selectedScrollSnap());
+    emblaApi.on("select", onSelect);
+    onSelect();
+    return () => { emblaApi.off("select", onSelect); };
+  }, [emblaApi]);
 
   return (
     <section className="py-24 md:py-32 bg-secondary/40">
@@ -64,39 +77,62 @@ const TestimonialsSection = () => {
           </h2>
         </motion.div>
 
-        {/* Carousel viewport */}
-        <div className="relative max-w-4xl mx-auto overflow-hidden">
-          <motion.div
-            className="flex"
-            animate={{ x: `-${current * 100}%` }}
-            transition={{ duration: 0.8, ease: [0.42, 0, 0.2, 1] }}
+        {/* Carousel */}
+        <div
+          className="relative max-w-4xl mx-auto group"
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
+        >
+          {/* Chevron arrows — visible on hover */}
+          <button
+            onClick={scrollPrev}
+            className={`absolute left-0 md:-left-6 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-card shadow-card flex items-center justify-center text-foreground/60 hover:text-foreground transition-all duration-300 ${
+              hovered ? "opacity-100 scale-100" : "opacity-0 scale-90"
+            }`}
+            aria-label="Previous testimonial"
           >
-            {testimonials.map((t) => (
-              <div
-                key={t.name}
-                className="w-full shrink-0 px-4"
-              >
-                <div className="bg-card rounded-2xl shadow-card p-10 md:p-14 text-center">
-                  <Stars />
-                  <p className="font-body text-foreground/80 text-lg md:text-xl leading-relaxed italic mb-8">
-                    "{t.text}"
-                  </p>
-                  <p className="font-display text-foreground text-lg tracking-wide">
-                    {t.name}
-                  </p>
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+          <button
+            onClick={scrollNext}
+            className={`absolute right-0 md:-right-6 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-card shadow-card flex items-center justify-center text-foreground/60 hover:text-foreground transition-all duration-300 ${
+              hovered ? "opacity-100 scale-100" : "opacity-0 scale-90"
+            }`}
+            aria-label="Next testimonial"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
+
+          {/* Embla viewport */}
+          <div ref={emblaRef} className="overflow-hidden cursor-grab active:cursor-grabbing">
+            <div className="flex">
+              {testimonials.map((t) => (
+                <div
+                  key={t.name}
+                  className="flex-[0_0_100%] min-w-0 px-4"
+                >
+                  <div className="bg-card rounded-2xl shadow-card p-10 md:p-14 text-center select-none">
+                    <Stars />
+                    <p className="font-body text-foreground/80 text-lg md:text-xl leading-relaxed italic mb-8">
+                      "{t.text}"
+                    </p>
+                    <p className="font-display text-foreground text-lg tracking-wide">
+                      {t.name}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            ))}
-          </motion.div>
+              ))}
+            </div>
+          </div>
 
           {/* Dots */}
           <div className="flex justify-center gap-2.5 mt-8">
             {testimonials.map((_, i) => (
               <button
                 key={i}
-                onClick={() => setCurrent(i)}
+                onClick={() => emblaApi?.scrollTo(i)}
                 className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
-                  i === current
+                  i === selectedIndex
                     ? "bg-primary scale-110"
                     : "bg-border hover:bg-muted-foreground/40"
                 }`}
