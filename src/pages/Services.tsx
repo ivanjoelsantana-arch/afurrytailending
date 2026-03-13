@@ -8,8 +8,8 @@ import {
   AccordionItem,
   AccordionTrigger } from
 "@/components/ui/accordion";
-import groomImg from "@/assets/services-groom-new.png";
-import bathImg from "@/assets/services-bath-new.png";
+import groomImg from "@/assets/services-groom.jpg";
+import bathImg from "@/assets/services-bath.jpg";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -60,7 +60,7 @@ const Services = () =>
     </section>
 
     {/* Main Services */}
-    <section className="md:py-[5px] py-0">
+    <section className="py-0 md:py-[15px]">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
           {/* Full Groom */}
