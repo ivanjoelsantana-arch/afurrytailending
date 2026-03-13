@@ -270,12 +270,12 @@ const Services = () =>
                   </p>
                   <p>
                     If we do not receive notice or insufficient notice, you will be charged 50% of your original appointment to cover our time before another appointment can be made.
-                  
-
-                </p>
+                  </p>
                   <p>
-                    If there are two no shows/insufficient cancellations, the missed appointment needs to be paid in full before another can be made. We will also ask to have a credit card kept on file.  
- 
+                    If there are two no shows/insufficient cancellations, the missed appointment needs to be paid in full before another can be made. We will also ask to have a credit card kept on file.
+                  </p>
+                  <p>
+                    If you are more than 15 minutes late into your appointment time, we may have to reschedule your service and apply the above stipulations to your account.
 
  
 
