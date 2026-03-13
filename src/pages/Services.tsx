@@ -277,7 +277,6 @@ const Services = () =>
                   <p>
                     If you are more than 15 minutes late into your appointment time, we may have to reschedule your service and apply the above stipulations to your account.
                   </p>
-                </p>
                 </div>
               </AccordionContent>
             </AccordionItem>
