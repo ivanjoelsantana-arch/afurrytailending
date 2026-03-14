@@ -20,16 +20,16 @@ import {
   PawPrint,
   CalendarDays,
   CreditCard,
-  Smartphone } from
-"lucide-react";
+  Smartphone,
+} from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
-  AccordionTrigger } from
-"@/components/ui/accordion";
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import heroImg from "@/assets/daycare-hero.jpg";
 import playParkImg from "@/assets/daycare-play-park.jpg";
 import ff1 from "@/assets/freedom-friday-1.jpg";
@@ -54,119 +54,119 @@ const fadeUp = {
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.12, duration: 0.6 }
-  })
+    transition: { delay: i * 0.12, duration: 0.6 },
+  }),
 };
 
 /* ── Benefits ── */
 const benefits = [
-{
-  icon: Users,
-  title: "Socialization",
-  description:
-  "Supervised group play builds confidence, teaches healthy boundaries, and creates lasting friendships."
-},
-{
-  icon: Activity,
-  title: "Exercise",
-  description:
-  "From high-energy play in our 6,000 sqft park to structured movement, we ensure your dog stays active, healthy, and physically fulfilled."
-},
-{
-  icon: Brain,
-  title: "Species-Specific Language",
-  description:
-  "Our team reads canine body language fluently, ensuring every interaction stays safe and positive."
-},
-{
-  icon: Heart,
-  title: "Calm State of Mind",
-  description:
-  "Balanced routines of play, rest, and enrichment keep your dog relaxed and content all day."
-},
-{
-  icon: ShieldCheck,
-  title: "Basic Manners",
-  description:
-  "Through consistent structure, dogs naturally reinforce good habits like waiting, sharing, and gentle play."
-},
-{
-  icon: GraduationCap,
-  title: "Trained Staff Support",
-  description:
-  "Every team member is trained in dog behaviour, first aid, and enrichment facilitation."
-}];
-
+  {
+    icon: Users,
+    title: "Socialization",
+    description:
+      "Supervised group play builds confidence, teaches healthy boundaries, and creates lasting friendships.",
+  },
+  {
+    icon: Activity,
+    title: "Exercise",
+    description:
+      "From high-energy play in our 6,000 sqft park to structured movement, we ensure your dog stays active, healthy, and physically fulfilled.",
+  },
+  {
+    icon: Brain,
+    title: "Species-Specific Language",
+    description:
+      "Our team reads canine body language fluently, ensuring every interaction stays safe and positive.",
+  },
+  {
+    icon: Heart,
+    title: "Calm State of Mind",
+    description:
+      "Balanced routines of play, rest, and enrichment keep your dog relaxed and content all day.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Basic Manners",
+    description:
+      "Through consistent structure, dogs naturally reinforce good habits like waiting, sharing, and gentle play.",
+  },
+  {
+    icon: GraduationCap,
+    title: "Trained Staff Support",
+    description:
+      "Every team member is trained in dog behaviour, first aid, and enrichment facilitation.",
+  },
+];
 
 /* ── Subscription tiers ── */
 const subscriptions = [
-{ days: 8, price: "$224", perDay: "$28" },
-{ days: 10, price: "$270", perDay: "$27" },
-{ days: 15, price: "$375", perDay: "$25" },
-{ days: 20, price: "$400", perDay: "$20" }];
-
+  { days: 8, price: "$224", perDay: "$28" },
+  { days: 10, price: "$270", perDay: "$27" },
+  { days: 15, price: "$375", perDay: "$25" },
+  { days: 20, price: "$400", perDay: "$20" },
+];
 
 /* ── Freedom Friday Photos ── */
 const freedomFridayPhotos = [
-ff1, ff2, ff3, ff4, ff5, ff6, ff7, ff8, ff9, ff10, ff11, ff12];
-
+  ff1, ff2, ff3, ff4, ff5, ff6, ff7, ff8, ff9, ff10, ff11, ff12,
+];
 const freedomFridayLoopPhotos = [...freedomFridayPhotos, ...freedomFridayPhotos];
 
 /* ── Add-ons ── */
 const addOns = [
-{
-  id: "adventure-walk",
-  icon: TreePine,
-  title: "1-Hour Private Adventure Walk",
-  price: "$25.00",
-  description:
-  "Available to everyone! A personalized, one-on-one enrichment adventure tailored to your dog's favorite activities.",
-  expandable: true,
-  detail:
-  "Designed with each dog in mind, these walks are fully customized—from sniffaris and nature pond swims to local pet store visits, games of fetch, or off-leash freedom. We focus on one-on-one quality time to enrich your dog's life."
-
-},
-{
-  id: "group-walk",
-  icon: Footprints,
-  title: "Group Walk",
-  price: "$15",
-  description:
-  "A fun 30-minute social stroll with a small, compatible group of pups."
-},
-{
-  id: "brain-games",
-  icon: Brain,
-  title: "Brain Games",
-  price: "$3",
-  description:
-  "Puzzle toys and cognitive challenges that tire the mind as much as the body."
-},
-{
-  id: "treadmill",
-  icon: Dumbbell,
-  title: "Treadmill Session",
-  price: "$5",
-  description:
-  "Controlled cardio on a dog-safe treadmill — perfect for high-energy breeds."
-},
-{
-  id: "food-enrichment",
-  icon: UtensilsCrossed,
-  title: "Gourmet Food Enrichment",
-  price: "$5",
-  description:
-  "Lick mats, snuffle mats, and frozen treats designed to engage and delight."
-},
-{
-  id: "kennel-chew",
-  icon: Heart,
-  title: "Kennel Chew",
-  price: "10% off retail",
-  description:
-  "Keep your pup happily occupied during rest time with a premium chew — available at 10% off regular retail price when added to any daycare visit."
-}];
-
+  {
+    id: "adventure-walk",
+    icon: TreePine,
+    title: "1-Hour Private Adventure Walk",
+    price: "$25.00",
+    description:
+      "Available to everyone! A personalized, one-on-one enrichment adventure tailored to your dog's favorite activities.",
+    expandable: true,
+    detail:
+      "Designed with each dog in mind, these walks are fully customized—from sniffaris and nature pond swims to local pet store visits, games of fetch, or off-leash freedom. We focus on one-on-one quality time to enrich your dog's life.",
+    
+  },
+  {
+    id: "group-walk",
+    icon: Footprints,
+    title: "Group Walk",
+    price: "$15",
+    description:
+      "A fun 30-minute social stroll with a small, compatible group of pups.",
+  },
+  {
+    id: "brain-games",
+    icon: Brain,
+    title: "Brain Games",
+    price: "$3",
+    description:
+      "Puzzle toys and cognitive challenges that tire the mind as much as the body.",
+  },
+  {
+    id: "treadmill",
+    icon: Dumbbell,
+    title: "Treadmill Session",
+    price: "$5",
+    description:
+      "Controlled cardio on a dog-safe treadmill — perfect for high-energy breeds.",
+  },
+  {
+    id: "food-enrichment",
+    icon: UtensilsCrossed,
+    title: "Gourmet Food Enrichment",
+    price: "$5",
+    description:
+      "Lick mats, snuffle mats, and frozen treats designed to engage and delight.",
+  },
+  {
+    id: "kennel-chew",
+    icon: Heart,
+    title: "Kennel Chew",
+    price: "10% off retail",
+    description:
+      "Keep your pup happily occupied during rest time with a premium chew — available at 10% off regular retail price when added to any daycare visit.",
+  },
+];
 
 const Daycare = () => {
   const [expandedAddon, setExpandedAddon] = useState<string | null>(null);
@@ -265,47 +265,47 @@ const Daycare = () => {
     {/* ═══════════ HERO ═══════════ */}
     <section className="relative min-h-[70vh] flex items-center overflow-hidden mt-14">
       <img
-          src={heroImg}
-          alt="Happy dogs playing at daycare"
-          className="absolute inset-0 w-full h-full object-cover" />
-        
+        src={heroImg}
+        alt="Happy dogs playing at daycare"
+        className="absolute inset-0 w-full h-full object-cover"
+      />
       <div className="absolute inset-0 bg-hero-overlay" />
 
       <div className="relative z-10 container mx-auto px-4 py-24 md:py-32 text-center">
         <motion.p
-            className="text-cream/90 font-body text-sm tracking-widest uppercase mb-4"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}>
-            
+          className="text-cream/90 font-body text-sm tracking-widest uppercase mb-4"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
           Dog Daycare
         </motion.p>
         <motion.h1
-            className="font-display text-4xl md:text-6xl lg:text-7xl text-cream leading-tight mb-6"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}>
-            
+          className="font-display text-4xl md:text-6xl lg:text-7xl text-cream leading-tight mb-6"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.1 }}
+        >
           More Than Just Daycare—
           <br />
           <span className="italic font-medium">A Social Sanctuary.</span>
         </motion.h1>
         <motion.p
-            className="text-cream/80 font-body text-lg md:text-xl max-w-3xl mx-auto mb-10 leading-relaxed"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3 }}>
-            
+          className="text-cream/80 font-body text-lg md:text-xl max-w-3xl mx-auto mb-10 leading-relaxed"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.3 }}
+        >
           From our 6,000 sqft outdoor play park to structured enrichment, we
           provide a safe and fulfilling environment for your dog to thrive.
         </motion.p>
         <motion.a
-            href={GINGR_URL}
-            className="inline-block px-10 py-4 rounded-lg bg-primary text-primary-foreground font-bold text-lg tracking-wide hover:bg-primary/90 transition-all shadow-warm hover:shadow-xl hover:-translate-y-0.5"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.5 }}>
-            
+          href={GINGR_URL}
+          className="inline-block px-10 py-4 rounded-lg bg-primary text-primary-foreground font-bold text-lg tracking-wide hover:bg-primary/90 transition-all shadow-warm hover:shadow-xl hover:-translate-y-0.5"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.5 }}
+        >
           Book Your Evaluation
         </motion.a>
       </div>
@@ -317,12 +317,12 @@ const Daycare = () => {
     <section className="py-24 md:py-32 bg-warm-gradient">
       <div className="container mx-auto px-4">
         <motion.div
-            className="text-center max-w-3xl mx-auto mb-16"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}>
-            
+          className="text-center max-w-3xl mx-auto mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
           <p className="text-primary font-bold text-sm tracking-widest uppercase mb-3">
             Why Choose Us
           </p>
@@ -332,7 +332,7 @@ const Daycare = () => {
         </motion.div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {benefits.map((b, i) =>
+          {benefits.map((b, i) => (
             <motion.div
               key={b.title}
               className="bg-card rounded-xl p-7 text-center shadow-card hover:shadow-warm transition-shadow duration-300"
@@ -340,8 +340,8 @@ const Daycare = () => {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
-              variants={fadeUp}>
-              
+              variants={fadeUp}
+            >
               <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-primary/10 text-primary mb-5">
                 <b.icon size={26} strokeWidth={1.8} />
               </div>
@@ -352,7 +352,7 @@ const Daycare = () => {
                 {b.description}
               </p>
             </motion.div>
-            )}
+          ))}
         </div>
       </div>
     </section>
@@ -360,20 +360,20 @@ const Daycare = () => {
     {/* ═══════════ PLAY PARK FEATURE ═══════════ */}
     <section className="relative min-h-[50vh] flex items-center overflow-hidden">
       <img
-          src={playParkImg}
-          alt="Dogs playing in our expansive 6,000 sqft outdoor play park"
-          className="absolute inset-0 w-full h-full object-cover brightness-110" />
-        
+        src={playParkImg}
+        alt="Dogs playing in our expansive 6,000 sqft outdoor play park"
+        className="absolute inset-0 w-full h-full object-cover brightness-110"
+      />
       <div className="absolute inset-0 bg-hero-overlay" />
 
       <div className="relative z-10 container mx-auto px-4 py-20 md:py-28 text-center">
         <motion.h2
-            className="font-display text-3xl md:text-5xl lg:text-6xl text-cream leading-tight drop-shadow-lg"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}>
-            
+          className="font-display text-3xl md:text-5xl lg:text-6xl text-cream leading-tight drop-shadow-lg"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
           Expansive Fun in Our New{" "}
           <span className="italic font-medium">6,000 sqft</span>{" "}
           <br className="hidden md:block" />
@@ -388,12 +388,12 @@ const Daycare = () => {
     <section className="py-20 md:py-24">
       <div className="container mx-auto px-4 max-w-3xl">
         <motion.div
-            className="bg-card rounded-2xl shadow-card p-8 md:p-12 border border-border"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}>
-            
+          className="bg-card rounded-2xl shadow-card p-8 md:p-12 border border-border"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
           <div className="flex items-center gap-3 mb-6">
             <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center">
               <PawPrint className="w-6 h-6 text-accent" />
@@ -447,12 +447,12 @@ const Daycare = () => {
     <section className="py-24 md:py-32 bg-warm-gradient">
       <div className="container mx-auto px-4">
         <motion.div
-            className="text-center max-w-3xl mx-auto mb-16"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}>
-            
+          className="text-center max-w-3xl mx-auto mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
           <p className="text-primary font-bold text-sm tracking-widest uppercase mb-3">
             Pricing
           </p>
@@ -466,18 +466,18 @@ const Daycare = () => {
 
         {/* ── Regular Daycare ── */}
         <motion.h3
-            className="font-display text-2xl md:text-3xl text-foreground text-center mb-8"
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}>
-            
+          className="font-display text-2xl md:text-3xl text-foreground text-center mb-8"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
           Regular Daycare
         </motion.h3>
 
         {/* Subscription Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto mb-12">
-          {subscriptions.map((t, i) =>
+          {subscriptions.map((t, i) => (
             <motion.div
               key={t.days}
               className="bg-card rounded-2xl p-8 text-center shadow-card hover:shadow-warm transition-all duration-300 border border-border"
@@ -485,8 +485,8 @@ const Daycare = () => {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
-              variants={fadeUp}>
-              
+              variants={fadeUp}
+            >
               <p className="text-primary font-bold text-sm tracking-widest uppercase mb-2">
                 {t.days} Days / Month
               </p>
@@ -497,19 +497,19 @@ const Daycare = () => {
                 {t.perDay} per day
               </p>
             </motion.div>
-            )}
+          ))}
         </div>
 
         {/* Single Day + Fairy Tail Day */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-20">
           {/* Single Day */}
           <motion.div
-              className="bg-card rounded-2xl p-8 shadow-card border border-border"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}>
-              
+            className="bg-card rounded-2xl p-8 shadow-card border border-border"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
             <p className="text-primary font-bold text-sm tracking-widest uppercase mb-2">
               Single Day Rate
             </p>
@@ -522,62 +522,128 @@ const Daycare = () => {
 
           {/* Fairy Tail Day */}
           <motion.div
-              className="relative bg-primary rounded-2xl p-8 shadow-warm text-primary-foreground overflow-hidden"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}>
-              
+            className="relative bg-primary rounded-2xl p-8 shadow-warm text-primary-foreground overflow-hidden"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
             <div className="absolute -top-8 -right-8 w-32 h-32 rounded-full bg-primary-foreground/5" />
             <div className="relative z-10">
-              <div className="flex items-center gap-2 mb-3">
+              <div className="flex items-center gap-2 mb-2">
                 <Sparkles className="w-5 h-5" />
                 <p className="font-bold text-sm tracking-widest uppercase">
-                  Fairy Tail Day
+                  Fairy Tail Days
                 </p>
               </div>
-              <p className="font-display text-5xl mb-2">$67.00</p>
-              <p className="text-primary-foreground/60 text-xs mb-3">Valued at $82.00</p>
+              <div className="mb-3">
+                <p className="font-display text-4xl">$272.00</p>
+                <p className="text-primary-foreground/70 text-sm">($68/day | Valued at $82/day)</p>
+              </div>
               <p className="text-primary-foreground/80 text-sm leading-relaxed mb-4">
-                The ultimate day for the pup who deserves it all!
+                A 4-day package of the ultimate daycare experience. Every day includes:
               </p>
               <ul className="space-y-2 text-sm">
-                {[
-                  "Full Day Daycare",
-                  "Nail Trim",
-                  "Enrichment Activity",
-                  "Feed Choice & Treat"].
-                  map((item) =>
-                  <li key={item} className="flex items-center gap-2">
-                    <Star className="w-4 h-4 shrink-0 text-primary-foreground/60" />
-                    <span>{item}</span>
-                  </li>
-                  )}
+                <li className="flex items-start gap-2">
+                  <Star className="w-4 h-4 shrink-0 text-primary-foreground/60 mt-0.5" />
+                  <span><strong>Full Day Care:</strong> A full day of supervised daycare.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Star className="w-4 h-4 shrink-0 text-primary-foreground/60 mt-0.5" />
+                  <span><strong>Fitness:</strong> Pack walk, private adventure walk, or treadmill session.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Star className="w-4 h-4 shrink-0 text-primary-foreground/60 mt-0.5" />
+                  <span><strong>Enrichment:</strong> Food-based enrichment activity.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Star className="w-4 h-4 shrink-0 text-primary-foreground/60 mt-0.5" />
+                  <span><strong>Grooming:</strong> Nail trim.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Star className="w-4 h-4 shrink-0 text-primary-foreground/60 mt-0.5" />
+                  <span><strong>Personalized Play:</strong> One-on-one activity tailored to what your dog loves.</span>
+                </li>
               </ul>
             </div>
           </motion.div>
         </div>
 
-        {/* ── Training & Walk Packages ── */}
+        {/* ── Daycare + Enrichment Bundles ── */}
         <motion.h3
-            className="font-display text-2xl md:text-3xl text-foreground text-center mb-8"
-            initial={{ opacity: 0, y: 16 }}
+          className="font-display text-2xl md:text-3xl text-foreground text-center mb-8"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          Daycare + Enrichment Bundles
+        </motion.h3>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-20">
+          {/* 8-Day Walk Bundle */}
+          <motion.div
+            className="relative bg-card rounded-2xl p-8 shadow-card border border-border overflow-hidden"
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}>
-            
-          The Active & Adventure Club
+            transition={{ duration: 0.6 }}
+          >
+            <div className="absolute top-4 right-4">
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-bold tracking-wide uppercase">
+                <Sparkles className="w-3 h-3 mr-1" />
+                Popular Bundle
+              </span>
+            </div>
+            <p className="text-primary font-bold text-sm tracking-widest uppercase mb-2">
+              Daycare + Group Walks (8 Days)
+            </p>
+            <p className="font-display text-5xl text-foreground mb-2">$344.00</p>
+            <p className="text-muted-foreground text-sm">$43/day</p>
+          </motion.div>
+
+          {/* 10-Day Walk Bundle */}
+          <motion.div
+            className="relative bg-card rounded-2xl p-8 shadow-card border border-border overflow-hidden"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
+            <div className="absolute top-4 right-4">
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-bold tracking-wide uppercase">
+                <Sparkles className="w-3 h-3 mr-1" />
+                Popular Bundle
+              </span>
+            </div>
+            <p className="text-primary font-bold text-sm tracking-widest uppercase mb-2">
+              Daycare + Group Walks (10 Days)
+            </p>
+            <p className="font-display text-5xl text-foreground mb-2">$400.00</p>
+            <p className="text-muted-foreground text-sm">$40/day</p>
+          </motion.div>
+        </div>
+
+        {/* ── Training & Walk Packages ── */}
+        <motion.h3
+          className="font-display text-2xl md:text-3xl text-foreground text-center mb-8"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          Training &amp; Walk Packages
         </motion.h3>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
           {/* Combo Walks */}
           <motion.div
-              className="bg-card rounded-2xl p-8 shadow-card border border-border"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}>
-              
+            className="bg-card rounded-2xl p-8 shadow-card border border-border"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
             <p className="text-primary font-bold text-sm tracking-widest uppercase mb-2">
               Combo Walks
             </p>
@@ -589,12 +655,12 @@ const Daycare = () => {
 
           {/* Private Adventure Walks */}
           <motion.div
-              className="bg-card rounded-2xl p-8 shadow-card border border-border"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}>
-              
+            className="bg-card rounded-2xl p-8 shadow-card border border-border"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
             <p className="text-primary font-bold text-sm tracking-widest uppercase mb-2">
               Private Adventure Walks
             </p>
@@ -612,36 +678,36 @@ const Daycare = () => {
       {/* Marquee Carousel */}
       <div className="mb-16">
         <div
-            ref={carouselViewportRef}
-            className="overflow-hidden touch-pan-y select-none [scrollbar-width:none] [-ms-overflow-style:none]"
-            style={{ scrollbarWidth: "none", msOverflowStyle: "none", WebkitOverflowScrolling: "touch" }}
-            aria-label="Freedom Friday photo carousel">
-            
+          ref={carouselViewportRef}
+          className="overflow-hidden touch-pan-y select-none [scrollbar-width:none] [-ms-overflow-style:none]"
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none", WebkitOverflowScrolling: "touch" }}
+          aria-label="Freedom Friday photo carousel"
+        >
           <motion.div
-              ref={carouselTrackRef}
-              className="flex w-max gap-4 px-2 cursor-grab active:cursor-grabbing"
-              drag="x"
-              dragConstraints={{ left: -dragLimit, right: 0 }}
-              dragElastic={0}
-              dragMomentum={true}
-              dragTransition={{ power: 0.24, timeConstant: 320, bounceStiffness: 1000, bounceDamping: 90 }}
-              onDragStart={() => setIsDraggingCarousel(true)}
-              onDragEnd={handleCarouselDragEnd}
-              style={{ x: carouselX }}>
-              
-            {freedomFridayLoopPhotos.map((photo, i) =>
+            ref={carouselTrackRef}
+            className="flex w-max gap-4 px-2 cursor-grab active:cursor-grabbing"
+            drag="x"
+            dragConstraints={{ left: -dragLimit, right: 0 }}
+            dragElastic={0}
+            dragMomentum={true}
+            dragTransition={{ power: 0.24, timeConstant: 320, bounceStiffness: 1000, bounceDamping: 90 }}
+            onDragStart={() => setIsDraggingCarousel(true)}
+            onDragEnd={handleCarouselDragEnd}
+            style={{ x: carouselX }}
+          >
+            {freedomFridayLoopPhotos.map((photo, i) => (
               <div
                 key={i}
-                className="w-72 h-48 md:w-96 md:h-64 rounded-xl overflow-hidden shrink-0">
-                
+                className="w-72 h-48 md:w-96 md:h-64 rounded-xl overflow-hidden shrink-0"
+              >
                 <img
                   src={photo}
-                  alt={`Freedom Friday adventure ${i % freedomFridayPhotos.length + 1}`}
+                  alt={`Freedom Friday adventure ${(i % freedomFridayPhotos.length) + 1}`}
                   className="w-full h-full object-cover"
-                  draggable={false} />
-                
+                  draggable={false}
+                />
               </div>
-              )}
+            ))}
           </motion.div>
         </div>
       </div>
@@ -649,12 +715,12 @@ const Daycare = () => {
       {/* Freedom Friday */}
       <div className="container mx-auto px-4">
         <motion.div
-            className="max-w-3xl mx-auto text-center"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}>
-            
+          className="max-w-3xl mx-auto text-center"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
           <p className="text-primary font-bold text-sm tracking-widest uppercase mb-3">
             Weekly Feature
           </p>
@@ -672,12 +738,12 @@ const Daycare = () => {
     <section className="py-24 md:py-32">
       <div className="container mx-auto px-4">
         <motion.div
-            className="text-center max-w-3xl mx-auto mb-16"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}>
-            
+          className="text-center max-w-3xl mx-auto mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
           <p className="text-primary font-bold text-sm tracking-widest uppercase mb-3">
             Enrichment &amp; Add-Ons
           </p>
@@ -691,19 +757,19 @@ const Daycare = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {addOns.map((a, i) => {
-              const isExpanded = expandedAddon === a.id;
-              const isExpandable = 'expandable' in a && a.expandable;
+            const isExpanded = expandedAddon === a.id;
+            const isExpandable = 'expandable' in a && a.expandable;
 
-              return (
-                <motion.div
-                  key={a.id}
-                  className="bg-card rounded-2xl p-7 shadow-card hover:shadow-warm transition-all duration-300 border border-border flex flex-col"
-                  custom={i}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                  variants={fadeUp}>
-                  
+            return (
+              <motion.div
+                key={a.id}
+                className="bg-card rounded-2xl p-7 shadow-card hover:shadow-warm transition-all duration-300 border border-border flex flex-col"
+                custom={i}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={fadeUp}
+              >
                 <div className="flex items-start gap-3 mb-4">
                   <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
                     <a.icon className="w-5 h-5 text-primary" />
@@ -719,35 +785,35 @@ const Daycare = () => {
                   {a.description}
                 </p>
 
-                {isExpandable &&
+                {isExpandable && (
                   <>
                     <AnimatePresence>
-                      {isExpanded &&
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: "easeInOut" }}
-                        className="overflow-hidden">
-                        
+                      {isExpanded && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.3, ease: "easeInOut" }}
+                          className="overflow-hidden"
+                        >
                           <p className="text-muted-foreground text-sm leading-relaxed mt-3 pt-3 border-t border-border">
                             {'detail' in a ? a.detail : ''}
                           </p>
                         </motion.div>
-                      }
+                      )}
                     </AnimatePresence>
                     <button
                       onClick={() => setExpandedAddon(isExpanded ? null : a.id)}
-                      className="mt-4 text-primary font-bold text-xs tracking-wide uppercase hover:text-primary/80 transition-colors self-start flex items-center gap-1">
-                      
+                      className="mt-4 text-primary font-bold text-xs tracking-wide uppercase hover:text-primary/80 transition-colors self-start flex items-center gap-1"
+                    >
                       {isExpanded ? "Show Less" : "Learn More"}
                       <ChevronRight className={`w-3.5 h-3.5 transition-transform duration-300 ${isExpanded ? "rotate-90" : ""}`} />
                     </button>
                   </>
-                  }
-              </motion.div>);
-
-            })}
+                )}
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -756,12 +822,12 @@ const Daycare = () => {
     <section className="py-24 md:py-32 bg-warm-gradient">
       <div className="container mx-auto px-4">
         <motion.div
-            className="text-center max-w-3xl mx-auto mb-16"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}>
-            
+          className="text-center max-w-3xl mx-auto mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
           <p className="text-primary font-bold text-sm tracking-widest uppercase mb-3">
             Special Programs
           </p>
@@ -773,12 +839,12 @@ const Daycare = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {/* Leash Training */}
           <motion.div
-              className="bg-card rounded-2xl p-8 md:p-10 shadow-card border border-border"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}>
-              
+            className="bg-card rounded-2xl p-8 md:p-10 shadow-card border border-border"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
             <div className="flex items-start gap-3 mb-5">
               <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center shrink-0">
                 <GraduationCap className="w-5 h-5 text-accent" />
@@ -813,12 +879,12 @@ const Daycare = () => {
 
           {/* Grooming + Daycare Combo */}
           <motion.div
-              className="bg-card rounded-2xl p-8 md:p-10 shadow-card border border-border"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}>
-              
+            className="bg-card rounded-2xl p-8 md:p-10 shadow-card border border-border"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
             <div className="flex items-start gap-3 mb-5">
               <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
                 <Scissors className="w-5 h-5 text-primary" />
@@ -851,12 +917,12 @@ const Daycare = () => {
     <section className="py-16 md:py-20">
       <div className="container mx-auto px-4 max-w-3xl">
         <motion.div
-            className="bg-card rounded-2xl shadow-card p-8 md:p-12 border border-border"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}>
-            
+          className="bg-card rounded-2xl shadow-card p-8 md:p-12 border border-border"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
           <div className="flex items-center gap-3 mb-8">
             <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
               <Clock className="w-5 h-5 text-primary" />
@@ -911,16 +977,16 @@ const Daycare = () => {
     <section className="pb-16 md:pb-20">
       <div className="container mx-auto px-4 max-w-2xl">
         <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}>
-            
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+        >
           <Accordion type="single" collapsible>
             <AccordionItem
-                value="cancellation"
-                className="border rounded-2xl px-6 md:px-8 border-border">
-                
+              value="cancellation"
+              className="border rounded-2xl px-6 md:px-8 border-border"
+            >
               <AccordionTrigger className="hover:no-underline py-5">
                 <span className="font-display text-lg md:text-xl text-foreground">
                   Cancellation Policy
@@ -955,11 +1021,11 @@ const Daycare = () => {
 
       <div className="container mx-auto px-4 relative z-10 text-center">
         <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}>
-            
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
           <h2 className="font-display text-3xl md:text-4xl text-primary-foreground mb-4">
             Ready to Join the Pack?
           </h2>
@@ -968,16 +1034,16 @@ const Daycare = () => {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
-                href="tel:2043049229"
-                className="inline-flex items-center gap-2 px-10 py-4 rounded-lg bg-primary-foreground text-primary font-bold text-lg tracking-wide hover:bg-primary-foreground/90 transition-all shadow-xl hover:shadow-2xl hover:-translate-y-0.5">
-                
+              href="tel:2043049229"
+              className="inline-flex items-center gap-2 px-10 py-4 rounded-lg bg-primary-foreground text-primary font-bold text-lg tracking-wide hover:bg-primary-foreground/90 transition-all shadow-xl hover:shadow-2xl hover:-translate-y-0.5"
+            >
               <Phone className="w-5 h-5" />
               204-304-9229
             </a>
             <a
-                href={GINGR_URL}
-                className="inline-flex items-center gap-2 px-10 py-4 rounded-lg border-2 border-primary-foreground/30 text-primary-foreground font-bold text-lg tracking-wide hover:bg-primary-foreground/10 transition-all">
-                
+              href={GINGR_URL}
+              className="inline-flex items-center gap-2 px-10 py-4 rounded-lg border-2 border-primary-foreground/30 text-primary-foreground font-bold text-lg tracking-wide hover:bg-primary-foreground/10 transition-all"
+            >
               Book Evaluation
               <ChevronRight className="w-5 h-5" />
             </a>
@@ -987,8 +1053,8 @@ const Daycare = () => {
     </section>
 
     <Footer />
-  </main>);
-
+  </main>
+  );
 };
 
 export default Daycare;
