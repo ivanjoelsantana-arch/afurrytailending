@@ -366,7 +366,7 @@ const Daycare = () => {
       />
       <div className="absolute inset-0 bg-hero-overlay" />
 
-      <div className="relative z-10 container mx-auto px-4 py-20 md:py-28 text-center">
+      <div className="relative z-10 container mx-auto px-4 py-10 md:py-14 text-center">
         <motion.h2
           className="font-display text-3xl md:text-5xl lg:text-6xl text-cream leading-tight drop-shadow-lg"
           initial={{ opacity: 0, y: 24 }}
