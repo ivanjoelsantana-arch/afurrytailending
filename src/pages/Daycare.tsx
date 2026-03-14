@@ -580,7 +580,7 @@ const Daycare = () => {
           Daycare + Group Walk Bundle
         </motion.h3>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto mb-10">
           {/* 8-Day Walk Bundle */}
           <motion.div
             className="relative bg-card rounded-2xl p-8 shadow-card border border-border overflow-hidden"
