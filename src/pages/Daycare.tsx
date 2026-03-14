@@ -45,7 +45,6 @@ import ff10 from "@/assets/freedom-friday-10.jpg";
 import ff11 from "@/assets/freedom-friday-11.jpg";
 import ff12 from "@/assets/freedom-friday-12.jpg";
 import adventureWalkThumb from "@/assets/adventure-walk-thumb.png";
-import lifestyleDividerImg from "@/assets/lifestyle-divider.jpg";
 import { AnimatePresence } from "framer-motion";
 
 const GINGR_URL = "#check-availability";
@@ -899,26 +898,6 @@ const Daycare = () => {
             </ul>
           </motion.div>
         </div>
-      </div>
-    </section>
-
-    {/* ═══════════ LIFESTYLE DIVIDER ═══════════ */}
-    <section className="relative min-h-[40vh] flex items-center overflow-hidden my-[60px]">
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-fixed"
-        style={{ backgroundImage: `url(${lifestyleDividerImg})` }}
-      />
-      <div className="absolute inset-0 bg-primary/20" />
-      <div className="relative z-10 container mx-auto px-4 py-20 md:py-28 text-center">
-        <motion.h2
-          className="font-display text-3xl md:text-5xl lg:text-6xl text-cream italic tracking-wider leading-tight"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
-          Your Dog's Home Away From Home
-        </motion.h2>
       </div>
     </section>
 
