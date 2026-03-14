@@ -502,33 +502,35 @@ const Daycare = () => {
       <div className="mb-16">
         <div
           ref={carouselViewportRef}
-          className="overflow-x-auto cursor-grab active:cursor-grabbing touch-pan-y select-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+          className="overflow-hidden touch-pan-y select-none [scrollbar-width:none] [-ms-overflow-style:none]"
           style={{ scrollbarWidth: "none", msOverflowStyle: "none", WebkitOverflowScrolling: "touch" }}
-          onPointerDown={handleCarouselPointerDown}
-          onPointerMove={handleCarouselPointerMove}
-          onPointerUp={handleCarouselPointerUp}
-          onPointerCancel={handleCarouselPointerUp}
           aria-label="Freedom Friday photo carousel"
         >
-          <div className="flex w-max">
-            {[...Array(2)].map((_, setIndex) => (
-              <div key={setIndex} className="flex">
-                {freedomFridayPhotos.map((photo, i) => (
-                  <div
-                    key={`${setIndex}-${i}`}
-                    className="w-72 h-48 md:w-96 md:h-64 mx-2 rounded-xl overflow-hidden shrink-0"
-                  >
-                    <img
-                      src={photo}
-                      alt={`Freedom Friday adventure ${i + 1}`}
-                      className="w-full h-full object-cover"
-                      draggable={false}
-                    />
-                  </div>
-                ))}
+          <motion.div
+            ref={carouselTrackRef}
+            className="flex w-max gap-4 px-2 cursor-grab active:cursor-grabbing"
+            drag="x"
+            dragConstraints={{ left: -dragLimit, right: 0 }}
+            dragElastic={0.2}
+            dragMomentum={true}
+            onDragStart={() => setIsCarouselDragging(true)}
+            onDragEnd={handleCarouselDragEnd}
+            style={{ x: carouselX }}
+          >
+            {freedomFridayPhotos.map((photo, i) => (
+              <div
+                key={i}
+                className="w-72 h-48 md:w-96 md:h-64 rounded-xl overflow-hidden shrink-0"
+              >
+                <img
+                  src={photo}
+                  alt={`Freedom Friday adventure ${i + 1}`}
+                  className="w-full h-full object-cover"
+                  draggable={false}
+                />
               </div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </div>
 
