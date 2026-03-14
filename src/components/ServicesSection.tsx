@@ -53,18 +53,23 @@ const ServicesSection = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {services.map((s, i) => {
-            const isGrooming = s.title === "Grooming";
+            const linkMap: Record<string, string> = {
+              Grooming: "/services",
+              Daycare: "/daycare",
+            };
+            const link = linkMap[s.title];
+            const isInteractive = !!link;
             const card = (
               <motion.div
                 key={s.title}
                 className={`bg-card rounded-2xl overflow-hidden shadow-card hover:shadow-warm transition-all duration-300 group ${
-                  isGrooming ? "cursor-pointer hover:-translate-y-1" : ""
+                  isInteractive ? "cursor-pointer hover:-translate-y-1" : ""
                 }`}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.15, duration: 0.6 }}
-                onClick={isGrooming ? () => { navigate("/services"); window.scrollTo(0, 0); } : undefined}
+                onClick={isInteractive ? () => { navigate(link); window.scrollTo(0, 0); } : undefined}
               >
                 <div className="overflow-hidden">
                   <img
@@ -79,7 +84,7 @@ const ServicesSection = () => {
                   <span
                     className="text-primary font-bold text-sm tracking-wide hover:text-primary/80 transition-colors"
                   >
-                    {isGrooming ? "Learn More →" : "Book Now →"}
+                    {isInteractive ? "Learn More →" : "Book Now →"}
                   </span>
                 </div>
               </motion.div>
