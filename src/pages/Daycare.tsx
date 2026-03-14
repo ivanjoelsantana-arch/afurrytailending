@@ -464,6 +464,17 @@ const Daycare = () => {
           </p>
         </motion.div>
 
+        {/* ── Regular Daycare ── */}
+        <motion.h3
+          className="font-display text-2xl md:text-3xl text-foreground text-center mb-8"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          Regular Daycare
+        </motion.h3>
+
         {/* Subscription Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto mb-12">
           {subscriptions.map((t, i) => (
@@ -490,7 +501,7 @@ const Daycare = () => {
         </div>
 
         {/* Single Day + Fairy Tail Day */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-20">
           {/* Single Day */}
           <motion.div
             className="bg-card rounded-2xl p-8 shadow-card border border-border"
@@ -525,17 +536,17 @@ const Daycare = () => {
                   Fairy Tail Day
                 </p>
               </div>
-              <p className="font-display text-5xl mb-3">$68</p>
+              <p className="font-display text-5xl mb-2">$67.00</p>
+              <p className="text-primary-foreground/60 text-xs mb-3">Valued at $82.00</p>
               <p className="text-primary-foreground/80 text-sm leading-relaxed mb-4">
-                The ultimate day for your pup — everything they deserve, all in
-                one package.
+                The ultimate day for the pup who deserves it all!
               </p>
               <ul className="space-y-2 text-sm">
                 {[
-                  "Full-day daycare",
-                  "Walk or treadmill session",
-                  "Gourmet food enrichment",
-                  "Nail trim included",
+                  "Full Day Daycare",
+                  "Nail Trim",
+                  "Enrichment Activity",
+                  "Feed Choice & Treat",
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-2">
                     <Star className="w-4 h-4 shrink-0 text-primary-foreground/60" />
@@ -544,6 +555,53 @@ const Daycare = () => {
                 ))}
               </ul>
             </div>
+          </motion.div>
+        </div>
+
+        {/* ── Training & Walk Packages ── */}
+        <motion.h3
+          className="font-display text-2xl md:text-3xl text-foreground text-center mb-8"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          Training &amp; Walk Packages
+        </motion.h3>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          {/* Combo Walks */}
+          <motion.div
+            className="bg-card rounded-2xl p-8 shadow-card border border-border"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <p className="text-primary font-bold text-sm tracking-widest uppercase mb-2">
+              Combo Walks
+            </p>
+            <p className="font-display text-5xl text-foreground mb-2">$290.00</p>
+            <p className="text-muted-foreground text-sm leading-relaxed">
+              Purchase 4 Group Walks + 4 Private Adventure Walks and receive 1 of each <strong className="text-foreground">FREE!</strong>
+            </p>
+          </motion.div>
+
+          {/* Private Adventure Walks */}
+          <motion.div
+            className="bg-card rounded-2xl p-8 shadow-card border border-border"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
+            <p className="text-primary font-bold text-sm tracking-widest uppercase mb-2">
+              Private Adventure Walks
+            </p>
+            <p className="font-display text-5xl text-foreground mb-2">$220.00</p>
+            <p className="text-muted-foreground text-sm leading-relaxed">
+              Purchase 4 Private Adventure Walks and receive 1 <strong className="text-foreground">FREE!</strong>
+            </p>
           </motion.div>
         </div>
       </div>
