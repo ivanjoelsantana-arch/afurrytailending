@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, Fragment } from "react";
 import { motion, useMotionValue } from "framer-motion";
 import {
   Users,
@@ -44,6 +44,8 @@ import ff9 from "@/assets/freedom-friday-9.jpg";
 import ff10 from "@/assets/freedom-friday-10.jpg";
 import ff11 from "@/assets/freedom-friday-11.jpg";
 import ff12 from "@/assets/freedom-friday-12.jpg";
+import adventureWalkThumb from "@/assets/adventure-walk-thumb.png";
+import { AnimatePresence } from "framer-motion";
 
 const GINGR_URL = "#check-availability";
 
@@ -113,13 +115,19 @@ const freedomFridayLoopPhotos = [...freedomFridayPhotos, ...freedomFridayPhotos]
 /* ── Add-ons ── */
 const addOns = [
   {
+    id: "adventure-walk",
     icon: TreePine,
-    title: "Private Adventure Walk",
-    price: "$25",
+    title: "1-Hour Private Adventure Walk",
+    price: "$25.00",
     description:
-      "A 1-hour personalized 'sniffari' or nature walk tailored to your dog's pace and curiosity.",
+      "Available to everyone! A personalized, one-on-one enrichment adventure tailored to your dog's favorite activities.",
+    expandable: true,
+    detail:
+      "Designed with each dog in mind, these walks are fully customized—from sniffaris and nature pond swims to local pet store visits, games of fetch, or off-leash freedom. We focus on one-on-one quality time to enrich your dog's life.",
+    thumb: adventureWalkThumb,
   },
   {
+    id: "group-walk",
     icon: Footprints,
     title: "Group Walk",
     price: "$15",
@@ -127,6 +135,7 @@ const addOns = [
       "A fun 30-minute social stroll with a small, compatible group of pups.",
   },
   {
+    id: "brain-games",
     icon: Brain,
     title: "Brain Games",
     price: "$3",
@@ -134,6 +143,7 @@ const addOns = [
       "Puzzle toys and cognitive challenges that tire the mind as much as the body.",
   },
   {
+    id: "treadmill",
     icon: Dumbbell,
     title: "Treadmill Session",
     price: "$5",
@@ -141,6 +151,7 @@ const addOns = [
       "Controlled cardio on a dog-safe treadmill — perfect for high-energy breeds.",
   },
   {
+    id: "food-enrichment",
     icon: UtensilsCrossed,
     title: "Gourmet Food Enrichment",
     price: "$5",
@@ -150,6 +161,7 @@ const addOns = [
 ];
 
 const Daycare = () => {
+  const [expandedAddon, setExpandedAddon] = useState<string | null>(null);
   const carouselViewportRef = useRef<HTMLDivElement>(null);
   const carouselTrackRef = useRef<HTMLDivElement>(null);
   const [dragLimit, setDragLimit] = useState(0);
@@ -612,32 +624,70 @@ const Daycare = () => {
         </motion.div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-          {addOns.map((a, i) => (
-            <motion.div
-              key={a.title}
-              className="bg-card rounded-2xl p-7 shadow-card hover:shadow-warm transition-all duration-300 border border-border"
-              custom={i}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={fadeUp}
-            >
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                  <a.icon className="w-5 h-5 text-primary" />
+          {addOns.map((a, i) => {
+            const isExpanded = expandedAddon === a.id;
+            const isExpandable = 'expandable' in a && a.expandable;
+
+            return (
+              <motion.div
+                key={a.id}
+                className="bg-card rounded-2xl p-7 shadow-card hover:shadow-warm transition-all duration-300 border border-border flex flex-col"
+                custom={i}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={fadeUp}
+              >
+                <div className="flex items-center gap-3 mb-4">
+                  {'thumb' in a && a.thumb ? (
+                    <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-primary/20 shrink-0">
+                      <img src={a.thumb} alt={a.title} className="w-full h-full object-cover" />
+                    </div>
+                  ) : (
+                    <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                      <a.icon className="w-5 h-5 text-primary" />
+                    </div>
+                  )}
+                  <div>
+                    <h3 className="font-display text-lg text-foreground leading-snug">
+                      {a.title}
+                    </h3>
+                    <p className="text-primary font-bold text-sm">{a.price}</p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="font-display text-lg text-foreground">
-                    {a.title}
-                  </h3>
-                  <p className="text-primary font-bold text-sm">{a.price}</p>
-                </div>
-              </div>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                {a.description}
-              </p>
-            </motion.div>
-          ))}
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  {a.description}
+                </p>
+
+                {isExpandable && (
+                  <>
+                    <AnimatePresence>
+                      {isExpanded && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.3, ease: "easeInOut" }}
+                          className="overflow-hidden"
+                        >
+                          <p className="text-muted-foreground text-sm leading-relaxed mt-3 pt-3 border-t border-border">
+                            {'detail' in a ? a.detail : ''}
+                          </p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                    <button
+                      onClick={() => setExpandedAddon(isExpanded ? null : a.id)}
+                      className="mt-4 text-primary font-bold text-xs tracking-wide uppercase hover:text-primary/80 transition-colors self-start flex items-center gap-1"
+                    >
+                      {isExpanded ? "Show Less" : "Learn More"}
+                      <ChevronRight className={`w-3.5 h-3.5 transition-transform duration-300 ${isExpanded ? "rotate-90" : ""}`} />
+                    </button>
+                  </>
+                )}
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>
