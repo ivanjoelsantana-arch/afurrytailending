@@ -268,30 +268,45 @@ const Daycare = () => (
               <PawPrint className="w-6 h-6 text-accent" />
             </div>
             <h2 className="font-display text-2xl md:text-3xl text-foreground">
-              New Client Evaluation
+              New Client Evaluation & Policies
             </h2>
           </div>
-          <div className="space-y-4 text-muted-foreground leading-relaxed">
+          <div className="space-y-6 text-muted-foreground leading-relaxed">
+            <div>
+              <p className="mb-4">
+                Your dog's first day includes a gentle evaluation to ensure they are the perfect fit for our pack. We assess:
+              </p>
+              <ul className="space-y-3 ml-4">
+                <li className="flex gap-3">
+                  <span className="text-primary mt-1.5">•</span>
+                  <span><strong className="text-foreground">Kennel Manners:</strong> Can your dog settle comfortably in a kennel?</span>
+                </li>
+                <li className="flex gap-3">
+                  <span className="text-primary mt-1.5">•</span>
+                  <span><strong className="text-foreground">Overall Comfort:</strong> How well do they adjust to our environment?</span>
+                </li>
+                <li className="flex gap-3">
+                  <span className="text-primary mt-1.5">•</span>
+                  <span><strong className="text-foreground">Safety & Temperament:</strong> We maintain a strictly zero-aggression policy.</span>
+                </li>
+              </ul>
+            </div>
             <p>
-              Your dog's first day with us includes a structured evaluation to ensure our environment is the perfect fit. We assess:
-            </p>
-            <ul className="space-y-3 ml-4">
-              <li className="flex gap-3">
-                <span className="text-primary mt-1.5">•</span>
-                <span><strong className="text-foreground">Kennel Manners:</strong> Can your dog settle comfortably in a kennel?</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="text-primary mt-1.5">•</span>
-                <span><strong className="text-foreground">Overall Comfort:</strong> How well do they adjust to being in our care?</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="text-primary mt-1.5">•</span>
-                <span><strong className="text-foreground">Safety & Temperament:</strong> We prioritize a zero-aggression policy toward our staff and other dogs.</span>
-              </li>
-            </ul>
-            <p className="pt-2">
               We understand that some dogs may need a little extra time to adjust to a new pack. We are committed to working patiently with your pet to ensure a positive and enriching experience for everyone.
             </p>
+            <div className="pt-4 border-t border-border">
+              <h3 className="font-display text-lg text-foreground mb-3">Additional Notes</h3>
+              <ul className="space-y-3 ml-4">
+                <li className="flex gap-3">
+                  <span className="text-primary mt-1.5">•</span>
+                  <span><strong className="text-foreground">Feeding:</strong> If your dog will be here during mealtime, please pack their food in a container clearly labeled with their name and feeding schedule.</span>
+                </li>
+                <li className="flex gap-3">
+                  <span className="text-primary mt-1.5">•</span>
+                  <span><strong className="text-foreground">Grooming Add-ons:</strong> We offer nail trims, baths, and brush-outs during their daycare day. Please request these in advance, as our grooming schedule fills up quickly.</span>
+                </li>
+              </ul>
+            </div>
           </div>
         </motion.div>
       </div>
