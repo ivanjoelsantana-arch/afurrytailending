@@ -511,7 +511,6 @@ const Daycare = () => {
             dragConstraints={{ left: -dragLimit, right: 0 }}
             dragElastic={0.2}
             dragMomentum={true}
-            onDragStart={() => setIsCarouselDragging(true)}
             onDragEnd={handleCarouselDragEnd}
             style={{ x: carouselX }}
           >
