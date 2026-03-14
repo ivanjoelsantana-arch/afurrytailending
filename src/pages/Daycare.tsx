@@ -226,6 +226,33 @@ const Daycare = () => (
       </div>
     </section>
 
+    {/* ═══════════ PLAY PARK FEATURE ═══════════ */}
+    <section className="relative min-h-[50vh] flex items-center overflow-hidden">
+      <img
+        src={playParkImg}
+        alt="Dogs playing in our expansive 6,000 sqft outdoor play park"
+        className="absolute inset-0 w-full h-full object-cover"
+      />
+      <div className="absolute inset-0 bg-hero-overlay" />
+
+      <div className="relative z-10 container mx-auto px-4 py-20 md:py-28 text-center">
+        <motion.h2
+          className="font-display text-3xl md:text-5xl lg:text-6xl text-cream leading-tight drop-shadow-lg"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
+          Expansive Fun in Our New{" "}
+          <span className="italic font-medium">6,000 sqft</span>{" "}
+          <br className="hidden md:block" />
+          Fenced Outdoor Play Park!
+        </motion.h2>
+      </div>
+
+      <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-background to-transparent" />
+    </section>
+
     {/* ═══════════ EVALUATION INFO ═══════════ */}
     <section className="py-20 md:py-24">
       <div className="container mx-auto px-4 max-w-3xl">
