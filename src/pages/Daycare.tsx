@@ -723,7 +723,7 @@ const Daycare = () => {
     </section>
 
     {/* ═══════════ ADD-ONS ═══════════ */}
-    <section className="py-24 md:py-32">
+    <section className="py-10 md:py-14">
       <div className="container mx-auto px-4">
         <motion.div
           className="text-center max-w-3xl mx-auto mb-16"
