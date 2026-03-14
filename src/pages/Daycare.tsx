@@ -906,7 +906,7 @@ const Daycare = () => {
     <section className="relative py-10 md:py-14 overflow-hidden">
       {/* Background facility image */}
       <img
-        src={daycareNewImg}
+        src={facilityBuildingImg}
         alt="A Furry Tail Ending facility"
         className="absolute inset-0 w-full h-full object-cover"
       />
