@@ -577,7 +577,7 @@ const Daycare = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          Daycare + Walk Bundle
+          Daycare + Group Walk Bundle
         </motion.h3>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-20">
