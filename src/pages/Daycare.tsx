@@ -44,6 +44,8 @@ import ff9 from "@/assets/freedom-friday-9.jpg";
 import ff10 from "@/assets/freedom-friday-10.jpg";
 import ff11 from "@/assets/freedom-friday-11.jpg";
 import ff12 from "@/assets/freedom-friday-12.jpg";
+import adventureWalkThumb from "@/assets/adventure-walk-thumb.png";
+import { AnimatePresence } from "framer-motion";
 
 const GINGR_URL = "#check-availability";
 
