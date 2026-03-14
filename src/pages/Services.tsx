@@ -246,7 +246,7 @@ const Services = () =>
     </section>
 
     {/* Policy Accordion */}
-    <section className="md:py-20 py-[25px]">
+    <section className="py-[42px] md:py-[50px]">
       <div className="container mx-auto px-4 max-w-2xl">
         <motion.div
         initial={{ opacity: 0, y: 16 }}
