@@ -854,6 +854,7 @@ const Daycare = () => {
 
     <Footer />
   </main>
-);
+  );
+};
 
 export default Daycare;
