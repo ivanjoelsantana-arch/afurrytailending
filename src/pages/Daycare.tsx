@@ -27,6 +27,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import heroImg from "@/assets/daycare-hero.jpg";
+import playParkImg from "@/assets/daycare-play-park.jpg";
 
 const GINGR_URL = "#check-availability";
 
