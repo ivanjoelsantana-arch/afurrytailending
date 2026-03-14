@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import {
   Users,
+  Activity,
   Brain,
   Heart,
   ShieldCheck,
@@ -45,6 +46,12 @@ const benefits = [
     title: "Socialization",
     description:
       "Supervised group play builds confidence, teaches healthy boundaries, and creates lasting friendships.",
+  },
+  {
+    icon: Activity,
+    title: "Exercise",
+    description:
+      "From high-energy play in our 6,000 sqft park to structured movement, we ensure your dog stays active, healthy, and physically fulfilled.",
   },
   {
     icon: Brain,
