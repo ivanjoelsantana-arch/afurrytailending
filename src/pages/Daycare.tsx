@@ -124,7 +124,7 @@ const addOns = [
     expandable: true,
     detail:
       "Designed with each dog in mind, these walks are fully customized—from sniffaris and nature pond swims to local pet store visits, games of fetch, or off-leash freedom. We focus on one-on-one quality time to enrich your dog's life.",
-    thumb: adventureWalkThumb,
+    
   },
   {
     id: "group-walk",
