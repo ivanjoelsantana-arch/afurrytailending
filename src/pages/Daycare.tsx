@@ -569,7 +569,7 @@ const Daycare = () => {
           </motion.div>
         </div>
 
-        {/* ── Daycare + Enrichment Bundles ── */}
+        {/* ── Daycare + Walk Bundle ── */}
         <motion.h3
           className="font-display text-2xl md:text-3xl text-foreground text-center mb-8"
           initial={{ opacity: 0, y: 16 }}
@@ -577,7 +577,7 @@ const Daycare = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          Daycare + Enrichment Bundles
+          Daycare + Walk Bundle
         </motion.h3>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-20">
@@ -589,12 +589,6 @@ const Daycare = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="absolute top-4 right-4">
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-bold tracking-wide uppercase">
-                <Sparkles className="w-3 h-3 mr-1" />
-                Popular Bundle
-              </span>
-            </div>
             <p className="text-primary font-bold text-sm tracking-widest uppercase mb-2">
               Daycare + Group Walks (8 Days)
             </p>
@@ -610,12 +604,6 @@ const Daycare = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            <div className="absolute top-4 right-4">
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-bold tracking-wide uppercase">
-                <Sparkles className="w-3 h-3 mr-1" />
-                Popular Bundle
-              </span>
-            </div>
             <p className="text-primary font-bold text-sm tracking-widest uppercase mb-2">
               Daycare + Group Walks (10 Days)
             </p>
@@ -624,7 +612,7 @@ const Daycare = () => {
           </motion.div>
         </div>
 
-        {/* ── Training & Walk Packages ── */}
+        {/* ── The Active & Adventure Club ── */}
         <motion.h3
           className="font-display text-2xl md:text-3xl text-foreground text-center mb-8"
           initial={{ opacity: 0, y: 16 }}
@@ -632,7 +620,7 @@ const Daycare = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          Training &amp; Walk Packages
+          The Active &amp; Adventure Club
         </motion.h3>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
