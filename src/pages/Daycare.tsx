@@ -85,7 +85,7 @@ const subscriptions = [
   { days: 8, price: "$224", perDay: "$28" },
   { days: 10, price: "$270", perDay: "$27" },
   { days: 15, price: "$375", perDay: "$25" },
-  { days: 20, price: "$460", perDay: "$23" },
+  { days: 20, price: "$400", perDay: "$20" },
 ];
 
 /* ── Add-ons ── */
