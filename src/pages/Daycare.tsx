@@ -151,7 +151,6 @@ const addOns = [
 const Daycare = () => {
   const carouselViewportRef = useRef<HTMLDivElement>(null);
   const dragStateRef = useRef({
-    pointerId: -1,
     startX: 0,
     startScrollLeft: 0,
   });
@@ -170,7 +169,6 @@ const Daycare = () => {
     }
 
     dragStateRef.current = {
-      pointerId: event.pointerId,
       startX: event.clientX,
       startScrollLeft: viewport.scrollLeft,
     };
