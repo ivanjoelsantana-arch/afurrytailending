@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import heroImg from "@/assets/hero-dogs.jpg";
+import heroImg from "@/assets/hero-dogs-new.jpg";
 import logo from "@/assets/logo-new.png";
 
 const CTA_URL = "#check-availability";
