@@ -903,68 +903,49 @@ const Daycare = () => {
     </section>
 
     {/* ═══════════ LOGISTICS & HOURS ═══════════ */}
-    <section className="relative py-10 md:py-14 overflow-hidden">
-      {/* Background facility image */}
+    <section className="relative py-16 md:py-24 overflow-hidden">
+      {/* Background facility image — natural colors, no tint */}
       <img
         src={facilityBuildingImg}
-        alt="A Furry Tail Ending facility"
+        alt="A Furry Tail Ending facility with branded van"
         className="absolute inset-0 w-full h-full object-cover"
       />
-      {/* Subtle dark overlay using primary brand color */}
-      <div className="absolute inset-0 bg-primary/25" />
 
-      <div className="container relative z-10 mx-auto px-4 max-w-3xl">
+      <div className="container relative z-10 mx-auto px-4 flex justify-end">
         <motion.div
-          className="bg-cream/95 backdrop-blur-sm rounded-2xl shadow-card p-8 md:p-12 border border-border"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          className="w-full max-w-md backdrop-blur-md bg-background/60 rounded-2xl p-8 md:p-10 border border-border/30 shadow-lg"
+          initial={{ opacity: 0, x: 30 }}
+          whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.7 }}
         >
-          <div className="flex items-center gap-3 mb-8">
-            <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-              <Clock className="w-5 h-5 text-primary" />
-            </div>
+          <div className="flex items-center gap-3 mb-6">
+            <Clock className="w-5 h-5 text-primary" />
             <h3 className="font-display text-xl md:text-2xl text-foreground">
               Hours &amp; Logistics
             </h3>
           </div>
 
-          <div className="space-y-8">
-            {/* Hours */}
-            <div className="flex gap-4">
-              <div className="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center shrink-0 mt-0.5">
-                <CalendarDays className="w-4 h-4 text-accent" />
-              </div>
-              <div>
-                <p className="text-foreground leading-relaxed">
-                  <strong className="font-semibold">Hours:</strong> Monday – Friday, 7:30 AM – 6:00 PM. Saturday daycare is available by request—please inquire to book.
-                </p>
-              </div>
+          <div className="space-y-5">
+            <div className="flex gap-3">
+              <CalendarDays className="w-4 h-4 text-accent shrink-0 mt-1" />
+              <p className="text-foreground text-sm leading-relaxed">
+                <strong className="font-semibold">Hours:</strong> Monday – Friday, 7:30 AM – 6:00 PM. Saturday daycare is available by request—please inquire to book.
+              </p>
             </div>
 
-            {/* Booking */}
-            <div className="flex gap-4">
-              <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
-                <Smartphone className="w-4 h-4 text-primary" />
-              </div>
-              <div>
-                <p className="text-foreground leading-relaxed">
-                  <strong className="font-semibold">Booking:</strong> Reserve your spot via the Gingr Pet Parent app (Facility Code: 939034), by phone, or in person. Same-day bookings are welcome based on availability!
-                </p>
-              </div>
+            <div className="flex gap-3">
+              <Smartphone className="w-4 h-4 text-primary shrink-0 mt-1" />
+              <p className="text-foreground text-sm leading-relaxed">
+                <strong className="font-semibold">Booking:</strong> Reserve your spot via the Gingr Pet Parent app (Facility Code: 939034), by phone, or in person. Same-day bookings are welcome based on availability!
+              </p>
             </div>
 
-            {/* Payment */}
-            <div className="flex gap-4">
-              <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
-                <CreditCard className="w-4 h-4 text-primary" />
-              </div>
-              <div>
-                <p className="text-foreground leading-relaxed">
-                  <strong className="font-semibold">Payment:</strong> We accept all major forms of payment.
-                </p>
-              </div>
+            <div className="flex gap-3">
+              <CreditCard className="w-4 h-4 text-primary shrink-0 mt-1" />
+              <p className="text-foreground text-sm leading-relaxed">
+                <strong className="font-semibold">Payment:</strong> We accept all major forms of payment.
+              </p>
             </div>
           </div>
         </motion.div>
