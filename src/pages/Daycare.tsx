@@ -476,7 +476,7 @@ const Daycare = () => {
         </motion.h3>
 
         {/* Subscription Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-5xl mx-auto mb-8">
           {subscriptions.map((t, i) => (
             <motion.div
               key={t.days}
