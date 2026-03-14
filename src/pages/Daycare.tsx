@@ -153,7 +153,6 @@ const Daycare = () => {
   const carouselTrackRef = useRef<HTMLDivElement>(null);
   const [dragLimit, setDragLimit] = useState(0);
   const [cardStride, setCardStride] = useState(0);
-  const [isCarouselDragging, setIsCarouselDragging] = useState(false);
   const carouselX = useMotionValue(0);
 
   useEffect(() => {
