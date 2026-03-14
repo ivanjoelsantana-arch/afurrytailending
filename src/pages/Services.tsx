@@ -153,7 +153,7 @@ const Services = () =>
     <section className="md:py-14 bg-warm-gradient py-10">
       <div className="container mx-auto px-4">
         <motion.div
-        className="text-center mb-14"
+        className="text-center mb-8"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
