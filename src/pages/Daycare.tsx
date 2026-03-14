@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import {
   Users,
+  Activity,
   Brain,
   Heart,
   ShieldCheck,
@@ -45,6 +46,12 @@ const benefits = [
     title: "Socialization",
     description:
       "Supervised group play builds confidence, teaches healthy boundaries, and creates lasting friendships.",
+  },
+  {
+    icon: Activity,
+    title: "Exercise",
+    description:
+      "From high-energy play in our 6,000 sqft park to structured movement, we ensure your dog stays active, healthy, and physically fulfilled.",
   },
   {
     icon: Brain,
@@ -192,7 +199,7 @@ const Daycare = () => (
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {benefits.map((b, i) => (
             <motion.div
               key={b.title}
