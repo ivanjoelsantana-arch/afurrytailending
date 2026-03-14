@@ -546,7 +546,7 @@ const Daycare = () => {
         <div
           ref={carouselViewportRef}
           className="overflow-x-auto cursor-grab active:cursor-grabbing touch-pan-y select-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
-          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none", WebkitOverflowScrolling: "touch" }}
           onPointerDown={handleCarouselPointerDown}
           onPointerMove={handleCarouselPointerMove}
           onPointerUp={handleCarouselPointerUp}
@@ -554,10 +554,7 @@ const Daycare = () => {
           onPointerLeave={handleCarouselPointerUp}
           aria-label="Freedom Friday photo carousel"
         >
-          <div
-            className="flex w-max animate-marquee"
-            style={{ animationPlayState: isCarouselPaused ? "paused" : "running" }}
-          >
+          <div className="flex w-max">
             {[...Array(2)].map((_, setIndex) => (
               <div key={setIndex} className="flex">
                 {freedomFridayPhotos.map((photo, i) => (
