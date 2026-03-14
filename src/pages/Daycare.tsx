@@ -31,7 +31,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import heroImg from "@/assets/daycare-hero.jpg";
-import daycareNewImg from "@/assets/daycare-new.jpg";
+import facilityBuildingImg from "@/assets/facility-building.jpg";
 import playParkImg from "@/assets/daycare-play-park.jpg";
 import ff1 from "@/assets/freedom-friday-1.jpg";
 import ff2 from "@/assets/freedom-friday-2.jpg";
@@ -906,7 +906,7 @@ const Daycare = () => {
     <section className="relative py-10 md:py-14 overflow-hidden">
       {/* Background facility image */}
       <img
-        src={daycareNewImg}
+        src={facilityBuildingImg}
         alt="A Furry Tail Ending facility"
         className="absolute inset-0 w-full h-full object-cover"
       />
