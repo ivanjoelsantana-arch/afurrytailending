@@ -156,6 +156,45 @@ const Daycare = () => {
   });
   const [isDraggingCarousel, setIsDraggingCarousel] = useState(false);
   const [isCarouselPaused, setIsCarouselPaused] = useState(false);
+  const autoScrollFrameRef = useRef<number | null>(null);
+  const lastFrameTimeRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const viewport = carouselViewportRef.current;
+
+    if (!viewport) {
+      return;
+    }
+
+    const autoScroll = (time: number) => {
+      if (lastFrameTimeRef.current === null) {
+        lastFrameTimeRef.current = time;
+      }
+
+      const delta = time - lastFrameTimeRef.current;
+      lastFrameTimeRef.current = time;
+
+      if (!isDraggingCarousel && !isCarouselPaused) {
+        viewport.scrollLeft += delta * 0.045;
+
+        const loopWidth = viewport.scrollWidth / 2;
+        if (viewport.scrollLeft >= loopWidth) {
+          viewport.scrollLeft -= loopWidth;
+        }
+      }
+
+      autoScrollFrameRef.current = window.requestAnimationFrame(autoScroll);
+    };
+
+    autoScrollFrameRef.current = window.requestAnimationFrame(autoScroll);
+
+    return () => {
+      if (autoScrollFrameRef.current !== null) {
+        window.cancelAnimationFrame(autoScrollFrameRef.current);
+      }
+      lastFrameTimeRef.current = null;
+    };
+  }, [isDraggingCarousel, isCarouselPaused]);
 
   const handleCarouselPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === "mouse" && event.button !== 0) {
@@ -189,6 +228,7 @@ const Daycare = () => {
       return;
     }
 
+    event.preventDefault();
     const distance = event.clientX - dragStateRef.current.startX;
     viewport.scrollLeft = dragStateRef.current.startScrollLeft - distance;
   };
