@@ -662,7 +662,7 @@ const Daycare = () => {
     </section>
 
     {/* ═══════════ FREEDOM FRIDAY ═══════════ */}
-    <section className="py-24 md:py-32 overflow-hidden">
+    <section className="py-10 md:py-14 overflow-hidden">
       {/* Marquee Carousel */}
       <div className="mb-16">
         <div
