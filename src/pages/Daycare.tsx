@@ -962,7 +962,7 @@ const Daycare = () => {
     </section>
 
     {/* ═══════════ CANCELLATION POLICY ═══════════ */}
-    <section className="pb-10 md:pb-14">
+    <section className="py-[42px] md:py-[50px]">
       <div className="container mx-auto px-4 max-w-2xl">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -971,28 +971,24 @@ const Daycare = () => {
           transition={{ duration: 0.5 }}
         >
           <Accordion type="single" collapsible>
-            <AccordionItem
-              value="cancellation"
-              className="border rounded-2xl px-6 md:px-8 border-border"
-            >
+            <AccordionItem value="policy" className="border rounded-2xl px-6 md:px-8 border-border">
               <AccordionTrigger className="hover:no-underline py-5">
                 <span className="font-display text-lg md:text-xl text-foreground">
-                  Cancellation Policy
+                  Cancellation &amp; Appointment Policy
                 </span>
               </AccordionTrigger>
               <AccordionContent>
                 <div className="space-y-3 text-muted-foreground text-sm leading-relaxed pb-2">
-                  <p>
-                    We kindly ask for{" "}
-                    <strong className="text-foreground">
-                      at least 24 hours' notice
-                    </strong>{" "}
-                    for any cancellations or rescheduling. Late cancellations or
-                    no-shows may be subject to a fee.
+                  <p className="font-normal">
+                    We kindly ask for <strong className="text-foreground">at least 24 hours' notice</strong> for any
+                    cancellations or rescheduling. Late cancellations or no-shows
+                    may be subject to a fee.
                   </p>
                   <p>
-                    Subscription days are non-refundable and do not roll over
-                    month to month. Unused days will not be credited.
+                    If we do not receive notice or insufficient notice, you will be charged 50% of your original appointment to cover our time before another appointment can be made.
+                  </p>
+                  <p>
+                    If there are two no-shows or insufficient cancellations, the missed appointment needs to be paid in full before another can be made. We will also ask to have a credit card kept on file.
                   </p>
                 </div>
               </AccordionContent>
