@@ -148,9 +148,71 @@ const addOns = [
   },
 ];
 
-const Daycare = () => (
-  <main className="overflow-hidden">
-    <Navbar />
+const Daycare = () => {
+  const carouselViewportRef = useRef<HTMLDivElement>(null);
+  const dragStateRef = useRef({
+    pointerId: -1,
+    startX: 0,
+    startScrollLeft: 0,
+  });
+  const [isDraggingCarousel, setIsDraggingCarousel] = useState(false);
+  const [isCarouselPaused, setIsCarouselPaused] = useState(false);
+
+  const handleCarouselPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "mouse" && event.button !== 0) {
+      return;
+    }
+
+    const viewport = carouselViewportRef.current;
+
+    if (!viewport) {
+      return;
+    }
+
+    dragStateRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startScrollLeft: viewport.scrollLeft,
+    };
+
+    viewport.setPointerCapture(event.pointerId);
+    setIsDraggingCarousel(true);
+    setIsCarouselPaused(true);
+  };
+
+  const handleCarouselPointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (!isDraggingCarousel) {
+      return;
+    }
+
+    const viewport = carouselViewportRef.current;
+
+    if (!viewport) {
+      return;
+    }
+
+    const distance = event.clientX - dragStateRef.current.startX;
+    viewport.scrollLeft = dragStateRef.current.startScrollLeft - distance;
+  };
+
+  const handleCarouselPointerUp = (event: PointerEvent<HTMLDivElement>) => {
+    if (!isDraggingCarousel) {
+      return;
+    }
+
+    const viewport = carouselViewportRef.current;
+
+    if (viewport && viewport.hasPointerCapture(event.pointerId)) {
+      viewport.releasePointerCapture(event.pointerId);
+    }
+
+    setIsDraggingCarousel(false);
+    setIsCarouselPaused(false);
+  };
+
+  return (
+    <main className="overflow-hidden">
+      <Navbar />
 
     {/* ═══════════ HERO ═══════════ */}
     <section className="relative min-h-[70vh] flex items-center overflow-hidden mt-14">
