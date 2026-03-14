@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 const CTA_URL = "#check-availability";
 
 const CTASection = () => (
-  <section id="check-availability" className="py-24 md:py-32 bg-primary relative overflow-hidden">
+  <section id="check-availability" className="py-10 md:py-14 bg-primary relative overflow-hidden">
     {/* Decorative circles */}
     <div className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-primary-foreground/5" />
     <div className="absolute -bottom-16 -left-16 w-60 h-60 rounded-full bg-primary-foreground/5" />

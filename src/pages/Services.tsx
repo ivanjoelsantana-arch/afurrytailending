@@ -150,10 +150,10 @@ const Services = () =>
     </section>
 
     {/* À La Carte */}
-    <section className="md:py-28 bg-warm-gradient py-[57px]">
+    <section className="md:py-14 bg-warm-gradient py-10">
       <div className="container mx-auto px-4">
         <motion.div
-        className="text-center mb-14"
+        className="text-center mb-8"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -313,7 +313,7 @@ const Services = () =>
     </section>
 
     {/* Sticky CTA */}
-    <section className="py-16 md:py-20 bg-primary relative overflow-hidden">
+    <section className="py-10 md:py-14 bg-primary relative overflow-hidden">
       <div className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-primary-foreground/5" />
       <div className="absolute -bottom-16 -left-16 w-60 h-60 rounded-full bg-primary-foreground/5" />
 

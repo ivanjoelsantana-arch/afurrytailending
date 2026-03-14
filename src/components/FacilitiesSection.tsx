@@ -3,10 +3,10 @@ import outdoorImg from "@/assets/facility-outdoor.jpg";
 import indoorImg from "@/assets/facility-indoor.jpg";
 
 const FacilitiesSection = () => (
-  <section id="facilities" className="py-24 md:py-32 bg-background">
+  <section id="facilities" className="py-10 md:py-14 bg-background">
     <div className="container mx-auto px-4">
       <motion.div
-        className="text-center max-w-3xl mx-auto mb-16"
+        className="text-center max-w-3xl mx-auto mb-8"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}

@@ -314,10 +314,10 @@ const Daycare = () => {
     </section>
 
     {/* ═══════════ BENEFITS ═══════════ */}
-    <section className="py-24 md:py-32 bg-warm-gradient">
+    <section className="py-10 md:py-14 bg-warm-gradient">
       <div className="container mx-auto px-4">
         <motion.div
-          className="text-center max-w-3xl mx-auto mb-16"
+          className="text-center max-w-3xl mx-auto mb-8"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -366,7 +366,7 @@ const Daycare = () => {
       />
       <div className="absolute inset-0 bg-hero-overlay" />
 
-      <div className="relative z-10 container mx-auto px-4 py-20 md:py-28 text-center">
+      <div className="relative z-10 container mx-auto px-4 py-10 md:py-14 text-center">
         <motion.h2
           className="font-display text-3xl md:text-5xl lg:text-6xl text-cream leading-tight drop-shadow-lg"
           initial={{ opacity: 0, y: 24 }}
@@ -385,7 +385,7 @@ const Daycare = () => {
     </section>
 
     {/* ═══════════ EVALUATION INFO ═══════════ */}
-    <section className="py-20 md:py-24">
+    <section className="py-10 md:py-14">
       <div className="container mx-auto px-4 max-w-3xl">
         <motion.div
           className="bg-card rounded-2xl shadow-card p-8 md:p-12 border border-border"
@@ -444,10 +444,10 @@ const Daycare = () => {
     </section>
 
     {/* ═══════════ PRICING ═══════════ */}
-    <section className="py-24 md:py-32 bg-warm-gradient">
+    <section className="py-10 md:py-14 bg-warm-gradient">
       <div className="container mx-auto px-4">
         <motion.div
-          className="text-center max-w-3xl mx-auto mb-16"
+          className="text-center max-w-3xl mx-auto mb-8"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -476,7 +476,7 @@ const Daycare = () => {
         </motion.h3>
 
         {/* Subscription Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-5xl mx-auto mb-8">
           {subscriptions.map((t, i) => (
             <motion.div
               key={t.days}
@@ -501,7 +501,7 @@ const Daycare = () => {
         </div>
 
         {/* Single Day + Fairy Tail Day */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto mb-10">
           {/* Single Day */}
           <motion.div
             className="bg-card rounded-2xl p-8 shadow-card border border-border"
@@ -580,7 +580,7 @@ const Daycare = () => {
           Daycare + Group Walk Bundle
         </motion.h3>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto mb-10">
           {/* 8-Day Walk Bundle */}
           <motion.div
             className="relative bg-card rounded-2xl p-8 shadow-card border border-border overflow-hidden"
@@ -623,7 +623,7 @@ const Daycare = () => {
           The Active &amp; Adventure Club
         </motion.h3>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
           {/* Combo Walks */}
           <motion.div
             className="bg-card rounded-2xl p-8 shadow-card border border-border"
@@ -662,9 +662,9 @@ const Daycare = () => {
     </section>
 
     {/* ═══════════ FREEDOM FRIDAY ═══════════ */}
-    <section className="py-24 md:py-32 overflow-hidden">
+    <section className="py-10 md:py-14 overflow-hidden">
       {/* Marquee Carousel */}
-      <div className="mb-16">
+      <div className="mb-8">
         <div
           ref={carouselViewportRef}
           className="overflow-hidden touch-pan-y select-none [scrollbar-width:none] [-ms-overflow-style:none]"
@@ -723,10 +723,10 @@ const Daycare = () => {
     </section>
 
     {/* ═══════════ ADD-ONS ═══════════ */}
-    <section className="py-24 md:py-32">
+    <section className="py-10 md:py-14">
       <div className="container mx-auto px-4">
         <motion.div
-          className="text-center max-w-3xl mx-auto mb-16"
+          className="text-center max-w-3xl mx-auto mb-8"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -807,10 +807,10 @@ const Daycare = () => {
     </section>
 
     {/* ═══════════ SPECIAL PROGRAMS ═══════════ */}
-    <section className="py-24 md:py-32 bg-warm-gradient">
+    <section className="py-10 md:py-14 bg-warm-gradient">
       <div className="container mx-auto px-4">
         <motion.div
-          className="text-center max-w-3xl mx-auto mb-16"
+          className="text-center max-w-3xl mx-auto mb-8"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -902,7 +902,7 @@ const Daycare = () => {
     </section>
 
     {/* ═══════════ LOGISTICS & HOURS ═══════════ */}
-    <section className="py-16 md:py-20">
+    <section className="py-10 md:py-14">
       <div className="container mx-auto px-4 max-w-3xl">
         <motion.div
           className="bg-card rounded-2xl shadow-card p-8 md:p-12 border border-border"
@@ -962,7 +962,7 @@ const Daycare = () => {
     </section>
 
     {/* ═══════════ CANCELLATION POLICY ═══════════ */}
-    <section className="pb-16 md:pb-20">
+    <section className="pb-10 md:pb-14">
       <div className="container mx-auto px-4 max-w-2xl">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -1003,7 +1003,7 @@ const Daycare = () => {
     </section>
 
     {/* ═══════════ CTA ═══════════ */}
-    <section className="py-16 md:py-20 bg-primary relative overflow-hidden">
+    <section className="py-10 md:py-14 bg-primary relative overflow-hidden">
       <div className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-primary-foreground/5" />
       <div className="absolute -bottom-16 -left-16 w-60 h-60 rounded-full bg-primary-foreground/5" />
 
