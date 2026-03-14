@@ -505,7 +505,8 @@ const Daycare = () => {
       <div className="mb-16">
         <div
           ref={carouselViewportRef}
-          className="overflow-x-auto cursor-grab active:cursor-grabbing touch-pan-y select-none"
+          className="overflow-x-auto cursor-grab active:cursor-grabbing touch-pan-y select-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           onPointerDown={handleCarouselPointerDown}
           onPointerMove={handleCarouselPointerMove}
           onPointerUp={handleCarouselPointerUp}
@@ -528,6 +529,7 @@ const Daycare = () => {
                       src={photo}
                       alt={`Freedom Friday adventure ${i + 1}`}
                       className="w-full h-full object-cover"
+                      draggable={false}
                     />
                   </div>
                 ))}
