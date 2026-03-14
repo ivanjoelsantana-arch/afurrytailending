@@ -569,6 +569,61 @@ const Daycare = () => {
           </motion.div>
         </div>
 
+        {/* ── Daycare + Enrichment Bundles ── */}
+        <motion.h3
+          className="font-display text-2xl md:text-3xl text-foreground text-center mb-8"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          Daycare + Enrichment Bundles
+        </motion.h3>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-20">
+          {/* 8-Day Walk Bundle */}
+          <motion.div
+            className="relative bg-card rounded-2xl p-8 shadow-card border border-border overflow-hidden"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <div className="absolute top-4 right-4">
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-bold tracking-wide uppercase">
+                <Sparkles className="w-3 h-3 mr-1" />
+                Popular Bundle
+              </span>
+            </div>
+            <p className="text-primary font-bold text-sm tracking-widest uppercase mb-2">
+              Daycare + Group Walks (8 Days)
+            </p>
+            <p className="font-display text-5xl text-foreground mb-2">$344.00</p>
+            <p className="text-muted-foreground text-sm">$43/day</p>
+          </motion.div>
+
+          {/* 10-Day Walk Bundle */}
+          <motion.div
+            className="relative bg-card rounded-2xl p-8 shadow-card border border-border overflow-hidden"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
+            <div className="absolute top-4 right-4">
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-bold tracking-wide uppercase">
+                <Sparkles className="w-3 h-3 mr-1" />
+                Popular Bundle
+              </span>
+            </div>
+            <p className="text-primary font-bold text-sm tracking-widest uppercase mb-2">
+              Daycare + Group Walks (10 Days)
+            </p>
+            <p className="font-display text-5xl text-foreground mb-2">$400.00</p>
+            <p className="text-muted-foreground text-sm">$40/day</p>
+          </motion.div>
+        </div>
+
         {/* ── Training & Walk Packages ── */}
         <motion.h3
           className="font-display text-2xl md:text-3xl text-foreground text-center mb-8"
