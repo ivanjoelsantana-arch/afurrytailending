@@ -299,7 +299,7 @@ const Daycare = () => (
               <ul className="space-y-3 ml-4">
                 <li className="flex gap-3">
                   <span className="text-primary mt-1.5">•</span>
-                  <span><strong className="text-foreground">Feeding:</strong> If your dog will be here during mealtime, please pack their food in a container clearly labeled with their name and feeding schedule.</span>
+                  <span><strong className="text-foreground">Feeding:</strong> If your dog will be here during mealtime, feel free to pack their food in a container clearly labeled with their name and feeding schedule.</span>
                 </li>
                 <li className="flex gap-3">
                   <span className="text-primary mt-1.5">•</span>
