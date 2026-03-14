@@ -505,23 +505,37 @@ const Daycare = () => {
     <section className="py-24 md:py-32 overflow-hidden">
       {/* Marquee Carousel */}
       <div className="mb-16">
-        <div className="flex w-max animate-marquee">
-          {[...Array(2)].map((_, setIndex) => (
-            <div key={setIndex} className="flex">
-              {freedomFridayPhotos.map((photo, i) => (
-                <div
-                  key={`${setIndex}-${i}`}
-                  className="w-72 h-48 md:w-96 md:h-64 mx-2 rounded-xl overflow-hidden shrink-0"
-                >
-                  <img
-                    src={photo}
-                    alt={`Freedom Friday adventure ${i + 1}`}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              ))}
-            </div>
-          ))}
+        <div
+          ref={carouselViewportRef}
+          className="overflow-x-auto cursor-grab active:cursor-grabbing touch-pan-y select-none"
+          onPointerDown={handleCarouselPointerDown}
+          onPointerMove={handleCarouselPointerMove}
+          onPointerUp={handleCarouselPointerUp}
+          onPointerCancel={handleCarouselPointerUp}
+          onPointerLeave={handleCarouselPointerUp}
+          aria-label="Freedom Friday photo carousel"
+        >
+          <div
+            className="flex w-max animate-marquee"
+            style={{ animationPlayState: isCarouselPaused ? "paused" : "running" }}
+          >
+            {[...Array(2)].map((_, setIndex) => (
+              <div key={setIndex} className="flex">
+                {freedomFridayPhotos.map((photo, i) => (
+                  <div
+                    key={`${setIndex}-${i}`}
+                    className="w-72 h-48 md:w-96 md:h-64 mx-2 rounded-xl overflow-hidden shrink-0"
+                  >
+                    <img
+                      src={photo}
+                      alt={`Freedom Friday adventure ${i + 1}`}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
