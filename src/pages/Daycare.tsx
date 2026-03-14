@@ -161,6 +161,7 @@ const addOns = [
 ];
 
 const Daycare = () => {
+  const [expandedAddon, setExpandedAddon] = useState<string | null>(null);
   const carouselViewportRef = useRef<HTMLDivElement>(null);
   const carouselTrackRef = useRef<HTMLDivElement>(null);
   const [dragLimit, setDragLimit] = useState(0);
