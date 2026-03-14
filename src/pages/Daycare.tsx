@@ -501,7 +501,7 @@ const Daycare = () => {
         </div>
 
         {/* Single Day + Fairy Tail Day */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto mb-10">
           {/* Single Day */}
           <motion.div
             className="bg-card rounded-2xl p-8 shadow-card border border-border"
