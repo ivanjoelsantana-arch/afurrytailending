@@ -31,6 +31,16 @@ import {
 } from "@/components/ui/accordion";
 import heroImg from "@/assets/daycare-hero.jpg";
 import playParkImg from "@/assets/daycare-play-park.jpg";
+import ff1 from "@/assets/freedom-friday-1.jpg";
+import ff2 from "@/assets/freedom-friday-2.jpg";
+import ff3 from "@/assets/freedom-friday-3.jpg";
+import ff4 from "@/assets/freedom-friday-4.jpg";
+import ff5 from "@/assets/freedom-friday-5.jpg";
+import ff6 from "@/assets/freedom-friday-6.jpg";
+import ff7 from "@/assets/freedom-friday-7.jpg";
+import ff8 from "@/assets/freedom-friday-8.jpg";
+import ff9 from "@/assets/freedom-friday-9.jpg";
+import ff10 from "@/assets/freedom-friday-10.jpg";
 
 const GINGR_URL = "#check-availability";
 
@@ -89,6 +99,11 @@ const subscriptions = [
   { days: 10, price: "$270", perDay: "$27" },
   { days: 15, price: "$375", perDay: "$25" },
   { days: 20, price: "$400", perDay: "$20" },
+];
+
+/* ── Freedom Friday Photos ── */
+const freedomFridayPhotos = [
+  ff1, ff2, ff3, ff4, ff5, ff6, ff7, ff8, ff9, ff10,
 ];
 
 /* ── Add-ons ── */
@@ -428,14 +443,16 @@ const Daycare = () => (
         <div className="flex w-max animate-marquee">
           {[...Array(2)].map((_, setIndex) => (
             <div key={setIndex} className="flex">
-              {Array.from({ length: 12 }, (_, i) => (
+              {freedomFridayPhotos.map((photo, i) => (
                 <div
                   key={`${setIndex}-${i}`}
-                  className="w-72 h-48 md:w-96 md:h-64 mx-2 rounded-xl overflow-hidden bg-muted shrink-0"
+                  className="w-72 h-48 md:w-96 md:h-64 mx-2 rounded-xl overflow-hidden shrink-0"
                 >
-                  <div className="w-full h-full flex items-center justify-center text-muted-foreground/40 text-sm font-body">
-                    Photo {i + 1}
-                  </div>
+                  <img
+                    src={photo}
+                    alt={`Freedom Friday adventure ${i + 1}`}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
               ))}
             </div>
