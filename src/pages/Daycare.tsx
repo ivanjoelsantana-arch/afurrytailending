@@ -577,38 +577,56 @@ const Daycare = () => (
     <section className="py-16 md:py-20">
       <div className="container mx-auto px-4 max-w-3xl">
         <motion.div
-          className="bg-card rounded-2xl shadow-card p-8 md:p-10 border border-border"
+          className="bg-card rounded-2xl shadow-card p-8 md:p-12 border border-border"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <div className="flex items-center gap-3 mb-6">
+          <div className="flex items-center gap-3 mb-8">
             <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
               <Clock className="w-5 h-5 text-primary" />
             </div>
             <h3 className="font-display text-xl md:text-2xl text-foreground">
-              Hours &amp; Info
+              Hours &amp; Logistics
             </h3>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
-            <div>
-              <p className="font-bold text-foreground mb-1">
-                Monday – Friday
-              </p>
-              <p className="text-muted-foreground">7:30 AM – 6:00 PM</p>
+          
+          <div className="space-y-8">
+            {/* Hours */}
+            <div className="flex gap-4">
+              <div className="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center shrink-0 mt-0.5">
+                <CalendarDays className="w-4 h-4 text-accent" />
+              </div>
+              <div>
+                <p className="text-foreground leading-relaxed">
+                  <strong className="font-semibold">Hours:</strong> Monday – Friday, 7:30 AM – 6:00 PM. Saturday daycare is available by request—please inquire to book.
+                </p>
+              </div>
             </div>
-            <div>
-              <p className="font-bold text-foreground mb-1">Saturday</p>
-              <p className="text-muted-foreground">Available by inquiry</p>
+            
+            {/* Booking */}
+            <div className="flex gap-4">
+              <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
+                <Smartphone className="w-4 h-4 text-primary" />
+              </div>
+              <div>
+                <p className="text-foreground leading-relaxed">
+                  <strong className="font-semibold">Booking:</strong> Reserve your spot via the Gingr Pet Parent app (Facility Code: 939034), by phone, or in person. Same-day bookings are welcome based on availability!
+                </p>
+              </div>
             </div>
-            <div className="sm:col-span-2">
-              <p className="font-bold text-foreground mb-1">
-                Gingr Facility Code
-              </p>
-              <p className="text-muted-foreground font-mono tracking-wider">
-                939034
-              </p>
+            
+            {/* Payment */}
+            <div className="flex gap-4">
+              <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
+                <CreditCard className="w-4 h-4 text-primary" />
+              </div>
+              <div>
+                <p className="text-foreground leading-relaxed">
+                  <strong className="font-semibold">Payment:</strong> We accept all major forms of payment.
+                </p>
+              </div>
             </div>
           </div>
         </motion.div>
