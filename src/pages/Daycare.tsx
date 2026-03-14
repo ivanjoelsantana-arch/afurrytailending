@@ -664,7 +664,7 @@ const Daycare = () => {
     {/* ═══════════ FREEDOM FRIDAY ═══════════ */}
     <section className="py-10 md:py-14 overflow-hidden">
       {/* Marquee Carousel */}
-      <div className="mb-16">
+      <div className="mb-8">
         <div
           ref={carouselViewportRef}
           className="overflow-hidden touch-pan-y select-none [scrollbar-width:none] [-ms-overflow-style:none]"
