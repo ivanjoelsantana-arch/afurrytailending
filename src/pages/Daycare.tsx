@@ -962,7 +962,7 @@ const Daycare = () => {
     </section>
 
     {/* ═══════════ CANCELLATION POLICY ═══════════ */}
-    <section className="pb-16 md:pb-20">
+    <section className="pb-10 md:pb-14">
       <div className="container mx-auto px-4 max-w-2xl">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
