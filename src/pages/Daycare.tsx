@@ -186,7 +186,6 @@ const Daycare = () => {
   }, [carouselX]);
 
   const handleCarouselDragEnd = () => {
-    setIsCarouselDragging(false);
 
     if (cardStride <= 0) {
       return;
