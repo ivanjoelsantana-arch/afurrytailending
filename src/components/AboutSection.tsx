@@ -34,7 +34,7 @@ const fadeUp = {
 };
 
 const AboutSection = () => (
-  <section id="about" className="py-24 md:py-32 bg-warm-gradient">
+  <section id="about" className="py-10 md:py-14 bg-warm-gradient">
     <div className="container mx-auto px-4">
       <motion.div
         className="text-center max-w-3xl mx-auto mb-16"
