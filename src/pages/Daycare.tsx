@@ -101,6 +101,11 @@ const subscriptions = [
   { days: 20, price: "$400", perDay: "$20" },
 ];
 
+/* ── Freedom Friday Photos ── */
+const freedomFridayPhotos = [
+  ff1, ff2, ff3, ff4, ff5, ff6, ff7, ff8, ff9, ff10,
+];
+
 /* ── Add-ons ── */
 const addOns = [
   {
