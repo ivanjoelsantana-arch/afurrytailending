@@ -108,6 +108,7 @@ const subscriptions = [
 const freedomFridayPhotos = [
   ff1, ff2, ff3, ff4, ff5, ff6, ff7, ff8, ff9, ff10, ff11, ff12,
 ];
+const freedomFridayLoopPhotos = [...freedomFridayPhotos, ...freedomFridayPhotos];
 
 /* ── Add-ons ── */
 const addOns = [
