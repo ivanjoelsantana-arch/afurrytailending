@@ -558,7 +558,7 @@ const Daycare = () => {
           </motion.div>
         </div>
 
-        {/* ── Training & Walk Packages ── */}
+        {/* ── The Active & Adventure Club ── */}
         <motion.h3
             className="font-display text-2xl md:text-3xl text-foreground text-center mb-8"
             initial={{ opacity: 0, y: 16 }}
@@ -566,7 +566,7 @@ const Daycare = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}>
             
-          Daycare + Group Walk Bundles
+          The Active & Adventure Club
         </motion.h3>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
