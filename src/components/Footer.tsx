@@ -1,8 +1,8 @@
 import logo from "@/assets/logo.avif";
 import { Phone, Mail, MapPin } from "lucide-react";
 
-const Footer = () => (
-  <footer id="contact" className="bg-charcoal py-16">
+const Footer = () =>
+<footer id="contact" className="bg-charcoal py-16">
     <div className="container mx-auto px-4">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-12 items-start">
         <div>
@@ -16,19 +16,19 @@ const Footer = () => (
         <div>
           <h4 className="font-display text-lg text-cream mb-4">Quick Links</h4>
           <div className="space-y-2">
-            {["About", "Facilities", "Services"].map((l) => (
-              <a
-                key={l}
-                href={`#${l.toLowerCase()}`}
-                className="block text-cream/60 hover:text-cream text-sm transition-colors"
-              >
+            {["About", "Facilities", "Services"].map((l) =>
+          <a
+            key={l}
+            href={`#${l.toLowerCase()}`}
+            className="block text-cream/60 hover:text-cream text-sm transition-colors">
+            
                 {l}
               </a>
-            ))}
+          )}
             <a
-              href="#check-availability"
-              className="block text-cream/60 hover:text-cream text-sm transition-colors"
-            >
+            href="#check-availability"
+            className="block text-cream/60 hover:text-cream text-sm transition-colors">
+            
               Check Availability
             </a>
           </div>
@@ -39,15 +39,15 @@ const Footer = () => (
           <div className="space-y-3">
             <div className="flex items-center gap-3 text-cream/60 text-sm">
               <Phone size={16} />
-              <span>(555) 123-4567</span>
+              <span>(204) 304-9229</span>
             </div>
             <div className="flex items-center gap-3 text-cream/60 text-sm">
               <Mail size={16} />
-              <span>hello@afurrytailending.com</span>
+              <span>afurrytailending@gmail.com</span>
             </div>
             <div className="flex items-center gap-3 text-cream/60 text-sm">
               <MapPin size={16} />
-              <span>123 Paw Street, Dogtown, USA</span>
+              <span>515 2nd St. NE, Altona, MB       </span>
             </div>
           </div>
         </div>
@@ -59,7 +59,7 @@ const Footer = () => (
         </p>
       </div>
     </div>
-  </footer>
-);
+  </footer>;
+
 
 export default Footer;
