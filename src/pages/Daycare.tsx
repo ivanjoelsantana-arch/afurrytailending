@@ -41,6 +41,8 @@ import ff7 from "@/assets/freedom-friday-7.jpg";
 import ff8 from "@/assets/freedom-friday-8.jpg";
 import ff9 from "@/assets/freedom-friday-9.jpg";
 import ff10 from "@/assets/freedom-friday-10.jpg";
+import ff11 from "@/assets/freedom-friday-11.jpg";
+import ff12 from "@/assets/freedom-friday-12.jpg";
 
 const GINGR_URL = "#check-availability";
 
