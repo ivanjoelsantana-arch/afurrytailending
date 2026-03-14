@@ -31,6 +31,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import heroImg from "@/assets/daycare-hero.jpg";
+import daycareNewImg from "@/assets/daycare-new.jpg";
 import playParkImg from "@/assets/daycare-play-park.jpg";
 import ff1 from "@/assets/freedom-friday-1.jpg";
 import ff2 from "@/assets/freedom-friday-2.jpg";
