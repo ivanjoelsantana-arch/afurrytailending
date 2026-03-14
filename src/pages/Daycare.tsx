@@ -740,7 +740,7 @@ const Daycare = () => {
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li className="flex items-start gap-2">
                 <ChevronRight className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                <span><strong>Pro-Led Training:</strong> 8 days of daycare with Jessie focused on leash manners.</span>
+                <span><strong>Pro-Led Training:</strong> 8 days of daycare with Jessie focused on loose leash manners.</span>
               </li>
               <li className="flex items-start gap-2">
                 <ChevronRight className="w-4 h-4 text-primary shrink-0 mt-0.5" />
