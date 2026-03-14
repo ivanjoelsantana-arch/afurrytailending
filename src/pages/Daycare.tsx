@@ -1,0 +1,647 @@
+import { motion } from "framer-motion";
+import {
+  Users,
+  Brain,
+  Heart,
+  ShieldCheck,
+  GraduationCap,
+  Sparkles,
+  TreePine,
+  Footprints,
+  Dumbbell,
+  UtensilsCrossed,
+  Star,
+  Clock,
+  Phone,
+  ChevronRight,
+  Scissors,
+  PawPrint,
+} from "lucide-react";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import heroImg from "@/assets/daycare-hero.jpg";
+
+const GINGR_URL = "#check-availability";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { delay: i * 0.12, duration: 0.6 },
+  }),
+};
+
+/* ── Benefits ── */
+const benefits = [
+  {
+    icon: Users,
+    title: "Socialization",
+    description:
+      "Supervised group play builds confidence, teaches healthy boundaries, and creates lasting friendships.",
+  },
+  {
+    icon: Brain,
+    title: "Species-Specific Language",
+    description:
+      "Our team reads canine body language fluently, ensuring every interaction stays safe and positive.",
+  },
+  {
+    icon: Heart,
+    title: "Calm State of Mind",
+    description:
+      "Balanced routines of play, rest, and enrichment keep your dog relaxed and content all day.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Basic Manners",
+    description:
+      "Through consistent structure, dogs naturally reinforce good habits like waiting, sharing, and gentle play.",
+  },
+  {
+    icon: GraduationCap,
+    title: "Trained Staff Support",
+    description:
+      "Every team member is trained in dog behaviour, first aid, and enrichment facilitation.",
+  },
+];
+
+/* ── Subscription tiers ── */
+const subscriptions = [
+  { days: 8, price: "$224", perDay: "$28" },
+  { days: 10, price: "$270", perDay: "$27" },
+  { days: 15, price: "$375", perDay: "$25" },
+  { days: 20, price: "$460", perDay: "$23" },
+];
+
+/* ── Add-ons ── */
+const addOns = [
+  {
+    icon: TreePine,
+    title: "Private Adventure Walk",
+    price: "$25",
+    description:
+      "A 1-hour personalized 'sniffari' or nature walk tailored to your dog's pace and curiosity.",
+  },
+  {
+    icon: Footprints,
+    title: "Group Walk",
+    price: "$15",
+    description:
+      "A fun 30-minute social stroll with a small, compatible group of pups.",
+  },
+  {
+    icon: Brain,
+    title: "Brain Games",
+    price: "$3",
+    description:
+      "Puzzle toys and cognitive challenges that tire the mind as much as the body.",
+  },
+  {
+    icon: Dumbbell,
+    title: "Treadmill Session",
+    price: "$5",
+    description:
+      "Controlled cardio on a dog-safe treadmill — perfect for high-energy breeds.",
+  },
+  {
+    icon: UtensilsCrossed,
+    title: "Gourmet Food Enrichment",
+    price: "$5",
+    description:
+      "Lick mats, snuffle mats, and frozen treats designed to engage and delight.",
+  },
+];
+
+const Daycare = () => (
+  <main className="overflow-hidden">
+    <Navbar />
+
+    {/* ═══════════ HERO ═══════════ */}
+    <section className="relative min-h-[70vh] flex items-center overflow-hidden mt-14">
+      <img
+        src={heroImg}
+        alt="Happy dogs playing at daycare"
+        className="absolute inset-0 w-full h-full object-cover"
+      />
+      <div className="absolute inset-0 bg-hero-overlay" />
+
+      <div className="relative z-10 container mx-auto px-4 py-24 md:py-32 text-center">
+        <motion.p
+          className="text-cream/90 font-body text-sm tracking-widest uppercase mb-4"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+          Dog Daycare
+        </motion.p>
+        <motion.h1
+          className="font-display text-4xl md:text-6xl lg:text-7xl text-cream leading-tight mb-6"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.1 }}
+        >
+          More Than Just Daycare—
+          <br />
+          <span className="italic font-medium">A Social Sanctuary.</span>
+        </motion.h1>
+        <motion.p
+          className="text-cream/80 font-body text-lg md:text-xl max-w-3xl mx-auto mb-10 leading-relaxed"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.3 }}
+        >
+          From our 6,000 sqft outdoor play park to structured enrichment, we
+          provide a safe and fulfilling environment for your dog to thrive.
+        </motion.p>
+        <motion.a
+          href={GINGR_URL}
+          className="inline-block px-10 py-4 rounded-lg bg-primary text-primary-foreground font-bold text-lg tracking-wide hover:bg-primary/90 transition-all shadow-warm hover:shadow-xl hover:-translate-y-0.5"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.5 }}
+        >
+          Book Your Evaluation
+        </motion.a>
+      </div>
+
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent" />
+    </section>
+
+    {/* ═══════════ BENEFITS ═══════════ */}
+    <section className="py-24 md:py-32 bg-warm-gradient">
+      <div className="container mx-auto px-4">
+        <motion.div
+          className="text-center max-w-3xl mx-auto mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
+          <p className="text-primary font-bold text-sm tracking-widest uppercase mb-3">
+            Why Choose Us
+          </p>
+          <h2 className="font-display text-3xl md:text-5xl text-foreground mb-6">
+            Built for <span className="italic">Their Best Life</span>
+          </h2>
+        </motion.div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+          {benefits.map((b, i) => (
+            <motion.div
+              key={b.title}
+              className="bg-card rounded-xl p-7 text-center shadow-card hover:shadow-warm transition-shadow duration-300"
+              custom={i}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeUp}
+            >
+              <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-primary/10 text-primary mb-5">
+                <b.icon size={26} strokeWidth={1.8} />
+              </div>
+              <h3 className="font-display text-lg text-foreground mb-2">
+                {b.title}
+              </h3>
+              <p className="text-muted-foreground text-sm leading-relaxed">
+                {b.description}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* ═══════════ EVALUATION INFO ═══════════ */}
+    <section className="py-20 md:py-24">
+      <div className="container mx-auto px-4 max-w-3xl">
+        <motion.div
+          className="bg-card rounded-2xl shadow-card p-8 md:p-12 border border-border"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center">
+              <PawPrint className="w-6 h-6 text-accent" />
+            </div>
+            <h2 className="font-display text-2xl md:text-3xl text-foreground">
+              New Client Evaluation
+            </h2>
+          </div>
+          <div className="space-y-4 text-muted-foreground leading-relaxed">
+            <p>
+              Every new pup begins with a{" "}
+              <strong className="text-foreground">
+                complimentary evaluation day
+              </strong>
+              . This lets your dog settle in at their own pace while our team
+              assesses their comfort, temperament, and play style.
+            </p>
+            <p>
+              We focus on <strong className="text-foreground">comfortability</strong>{" "}
+              — watching body language, energy levels, and social cues to ensure
+              they'll thrive in our pack environment.
+            </p>
+            <p>
+              We maintain a{" "}
+              <strong className="text-foreground">zero aggression policy</strong>.
+              Safety is the foundation of everything we do, for every dog, every
+              day.
+            </p>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+
+    {/* ═══════════ PRICING ═══════════ */}
+    <section className="py-24 md:py-32 bg-warm-gradient">
+      <div className="container mx-auto px-4">
+        <motion.div
+          className="text-center max-w-3xl mx-auto mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
+          <p className="text-primary font-bold text-sm tracking-widest uppercase mb-3">
+            Pricing
+          </p>
+          <h2 className="font-display text-3xl md:text-5xl text-foreground mb-4">
+            Subscribe &amp; <span className="italic">Save</span>
+          </h2>
+          <p className="text-muted-foreground text-lg">
+            Choose a monthly plan that fits your schedule.
+          </p>
+        </motion.div>
+
+        {/* Subscription Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto mb-12">
+          {subscriptions.map((t, i) => (
+            <motion.div
+              key={t.days}
+              className="bg-card rounded-2xl p-8 text-center shadow-card hover:shadow-warm transition-all duration-300 border border-border"
+              custom={i}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeUp}
+            >
+              <p className="text-primary font-bold text-sm tracking-widest uppercase mb-2">
+                {t.days} Days / Month
+              </p>
+              <p className="font-display text-4xl text-foreground mb-1">
+                {t.price}
+              </p>
+              <p className="text-muted-foreground text-sm">
+                {t.perDay} per day
+              </p>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Single Day + Fairy Tail Day */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          {/* Single Day */}
+          <motion.div
+            className="bg-card rounded-2xl p-8 shadow-card border border-border"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <p className="text-primary font-bold text-sm tracking-widest uppercase mb-2">
+              Single Day Rate
+            </p>
+            <p className="font-display text-5xl text-foreground mb-2">$30</p>
+            <p className="text-muted-foreground text-sm leading-relaxed">
+              Perfect for the occasional visit. Full-day access to play, rest,
+              and socialization.
+            </p>
+          </motion.div>
+
+          {/* Fairy Tail Day */}
+          <motion.div
+            className="relative bg-primary rounded-2xl p-8 shadow-warm text-primary-foreground overflow-hidden"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
+            <div className="absolute -top-8 -right-8 w-32 h-32 rounded-full bg-primary-foreground/5" />
+            <div className="relative z-10">
+              <div className="flex items-center gap-2 mb-3">
+                <Sparkles className="w-5 h-5" />
+                <p className="font-bold text-sm tracking-widest uppercase">
+                  Fairy Tail Day
+                </p>
+              </div>
+              <p className="font-display text-5xl mb-3">$68</p>
+              <p className="text-primary-foreground/80 text-sm leading-relaxed mb-4">
+                The ultimate day for your pup — everything they deserve, all in
+                one package.
+              </p>
+              <ul className="space-y-2 text-sm">
+                {[
+                  "Full-day daycare",
+                  "Walk or treadmill session",
+                  "Gourmet food enrichment",
+                  "Nail trim included",
+                ].map((item) => (
+                  <li key={item} className="flex items-center gap-2">
+                    <Star className="w-4 h-4 shrink-0 text-primary-foreground/60" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+
+    {/* ═══════════ ADD-ONS ═══════════ */}
+    <section className="py-24 md:py-32">
+      <div className="container mx-auto px-4">
+        <motion.div
+          className="text-center max-w-3xl mx-auto mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
+          <p className="text-primary font-bold text-sm tracking-widest uppercase mb-3">
+            Enrichment &amp; Add-Ons
+          </p>
+          <h2 className="font-display text-3xl md:text-5xl text-foreground mb-4">
+            Upgrade <span className="italic">Their Day</span>
+          </h2>
+          <p className="text-muted-foreground text-lg">
+            Pair any add-on with daycare for the ultimate experience.
+          </p>
+        </motion.div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          {addOns.map((a, i) => (
+            <motion.div
+              key={a.title}
+              className="bg-card rounded-2xl p-7 shadow-card hover:shadow-warm transition-all duration-300 border border-border"
+              custom={i}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeUp}
+            >
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                  <a.icon className="w-5 h-5 text-primary" />
+                </div>
+                <div>
+                  <h3 className="font-display text-lg text-foreground">
+                    {a.title}
+                  </h3>
+                  <p className="text-primary font-bold text-sm">{a.price}</p>
+                </div>
+              </div>
+              <p className="text-muted-foreground text-sm leading-relaxed">
+                {a.description}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* ═══════════ SPECIAL PROGRAMS ═══════════ */}
+    <section className="py-24 md:py-32 bg-warm-gradient">
+      <div className="container mx-auto px-4">
+        <motion.div
+          className="text-center max-w-3xl mx-auto mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
+          <p className="text-primary font-bold text-sm tracking-widest uppercase mb-3">
+            Special Programs
+          </p>
+          <h2 className="font-display text-3xl md:text-5xl text-foreground mb-4">
+            Go <span className="italic">Beyond Daycare</span>
+          </h2>
+        </motion.div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          {/* Leash Training */}
+          <motion.div
+            className="bg-card rounded-2xl p-8 md:p-10 shadow-card border border-border"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <div className="flex items-center gap-3 mb-5">
+              <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
+                <GraduationCap className="w-5 h-5 text-accent" />
+              </div>
+              <h3 className="font-display text-xl md:text-2xl text-foreground">
+                Loose Leash Walking
+              </h3>
+            </div>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              An intensive{" "}
+              <strong className="text-foreground">8-week private program</strong>{" "}
+              that transforms your walks. Your dog will learn to walk calmly by
+              your side through positive reinforcement and real-world practice.
+            </p>
+            <ul className="space-y-2 text-sm text-muted-foreground mb-5">
+              <li className="flex items-center gap-2">
+                <ChevronRight className="w-4 h-4 text-primary shrink-0" />
+                Private, one-on-one training sessions
+              </li>
+              <li className="flex items-center gap-2">
+                <ChevronRight className="w-4 h-4 text-primary shrink-0" />
+                Training tools included in the investment
+              </li>
+              <li className="flex items-center gap-2">
+                <ChevronRight className="w-4 h-4 text-primary shrink-0" />
+                Real-world practice in various environments
+              </li>
+            </ul>
+            <p className="font-display text-2xl text-foreground">
+              $520{" "}
+              <span className="text-muted-foreground text-sm font-body font-normal">
+                investment
+              </span>
+            </p>
+          </motion.div>
+
+          {/* Grooming + Daycare Combo */}
+          <motion.div
+            className="bg-card rounded-2xl p-8 md:p-10 shadow-card border border-border"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
+            <div className="flex items-center gap-3 mb-5">
+              <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                <Scissors className="w-5 h-5 text-primary" />
+              </div>
+              <h3 className="font-display text-xl md:text-2xl text-foreground">
+                Grooming + Daycare Combo
+              </h3>
+            </div>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              Book a groom and let your pup enjoy a{" "}
+              <strong className="text-foreground">
+                discounted daycare rate of just $20
+              </strong>{" "}
+              for the same day. Drop off in the morning, pick up a freshly
+              groomed, happily tired pup in the evening.
+            </p>
+            <div className="bg-primary/5 rounded-xl p-5">
+              <p className="font-display text-lg text-foreground mb-1">
+                Save $10 per daycare visit
+              </p>
+              <p className="text-muted-foreground text-sm">
+                When booked alongside any grooming service.
+              </p>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+
+    {/* ═══════════ LOGISTICS & HOURS ═══════════ */}
+    <section className="py-16 md:py-20">
+      <div className="container mx-auto px-4 max-w-3xl">
+        <motion.div
+          className="bg-card rounded-2xl shadow-card p-8 md:p-10 border border-border"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+              <Clock className="w-5 h-5 text-primary" />
+            </div>
+            <h3 className="font-display text-xl md:text-2xl text-foreground">
+              Hours &amp; Info
+            </h3>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
+            <div>
+              <p className="font-bold text-foreground mb-1">
+                Monday – Friday
+              </p>
+              <p className="text-muted-foreground">7:30 AM – 6:00 PM</p>
+            </div>
+            <div>
+              <p className="font-bold text-foreground mb-1">Saturday</p>
+              <p className="text-muted-foreground">Available by inquiry</p>
+            </div>
+            <div className="sm:col-span-2">
+              <p className="font-bold text-foreground mb-1">
+                Gingr Facility Code
+              </p>
+              <p className="text-muted-foreground font-mono tracking-wider">
+                939034
+              </p>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+
+    {/* ═══════════ CANCELLATION POLICY ═══════════ */}
+    <section className="pb-16 md:pb-20">
+      <div className="container mx-auto px-4 max-w-2xl">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+        >
+          <Accordion type="single" collapsible>
+            <AccordionItem
+              value="cancellation"
+              className="border rounded-2xl px-6 md:px-8 border-border"
+            >
+              <AccordionTrigger className="hover:no-underline py-5">
+                <span className="font-display text-lg md:text-xl text-foreground">
+                  Cancellation Policy
+                </span>
+              </AccordionTrigger>
+              <AccordionContent>
+                <div className="space-y-3 text-muted-foreground text-sm leading-relaxed pb-2">
+                  <p>
+                    We kindly ask for{" "}
+                    <strong className="text-foreground">
+                      at least 24 hours' notice
+                    </strong>{" "}
+                    for any cancellations or rescheduling. Late cancellations or
+                    no-shows may be subject to a fee.
+                  </p>
+                  <p>
+                    Subscription days are non-refundable and do not roll over
+                    month to month. Unused days will not be credited.
+                  </p>
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        </motion.div>
+      </div>
+    </section>
+
+    {/* ═══════════ CTA ═══════════ */}
+    <section className="py-16 md:py-20 bg-primary relative overflow-hidden">
+      <div className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-primary-foreground/5" />
+      <div className="absolute -bottom-16 -left-16 w-60 h-60 rounded-full bg-primary-foreground/5" />
+
+      <div className="container mx-auto px-4 relative z-10 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
+          <h2 className="font-display text-3xl md:text-4xl text-primary-foreground mb-4">
+            Ready to Join the Pack?
+          </h2>
+          <p className="text-primary-foreground/80 text-lg leading-relaxed mb-8 max-w-xl mx-auto">
+            Book your pup's evaluation today and see why dogs love coming back.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a
+              href="tel:2043049229"
+              className="inline-flex items-center gap-2 px-10 py-4 rounded-lg bg-primary-foreground text-primary font-bold text-lg tracking-wide hover:bg-primary-foreground/90 transition-all shadow-xl hover:shadow-2xl hover:-translate-y-0.5"
+            >
+              <Phone className="w-5 h-5" />
+              204-304-9229
+            </a>
+            <a
+              href={GINGR_URL}
+              className="inline-flex items-center gap-2 px-10 py-4 rounded-lg border-2 border-primary-foreground/30 text-primary-foreground font-bold text-lg tracking-wide hover:bg-primary-foreground/10 transition-all"
+            >
+              Book Evaluation
+              <ChevronRight className="w-5 h-5" />
+            </a>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+
+    <Footer />
+  </main>
+);
+
+export default Daycare;
