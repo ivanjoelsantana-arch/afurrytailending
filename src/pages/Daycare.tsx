@@ -342,7 +342,7 @@ const Daycare = () => {
       <img
         src={playParkImg}
         alt="Dogs playing in our expansive 6,000 sqft outdoor play park"
-        className="absolute inset-0 w-full h-full object-cover"
+        className="absolute inset-0 w-full h-full object-cover brightness-110"
       />
       <div className="absolute inset-0 bg-hero-overlay" />
 
