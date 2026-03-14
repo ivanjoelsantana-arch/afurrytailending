@@ -385,7 +385,7 @@ const Daycare = () => {
     </section>
 
     {/* ═══════════ EVALUATION INFO ═══════════ */}
-    <section className="py-20 md:py-24">
+    <section className="py-10 md:py-14">
       <div className="container mx-auto px-4 max-w-3xl">
         <motion.div
           className="bg-card rounded-2xl shadow-card p-8 md:p-12 border border-border"
