@@ -1003,7 +1003,7 @@ const Daycare = () => {
     </section>
 
     {/* ═══════════ CTA ═══════════ */}
-    <section className="py-16 md:py-20 bg-primary relative overflow-hidden">
+    <section className="py-10 md:py-14 bg-primary relative overflow-hidden">
       <div className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-primary-foreground/5" />
       <div className="absolute -bottom-16 -left-16 w-60 h-60 rounded-full bg-primary-foreground/5" />
 
