@@ -903,44 +903,83 @@ const Daycare = () => {
     </section>
 
     {/* ═══════════ LOGISTICS & HOURS ═══════════ */}
-    <section className="relative min-h-[70vh] md:min-h-[80vh] flex flex-col items-center justify-end overflow-hidden">
-      {/* Background facility image — natural colors, no tint */}
-      <img
-        src={facilityBuildingImg}
-        alt="A Furry Tail Ending facility with branded van"
-        className="absolute inset-0 w-full h-full object-cover object-top"
-      />
+    <section className="overflow-hidden">
+      {/* Mobile: stacked image then card | Desktop: layered overlay */}
+      <div className="relative">
+        {/* Building image */}
+        <img
+          src={facilityBuildingImg}
+          alt="A Furry Tail Ending facility with branded van"
+          className="w-full h-60 md:h-[75vh] object-cover object-top"
+        />
 
-      <div className="relative z-10 w-full px-4 pb-10 md:pb-14 pt-[45%] md:pt-[35%] flex justify-center">
+        {/* Desktop only: card overlaid on the image, centered below signage */}
+        <div className="hidden md:flex absolute inset-0 items-end justify-center pb-14">
+          <motion.div
+            className="w-full max-w-lg backdrop-blur-md bg-background/60 rounded-2xl p-10 border border-border/30 shadow-lg"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+          >
+            <div className="flex items-center gap-3 mb-6">
+              <Clock className="w-5 h-5 text-primary" />
+              <h3 className="font-display text-xl md:text-2xl text-foreground">
+                Hours &amp; Logistics
+              </h3>
+            </div>
+            <div className="space-y-5">
+              <div className="flex gap-3">
+                <CalendarDays className="w-4 h-4 text-accent shrink-0 mt-1" />
+                <p className="text-foreground text-sm leading-relaxed">
+                  <strong className="font-semibold">Hours:</strong> Monday – Friday, 7:30 AM – 6:00 PM. Saturday daycare is available by request—please inquire to book.
+                </p>
+              </div>
+              <div className="flex gap-3">
+                <Smartphone className="w-4 h-4 text-primary shrink-0 mt-1" />
+                <p className="text-foreground text-sm leading-relaxed">
+                  <strong className="font-semibold">Booking:</strong> Reserve your spot via the Gingr Pet Parent app (Facility Code: 939034), by phone, or in person. Same-day bookings are welcome based on availability!
+                </p>
+              </div>
+              <div className="flex gap-3">
+                <CreditCard className="w-4 h-4 text-primary shrink-0 mt-1" />
+                <p className="text-foreground text-sm leading-relaxed">
+                  <strong className="font-semibold">Payment:</strong> We accept all major forms of payment.
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Mobile only: card stacked below the image */}
+      <div className="md:hidden px-4 -mt-6 relative z-10 pb-6">
         <motion.div
-          className="w-full max-w-lg backdrop-blur-md bg-background/60 rounded-2xl p-8 md:p-10 border border-border/30 shadow-lg"
-          initial={{ opacity: 0, y: 20 }}
+          className="w-full backdrop-blur-md bg-background/80 rounded-2xl p-7 border border-border/30 shadow-lg"
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: 0.6 }}
         >
-          <div className="flex items-center gap-3 mb-6">
+          <div className="flex items-center gap-3 mb-5">
             <Clock className="w-5 h-5 text-primary" />
-            <h3 className="font-display text-xl md:text-2xl text-foreground">
+            <h3 className="font-display text-xl text-foreground">
               Hours &amp; Logistics
             </h3>
           </div>
-
-          <div className="space-y-5">
+          <div className="space-y-4">
             <div className="flex gap-3">
               <CalendarDays className="w-4 h-4 text-accent shrink-0 mt-1" />
               <p className="text-foreground text-sm leading-relaxed">
                 <strong className="font-semibold">Hours:</strong> Monday – Friday, 7:30 AM – 6:00 PM. Saturday daycare is available by request—please inquire to book.
               </p>
             </div>
-
             <div className="flex gap-3">
               <Smartphone className="w-4 h-4 text-primary shrink-0 mt-1" />
               <p className="text-foreground text-sm leading-relaxed">
                 <strong className="font-semibold">Booking:</strong> Reserve your spot via the Gingr Pet Parent app (Facility Code: 939034), by phone, or in person. Same-day bookings are welcome based on availability!
               </p>
             </div>
-
             <div className="flex gap-3">
               <CreditCard className="w-4 h-4 text-primary shrink-0 mt-1" />
               <p className="text-foreground text-sm leading-relaxed">
