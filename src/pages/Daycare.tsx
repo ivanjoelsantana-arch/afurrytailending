@@ -903,19 +903,19 @@ const Daycare = () => {
     </section>
 
     {/* ═══════════ LOGISTICS & HOURS ═══════════ */}
-    <section className="relative py-16 md:py-24 overflow-hidden">
+    <section className="relative min-h-[70vh] md:min-h-[80vh] flex flex-col items-center justify-end overflow-hidden">
       {/* Background facility image — natural colors, no tint */}
       <img
         src={facilityBuildingImg}
         alt="A Furry Tail Ending facility with branded van"
-        className="absolute inset-0 w-full h-full object-cover"
+        className="absolute inset-0 w-full h-full object-cover object-top"
       />
 
-      <div className="container relative z-10 mx-auto px-4 flex justify-end">
+      <div className="relative z-10 w-full px-4 pb-10 md:pb-14 pt-[45%] md:pt-[35%] flex justify-center">
         <motion.div
-          className="w-full max-w-md backdrop-blur-md bg-background/60 rounded-2xl p-8 md:p-10 border border-border/30 shadow-lg"
-          initial={{ opacity: 0, x: 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          className="w-full max-w-lg backdrop-blur-md bg-background/60 rounded-2xl p-8 md:p-10 border border-border/30 shadow-lg"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
         >
