@@ -544,19 +544,21 @@ const Daycare = () => {
             className="flex w-max gap-4 px-2 cursor-grab active:cursor-grabbing"
             drag="x"
             dragConstraints={{ left: -dragLimit, right: 0 }}
-            dragElastic={0.2}
+            dragElastic={0}
             dragMomentum={true}
+            dragTransition={{ power: 0.24, timeConstant: 320, bounceStiffness: 1000, bounceDamping: 90 }}
+            onDragStart={() => setIsDraggingCarousel(true)}
             onDragEnd={handleCarouselDragEnd}
             style={{ x: carouselX }}
           >
-            {freedomFridayPhotos.map((photo, i) => (
+            {freedomFridayLoopPhotos.map((photo, i) => (
               <div
                 key={i}
                 className="w-72 h-48 md:w-96 md:h-64 rounded-xl overflow-hidden shrink-0"
               >
                 <img
                   src={photo}
-                  alt={`Freedom Friday adventure ${i + 1}`}
+                  alt={`Freedom Friday adventure ${(i % freedomFridayPhotos.length) + 1}`}
                   className="w-full h-full object-cover"
                   draggable={false}
                 />
