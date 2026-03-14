@@ -115,13 +115,19 @@ const freedomFridayLoopPhotos = [...freedomFridayPhotos, ...freedomFridayPhotos]
 /* ── Add-ons ── */
 const addOns = [
   {
+    id: "adventure-walk",
     icon: TreePine,
-    title: "Private Adventure Walk",
-    price: "$25",
+    title: "1-Hour Private Adventure Walk",
+    price: "$25.00",
     description:
-      "A 1-hour personalized 'sniffari' or nature walk tailored to your dog's pace and curiosity.",
+      "Available to everyone! A personalized, one-on-one enrichment adventure tailored to your dog's favorite activities.",
+    expandable: true,
+    detail:
+      "Designed with each dog in mind, these walks are fully customized—from sniffaris and nature pond swims to local pet store visits, games of fetch, or off-leash freedom. We focus on one-on-one quality time to enrich your dog's life.",
+    thumb: adventureWalkThumb,
   },
   {
+    id: "group-walk",
     icon: Footprints,
     title: "Group Walk",
     price: "$15",
@@ -129,6 +135,7 @@ const addOns = [
       "A fun 30-minute social stroll with a small, compatible group of pups.",
   },
   {
+    id: "brain-games",
     icon: Brain,
     title: "Brain Games",
     price: "$3",
@@ -136,6 +143,7 @@ const addOns = [
       "Puzzle toys and cognitive challenges that tire the mind as much as the body.",
   },
   {
+    id: "treadmill",
     icon: Dumbbell,
     title: "Treadmill Session",
     price: "$5",
@@ -143,6 +151,7 @@ const addOns = [
       "Controlled cardio on a dog-safe treadmill — perfect for high-energy breeds.",
   },
   {
+    id: "food-enrichment",
     icon: UtensilsCrossed,
     title: "Gourmet Food Enrichment",
     price: "$5",
