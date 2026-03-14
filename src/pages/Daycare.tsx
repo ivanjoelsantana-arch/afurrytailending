@@ -1,3 +1,4 @@
+import { useRef, useState, type PointerEvent } from "react";
 import { motion } from "framer-motion";
 import {
   Users,
