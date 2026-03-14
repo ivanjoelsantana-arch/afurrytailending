@@ -10,7 +10,7 @@ const HeroSection = () =>
     <img
     src={heroImg}
     alt="Happy dogs playing at A Furry Tail Ending"
-    className="absolute inset-0 w-full h-full object-cover" />
+    className="absolute inset-0 w-full h-full object-cover object-[center_75%]" />
 
     <div className="absolute inset-0 bg-hero-overlay" />
 
