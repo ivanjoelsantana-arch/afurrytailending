@@ -158,6 +158,14 @@ const addOns = [
     description:
       "Lick mats, snuffle mats, and frozen treats designed to engage and delight.",
   },
+  {
+    id: "kennel-chew",
+    icon: Heart,
+    title: "Kennel Chew",
+    price: "10% off retail",
+    description:
+      "Keep your pup happily occupied during rest time with a premium chew — available at 10% off regular retail price when added to any daycare visit.",
+  },
 ];
 
 const Daycare = () => {
