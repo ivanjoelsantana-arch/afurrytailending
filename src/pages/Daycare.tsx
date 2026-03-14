@@ -31,6 +31,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import heroImg from "@/assets/daycare-hero.jpg";
+import daycareNewImg from "@/assets/daycare-new.jpg";
 import playParkImg from "@/assets/daycare-play-park.jpg";
 import ff1 from "@/assets/freedom-friday-1.jpg";
 import ff2 from "@/assets/freedom-friday-2.jpg";
@@ -902,10 +903,19 @@ const Daycare = () => {
     </section>
 
     {/* ═══════════ LOGISTICS & HOURS ═══════════ */}
-    <section className="py-10 md:py-14">
-      <div className="container mx-auto px-4 max-w-3xl">
+    <section className="relative py-10 md:py-14 overflow-hidden">
+      {/* Background facility image */}
+      <img
+        src={daycareNewImg}
+        alt="A Furry Tail Ending facility"
+        className="absolute inset-0 w-full h-full object-cover"
+      />
+      {/* Subtle dark overlay using primary brand color */}
+      <div className="absolute inset-0 bg-primary/25" />
+
+      <div className="container relative z-10 mx-auto px-4 max-w-3xl">
         <motion.div
-          className="bg-card rounded-2xl shadow-card p-8 md:p-12 border border-border"
+          className="bg-cream/95 backdrop-blur-sm rounded-2xl shadow-card p-8 md:p-12 border border-border"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -919,7 +929,7 @@ const Daycare = () => {
               Hours &amp; Logistics
             </h3>
           </div>
-          
+
           <div className="space-y-8">
             {/* Hours */}
             <div className="flex gap-4">
@@ -932,7 +942,7 @@ const Daycare = () => {
                 </p>
               </div>
             </div>
-            
+
             {/* Booking */}
             <div className="flex gap-4">
               <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
@@ -944,7 +954,7 @@ const Daycare = () => {
                 </p>
               </div>
             </div>
-            
+
             {/* Payment */}
             <div className="flex gap-4">
               <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
