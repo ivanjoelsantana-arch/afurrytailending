@@ -551,7 +551,6 @@ const Daycare = () => {
           onPointerMove={handleCarouselPointerMove}
           onPointerUp={handleCarouselPointerUp}
           onPointerCancel={handleCarouselPointerUp}
-          onPointerLeave={handleCarouselPointerUp}
           aria-label="Freedom Friday photo carousel"
         >
           <div className="flex w-max">
