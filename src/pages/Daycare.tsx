@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { animate, motion, useMotionValue } from "framer-motion";
+import { motion, useMotionValue } from "framer-motion";
 import {
   Users,
   Activity,
@@ -108,6 +108,7 @@ const subscriptions = [
 const freedomFridayPhotos = [
   ff1, ff2, ff3, ff4, ff5, ff6, ff7, ff8, ff9, ff10, ff11, ff12,
 ];
+const freedomFridayLoopPhotos = [...freedomFridayPhotos, ...freedomFridayPhotos];
 
 /* ── Add-ons ── */
 const addOns = [
@@ -152,8 +153,10 @@ const Daycare = () => {
   const carouselViewportRef = useRef<HTMLDivElement>(null);
   const carouselTrackRef = useRef<HTMLDivElement>(null);
   const [dragLimit, setDragLimit] = useState(0);
-  const [cardStride, setCardStride] = useState(0);
+  const [isDraggingCarousel, setIsDraggingCarousel] = useState(false);
   const carouselX = useMotionValue(0);
+  const autoGlideFrameRef = useRef<number | null>(null);
+  const lastFrameTimeRef = useRef<number | null>(null);
 
   useEffect(() => {
     const updateCarouselMeasurements = () => {
@@ -164,17 +167,17 @@ const Daycare = () => {
         return;
       }
 
-      const nextDragLimit = Math.max(track.scrollWidth - viewport.clientWidth, 0);
-      setDragLimit(nextDragLimit);
+      const loopWidth = track.scrollWidth / 2;
+      setDragLimit(loopWidth);
 
-      const firstCard = track.children[0] as HTMLElement | undefined;
-      const gap = Number.parseFloat(window.getComputedStyle(track).columnGap || "0") || 0;
-      const nextStride = firstCard ? firstCard.getBoundingClientRect().width + gap : 0;
-      setCardStride(nextStride);
-
-      if (carouselX.get() < -nextDragLimit) {
-        carouselX.set(-nextDragLimit);
+      let currentX = carouselX.get();
+      while (currentX <= -loopWidth && loopWidth > 0) {
+        currentX += loopWidth;
       }
+      while (currentX > 0 && loopWidth > 0) {
+        currentX -= loopWidth;
+      }
+      carouselX.set(currentX);
     };
 
     updateCarouselMeasurements();
@@ -185,22 +188,54 @@ const Daycare = () => {
     };
   }, [carouselX]);
 
-  const handleCarouselDragEnd = () => {
+  useEffect(() => {
+    const runAutoGlide = (time: number) => {
+      if (lastFrameTimeRef.current === null) {
+        lastFrameTimeRef.current = time;
+      }
 
-    if (cardStride <= 0) {
+      const delta = time - lastFrameTimeRef.current;
+      lastFrameTimeRef.current = time;
+
+      if (!isDraggingCarousel && dragLimit > 0) {
+        let nextX = carouselX.get() - delta * 0.035;
+
+        if (nextX <= -dragLimit) {
+          nextX += dragLimit;
+        }
+
+        carouselX.set(nextX);
+      }
+
+      autoGlideFrameRef.current = window.requestAnimationFrame(runAutoGlide);
+    };
+
+    autoGlideFrameRef.current = window.requestAnimationFrame(runAutoGlide);
+
+    return () => {
+      if (autoGlideFrameRef.current !== null) {
+        window.cancelAnimationFrame(autoGlideFrameRef.current);
+      }
+      lastFrameTimeRef.current = null;
+    };
+  }, [carouselX, dragLimit, isDraggingCarousel]);
+
+  const handleCarouselDragEnd = () => {
+    setIsDraggingCarousel(false);
+
+    if (dragLimit <= 0) {
       return;
     }
 
-    const minX = -dragLimit;
-    const snapped = Math.round(carouselX.get() / cardStride) * cardStride;
-    const clamped = Math.min(0, Math.max(minX, snapped));
+    let normalizedX = carouselX.get();
+    while (normalizedX <= -dragLimit) {
+      normalizedX += dragLimit;
+    }
+    while (normalizedX > 0) {
+      normalizedX -= dragLimit;
+    }
 
-    animate(carouselX, clamped, {
-      type: "spring",
-      stiffness: 260,
-      damping: 30,
-      mass: 0.55,
-    });
+    carouselX.set(normalizedX);
   };
 
   return (
@@ -509,19 +544,21 @@ const Daycare = () => {
             className="flex w-max gap-4 px-2 cursor-grab active:cursor-grabbing"
             drag="x"
             dragConstraints={{ left: -dragLimit, right: 0 }}
-            dragElastic={0.2}
+            dragElastic={0}
             dragMomentum={true}
+            dragTransition={{ power: 0.24, timeConstant: 320, bounceStiffness: 1000, bounceDamping: 90 }}
+            onDragStart={() => setIsDraggingCarousel(true)}
             onDragEnd={handleCarouselDragEnd}
             style={{ x: carouselX }}
           >
-            {freedomFridayPhotos.map((photo, i) => (
+            {freedomFridayLoopPhotos.map((photo, i) => (
               <div
                 key={i}
                 className="w-72 h-48 md:w-96 md:h-64 rounded-xl overflow-hidden shrink-0"
               >
                 <img
                   src={photo}
-                  alt={`Freedom Friday adventure ${i + 1}`}
+                  alt={`Freedom Friday adventure ${(i % freedomFridayPhotos.length) + 1}`}
                   className="w-full h-full object-cover"
                   draggable={false}
                 />
