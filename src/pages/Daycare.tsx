@@ -530,29 +530,40 @@ const Daycare = () => {
           >
             <div className="absolute -top-8 -right-8 w-32 h-32 rounded-full bg-primary-foreground/5" />
             <div className="relative z-10">
-              <div className="flex items-center gap-2 mb-3">
+              <div className="flex items-center gap-2 mb-2">
                 <Sparkles className="w-5 h-5" />
                 <p className="font-bold text-sm tracking-widest uppercase">
-                  Fairy Tail Day
+                  Fairy Tail Days
                 </p>
               </div>
-              <p className="font-display text-5xl mb-2">$67.00</p>
-              <p className="text-primary-foreground/60 text-xs mb-3">Valued at $82.00</p>
+              <div className="mb-3">
+                <p className="font-display text-4xl">$272.00</p>
+                <p className="text-primary-foreground/70 text-sm">($68/day | Valued at $82/day)</p>
+              </div>
               <p className="text-primary-foreground/80 text-sm leading-relaxed mb-4">
-                The ultimate day for the pup who deserves it all!
+                A 4-day package of the ultimate daycare experience. Every day includes:
               </p>
               <ul className="space-y-2 text-sm">
-                {[
-                  "Full Day Daycare",
-                  "Nail Trim",
-                  "Enrichment Activity",
-                  "Feed Choice & Treat",
-                ].map((item) => (
-                  <li key={item} className="flex items-center gap-2">
-                    <Star className="w-4 h-4 shrink-0 text-primary-foreground/60" />
-                    <span>{item}</span>
-                  </li>
-                ))}
+                <li className="flex items-start gap-2">
+                  <Star className="w-4 h-4 shrink-0 text-primary-foreground/60 mt-0.5" />
+                  <span><strong>Full Day Care:</strong> A full day of supervised daycare.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Star className="w-4 h-4 shrink-0 text-primary-foreground/60 mt-0.5" />
+                  <span><strong>Fitness:</strong> Pack walk, private adventure walk, or treadmill session.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Star className="w-4 h-4 shrink-0 text-primary-foreground/60 mt-0.5" />
+                  <span><strong>Enrichment:</strong> Food-based enrichment activity.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Star className="w-4 h-4 shrink-0 text-primary-foreground/60 mt-0.5" />
+                  <span><strong>Grooming:</strong> Nail trim.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Star className="w-4 h-4 shrink-0 text-primary-foreground/60 mt-0.5" />
+                  <span><strong>Personalized Play:</strong> One-on-one activity tailored to what your dog loves.</span>
+                </li>
               </ul>
             </div>
           </motion.div>
