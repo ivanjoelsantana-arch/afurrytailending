@@ -41,6 +41,8 @@ import ff7 from "@/assets/freedom-friday-7.jpg";
 import ff8 from "@/assets/freedom-friday-8.jpg";
 import ff9 from "@/assets/freedom-friday-9.jpg";
 import ff10 from "@/assets/freedom-friday-10.jpg";
+import ff11 from "@/assets/freedom-friday-11.jpg";
+import ff12 from "@/assets/freedom-friday-12.jpg";
 
 const GINGR_URL = "#check-availability";
 
@@ -103,7 +105,7 @@ const subscriptions = [
 
 /* ── Freedom Friday Photos ── */
 const freedomFridayPhotos = [
-  ff1, ff2, ff3, ff4, ff5, ff6, ff7, ff8, ff9, ff10,
+  ff1, ff2, ff3, ff4, ff5, ff6, ff7, ff8, ff9, ff10, ff11, ff12,
 ];
 
 /* ── Add-ons ── */
