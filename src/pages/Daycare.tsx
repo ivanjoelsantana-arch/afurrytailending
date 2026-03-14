@@ -273,23 +273,24 @@ const Daycare = () => (
           </div>
           <div className="space-y-4 text-muted-foreground leading-relaxed">
             <p>
-              Every new pup begins with a{" "}
-              <strong className="text-foreground">
-                complimentary evaluation day
-              </strong>
-              . This lets your dog settle in at their own pace while our team
-              assesses their comfort, temperament, and play style.
+              Your dog's first day with us includes a structured evaluation to ensure our environment is the perfect fit. We assess:
             </p>
-            <p>
-              We focus on <strong className="text-foreground">comfortability</strong>{" "}
-              — watching body language, energy levels, and social cues to ensure
-              they'll thrive in our pack environment.
-            </p>
-            <p>
-              We maintain a{" "}
-              <strong className="text-foreground">zero aggression policy</strong>.
-              Safety is the foundation of everything we do, for every dog, every
-              day.
+            <ul className="space-y-3 ml-4">
+              <li className="flex gap-3">
+                <span className="text-primary mt-1.5">•</span>
+                <span><strong className="text-foreground">Kennel Manners:</strong> Can your dog settle comfortably in a kennel?</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="text-primary mt-1.5">•</span>
+                <span><strong className="text-foreground">Overall Comfort:</strong> How well do they adjust to being in our care?</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="text-primary mt-1.5">•</span>
+                <span><strong className="text-foreground">Safety & Temperament:</strong> We prioritize a zero-aggression policy toward our staff and other dogs.</span>
+              </li>
+            </ul>
+            <p className="pt-2">
+              We understand that some dogs may need a little extra time to adjust to a new pack. We are committed to working patiently with your pet to ensure a positive and enriching experience for everyone.
             </p>
           </div>
         </motion.div>
