@@ -604,12 +604,6 @@ const Daycare = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            <div className="absolute top-4 right-4">
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-bold tracking-wide uppercase">
-                <Sparkles className="w-3 h-3 mr-1" />
-                Popular Bundle
-              </span>
-            </div>
             <p className="text-primary font-bold text-sm tracking-widest uppercase mb-2">
               Daycare + Group Walks (10 Days)
             </p>
