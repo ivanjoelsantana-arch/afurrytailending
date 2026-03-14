@@ -761,30 +761,29 @@ const Daycare = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            <div className="flex items-center gap-3 mb-5">
-              <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+            <div className="flex items-start gap-3 mb-5">
+              <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
                 <Scissors className="w-5 h-5 text-primary" />
               </div>
-              <h3 className="font-display text-xl md:text-2xl text-foreground">
-                Grooming + Daycare Combo
-              </h3>
+              <div>
+                <h3 className="font-display text-xl md:text-2xl text-foreground">
+                  Grooming &amp; Daycare Bundles
+                </h3>
+                <p className="text-muted-foreground text-sm mt-1">
+                  Make your dog's day extra special—and save money—by bundling services!
+                </p>
+              </div>
             </div>
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              Book a groom and let your pup enjoy a{" "}
-              <strong className="text-foreground">
-                discounted daycare rate of just $20
-              </strong>{" "}
-              for the same day. Drop off in the morning, pick up a freshly
-              groomed, happily tired pup in the evening.
-            </p>
-            <div className="bg-primary/5 rounded-xl p-5">
-              <p className="font-display text-lg text-foreground mb-1">
-                Save $10 per daycare visit
-              </p>
-              <p className="text-muted-foreground text-sm">
-                When booked alongside any grooming service.
-              </p>
-            </div>
+            <ul className="space-y-2 text-sm text-muted-foreground">
+              <li className="flex items-start gap-2">
+                <ChevronRight className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                <span><strong>Daycare Perk:</strong> Book a bath &amp; tidy or full groom and add daycare for only <strong className="text-foreground">$20</strong>.</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <ChevronRight className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                <span><strong>Enrichment Bonus:</strong> Get <strong className="text-foreground">$10 off</strong> any Group Walk or Private Adventure Walk when booked on the same day as a grooming service.</span>
+              </li>
+            </ul>
           </motion.div>
         </div>
       </div>
