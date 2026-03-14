@@ -153,8 +153,10 @@ const Daycare = () => {
   const carouselViewportRef = useRef<HTMLDivElement>(null);
   const carouselTrackRef = useRef<HTMLDivElement>(null);
   const [dragLimit, setDragLimit] = useState(0);
-  const [cardStride, setCardStride] = useState(0);
+  const [isDraggingCarousel, setIsDraggingCarousel] = useState(false);
   const carouselX = useMotionValue(0);
+  const autoGlideFrameRef = useRef<number | null>(null);
+  const lastFrameTimeRef = useRef<number | null>(null);
 
   useEffect(() => {
     const updateCarouselMeasurements = () => {
@@ -165,17 +167,17 @@ const Daycare = () => {
         return;
       }
 
-      const nextDragLimit = Math.max(track.scrollWidth - viewport.clientWidth, 0);
-      setDragLimit(nextDragLimit);
+      const loopWidth = track.scrollWidth / 2;
+      setDragLimit(loopWidth);
 
-      const firstCard = track.children[0] as HTMLElement | undefined;
-      const gap = Number.parseFloat(window.getComputedStyle(track).columnGap || "0") || 0;
-      const nextStride = firstCard ? firstCard.getBoundingClientRect().width + gap : 0;
-      setCardStride(nextStride);
-
-      if (carouselX.get() < -nextDragLimit) {
-        carouselX.set(-nextDragLimit);
+      let currentX = carouselX.get();
+      while (currentX <= -loopWidth && loopWidth > 0) {
+        currentX += loopWidth;
       }
+      while (currentX > 0 && loopWidth > 0) {
+        currentX -= loopWidth;
+      }
+      carouselX.set(currentX);
     };
 
     updateCarouselMeasurements();
@@ -186,22 +188,54 @@ const Daycare = () => {
     };
   }, [carouselX]);
 
-  const handleCarouselDragEnd = () => {
+  useEffect(() => {
+    const runAutoGlide = (time: number) => {
+      if (lastFrameTimeRef.current === null) {
+        lastFrameTimeRef.current = time;
+      }
 
-    if (cardStride <= 0) {
+      const delta = time - lastFrameTimeRef.current;
+      lastFrameTimeRef.current = time;
+
+      if (!isDraggingCarousel && dragLimit > 0) {
+        let nextX = carouselX.get() - delta * 0.035;
+
+        if (nextX <= -dragLimit) {
+          nextX += dragLimit;
+        }
+
+        carouselX.set(nextX);
+      }
+
+      autoGlideFrameRef.current = window.requestAnimationFrame(runAutoGlide);
+    };
+
+    autoGlideFrameRef.current = window.requestAnimationFrame(runAutoGlide);
+
+    return () => {
+      if (autoGlideFrameRef.current !== null) {
+        window.cancelAnimationFrame(autoGlideFrameRef.current);
+      }
+      lastFrameTimeRef.current = null;
+    };
+  }, [carouselX, dragLimit, isDraggingCarousel]);
+
+  const handleCarouselDragEnd = () => {
+    setIsDraggingCarousel(false);
+
+    if (dragLimit <= 0) {
       return;
     }
 
-    const minX = -dragLimit;
-    const snapped = Math.round(carouselX.get() / cardStride) * cardStride;
-    const clamped = Math.min(0, Math.max(minX, snapped));
+    let normalizedX = carouselX.get();
+    while (normalizedX <= -dragLimit) {
+      normalizedX += dragLimit;
+    }
+    while (normalizedX > 0) {
+      normalizedX -= dragLimit;
+    }
 
-    animate(carouselX, clamped, {
-      type: "spring",
-      stiffness: 260,
-      damping: 30,
-      mass: 0.55,
-    });
+    carouselX.set(normalizedX);
   };
 
   return (
