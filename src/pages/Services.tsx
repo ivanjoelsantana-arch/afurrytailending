@@ -150,7 +150,7 @@ const Services = () =>
     </section>
 
     {/* À La Carte */}
-    <section className="py-20 md:py-28 bg-warm-gradient">
+    <section className="md:py-28 bg-warm-gradient py-[57px]">
       <div className="container mx-auto px-4">
         <motion.div
         className="text-center mb-14"
@@ -246,7 +246,7 @@ const Services = () =>
     </section>
 
     {/* Policy Accordion */}
-    <section className="py-16 md:py-20">
+    <section className="md:py-20 py-[25px]">
       <div className="container mx-auto px-4 max-w-2xl">
         <motion.div
         initial={{ opacity: 0, y: 16 }}
