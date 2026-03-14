@@ -638,7 +638,7 @@ const Daycare = () => {
                 viewport={{ once: true }}
                 variants={fadeUp}
               >
-                <div className="flex items-center gap-3 mb-4">
+                <div className="flex items-start gap-3 mb-4">
                   <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
                     <a.icon className="w-5 h-5 text-primary" />
                   </div>
