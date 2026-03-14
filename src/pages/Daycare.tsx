@@ -421,6 +421,50 @@ const Daycare = () => (
       </div>
     </section>
 
+    {/* ═══════════ FREEDOM FRIDAY ═══════════ */}
+    <section className="py-24 md:py-32 overflow-hidden">
+      {/* Marquee Carousel */}
+      <div className="mb-16">
+        <div className="flex w-max animate-marquee">
+          {[...Array(2)].map((_, setIndex) => (
+            <div key={setIndex} className="flex">
+              {Array.from({ length: 12 }, (_, i) => (
+                <div
+                  key={`${setIndex}-${i}`}
+                  className="w-72 h-48 md:w-96 md:h-64 mx-2 rounded-xl overflow-hidden bg-muted shrink-0"
+                >
+                  <div className="w-full h-full flex items-center justify-center text-muted-foreground/40 text-sm font-body">
+                    Photo {i + 1}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Freedom Friday */}
+      <div className="container mx-auto px-4">
+        <motion.div
+          className="max-w-3xl mx-auto text-center"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
+          <p className="text-primary font-bold text-sm tracking-widest uppercase mb-3">
+            Weekly Feature
+          </p>
+          <h2 className="font-display text-3xl md:text-5xl text-foreground mb-6">
+            Freedom <span className="italic">Friday</span>
+          </h2>
+          <p className="font-body text-muted-foreground text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
+            Every Friday, we host our 'Freedom Friday' pack adventure! To participate, dogs must be e-collar trained. We also offer one spot per Friday for a long-line-trained dog; please contact our staff in advance to reserve this space.
+          </p>
+        </motion.div>
+      </div>
+    </section>
+
     {/* ═══════════ ADD-ONS ═══════════ */}
     <section className="py-24 md:py-32">
       <div className="container mx-auto px-4">
