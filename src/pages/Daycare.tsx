@@ -443,14 +443,16 @@ const Daycare = () => (
         <div className="flex w-max animate-marquee">
           {[...Array(2)].map((_, setIndex) => (
             <div key={setIndex} className="flex">
-              {Array.from({ length: 12 }, (_, i) => (
+              {freedomFridayPhotos.map((photo, i) => (
                 <div
                   key={`${setIndex}-${i}`}
-                  className="w-72 h-48 md:w-96 md:h-64 mx-2 rounded-xl overflow-hidden bg-muted shrink-0"
+                  className="w-72 h-48 md:w-96 md:h-64 mx-2 rounded-xl overflow-hidden shrink-0"
                 >
-                  <div className="w-full h-full flex items-center justify-center text-muted-foreground/40 text-sm font-body">
-                    Photo {i + 1}
-                  </div>
+                  <img
+                    src={photo}
+                    alt={`Freedom Friday adventure ${i + 1}`}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
               ))}
             </div>
