@@ -150,102 +150,59 @@ const addOns = [
 
 const Daycare = () => {
   const carouselViewportRef = useRef<HTMLDivElement>(null);
-  const dragStateRef = useRef({
-    startX: 0,
-    startScrollLeft: 0,
-  });
-  const [isDraggingCarousel, setIsDraggingCarousel] = useState(false);
-  const [isCarouselPaused, setIsCarouselPaused] = useState(false);
-  const autoScrollFrameRef = useRef<number | null>(null);
-  const lastFrameTimeRef = useRef<number | null>(null);
+  const carouselTrackRef = useRef<HTMLDivElement>(null);
+  const [dragLimit, setDragLimit] = useState(0);
+  const [cardStride, setCardStride] = useState(0);
+  const [isCarouselDragging, setIsCarouselDragging] = useState(false);
+  const carouselX = useMotionValue(0);
 
   useEffect(() => {
-    const viewport = carouselViewportRef.current;
+    const updateCarouselMeasurements = () => {
+      const viewport = carouselViewportRef.current;
+      const track = carouselTrackRef.current;
 
-    if (!viewport) {
-      return;
-    }
-
-    const autoScroll = (time: number) => {
-      if (lastFrameTimeRef.current === null) {
-        lastFrameTimeRef.current = time;
+      if (!viewport || !track) {
+        return;
       }
 
-      const delta = time - lastFrameTimeRef.current;
-      lastFrameTimeRef.current = time;
+      const nextDragLimit = Math.max(track.scrollWidth - viewport.clientWidth, 0);
+      setDragLimit(nextDragLimit);
 
-      if (!isDraggingCarousel && !isCarouselPaused) {
-        viewport.scrollLeft += delta * 0.045;
+      const firstCard = track.children[0] as HTMLElement | undefined;
+      const gap = Number.parseFloat(window.getComputedStyle(track).columnGap || "0") || 0;
+      const nextStride = firstCard ? firstCard.getBoundingClientRect().width + gap : 0;
+      setCardStride(nextStride);
 
-        const loopWidth = viewport.scrollWidth / 2;
-        if (viewport.scrollLeft >= loopWidth) {
-          viewport.scrollLeft -= loopWidth;
-        }
+      if (carouselX.get() < -nextDragLimit) {
+        carouselX.set(-nextDragLimit);
       }
-
-      autoScrollFrameRef.current = window.requestAnimationFrame(autoScroll);
     };
 
-    autoScrollFrameRef.current = window.requestAnimationFrame(autoScroll);
+    updateCarouselMeasurements();
+    window.addEventListener("resize", updateCarouselMeasurements);
 
     return () => {
-      if (autoScrollFrameRef.current !== null) {
-        window.cancelAnimationFrame(autoScrollFrameRef.current);
-      }
-      lastFrameTimeRef.current = null;
+      window.removeEventListener("resize", updateCarouselMeasurements);
     };
-  }, [isDraggingCarousel, isCarouselPaused]);
+  }, [carouselX]);
 
-  const handleCarouselPointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === "mouse" && event.button !== 0) {
+  const handleCarouselDragEnd = () => {
+    setIsCarouselDragging(false);
+
+    if (cardStride <= 0) {
       return;
     }
 
-    const viewport = carouselViewportRef.current;
+    const minX = -dragLimit;
+    const snapped = Math.round(carouselX.get() / cardStride) * cardStride;
+    const clamped = Math.min(0, Math.max(minX, snapped));
 
-    if (!viewport) {
-      return;
-    }
-
-    dragStateRef.current = {
-      startX: event.clientX,
-      startScrollLeft: viewport.scrollLeft,
-    };
-
-    viewport.setPointerCapture(event.pointerId);
-    setIsDraggingCarousel(true);
-    setIsCarouselPaused(true);
-  };
-
-  const handleCarouselPointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    if (!isDraggingCarousel) {
-      return;
-    }
-
-    const viewport = carouselViewportRef.current;
-
-    if (!viewport) {
-      return;
-    }
-
-    event.preventDefault();
-    const distance = event.clientX - dragStateRef.current.startX;
-    viewport.scrollLeft = dragStateRef.current.startScrollLeft - distance;
-  };
-
-  const handleCarouselPointerUp = (event: PointerEvent<HTMLDivElement>) => {
-    if (!isDraggingCarousel) {
-      return;
-    }
-
-    const viewport = carouselViewportRef.current;
-
-    if (viewport && viewport.hasPointerCapture(event.pointerId)) {
-      viewport.releasePointerCapture(event.pointerId);
-    }
-
-    setIsDraggingCarousel(false);
-    setIsCarouselPaused(false);
+    animate(carouselX, clamped, {
+      type: "spring",
+      stiffness: 260,
+      damping: 30,
+      mass: 0.55,
+    });
   };
 
   return (
