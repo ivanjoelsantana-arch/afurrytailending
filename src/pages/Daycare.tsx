@@ -17,6 +17,9 @@ import {
   ChevronRight,
   Scissors,
   PawPrint,
+  CalendarDays,
+  CreditCard,
+  Smartphone,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
