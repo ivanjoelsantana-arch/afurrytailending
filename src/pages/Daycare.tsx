@@ -31,6 +31,16 @@ import {
 } from "@/components/ui/accordion";
 import heroImg from "@/assets/daycare-hero.jpg";
 import playParkImg from "@/assets/daycare-play-park.jpg";
+import ff1 from "@/assets/freedom-friday-1.jpg";
+import ff2 from "@/assets/freedom-friday-2.jpg";
+import ff3 from "@/assets/freedom-friday-3.jpg";
+import ff4 from "@/assets/freedom-friday-4.jpg";
+import ff5 from "@/assets/freedom-friday-5.jpg";
+import ff6 from "@/assets/freedom-friday-6.jpg";
+import ff7 from "@/assets/freedom-friday-7.jpg";
+import ff8 from "@/assets/freedom-friday-8.jpg";
+import ff9 from "@/assets/freedom-friday-9.jpg";
+import ff10 from "@/assets/freedom-friday-10.jpg";
 
 const GINGR_URL = "#check-availability";
 
