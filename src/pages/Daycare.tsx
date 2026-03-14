@@ -721,40 +721,36 @@ const Daycare = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="flex items-center gap-3 mb-5">
-              <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
+            <div className="flex items-start gap-3 mb-5">
+              <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center shrink-0">
                 <GraduationCap className="w-5 h-5 text-accent" />
               </div>
-              <h3 className="font-display text-xl md:text-2xl text-foreground">
-                Loose Leash Walking
-              </h3>
+              <div>
+                <h3 className="font-display text-xl md:text-2xl text-foreground">
+                  Leash Training Program
+                </h3>
+                <p className="text-muted-foreground text-sm mt-1">
+                  Get your dog ready to join the pack with our 8-week structured program.
+                </p>
+              </div>
             </div>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              An intensive{" "}
-              <strong className="text-foreground">8-week private program</strong>{" "}
-              that transforms your walks. Your dog will learn to walk calmly by
-              your side through positive reinforcement and real-world practice.
+              <strong className="text-foreground">Total Investment: $520</strong> (Includes 8 weekly group walks at $40/each + $200 program fee)
             </p>
-            <ul className="space-y-2 text-sm text-muted-foreground mb-5">
-              <li className="flex items-center gap-2">
-                <ChevronRight className="w-4 h-4 text-primary shrink-0" />
-                Private, one-on-one training sessions
+            <ul className="space-y-2 text-sm text-muted-foreground">
+              <li className="flex items-start gap-2">
+                <ChevronRight className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                <span><strong>Pro-Led Training:</strong> 8 days of daycare with Jessie focused on leash manners.</span>
               </li>
-              <li className="flex items-center gap-2">
-                <ChevronRight className="w-4 h-4 text-primary shrink-0" />
-                Training tools included in the investment
+              <li className="flex items-start gap-2">
+                <ChevronRight className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                <span><strong>Owner Coaching:</strong> A 1-hour private session to master walking confidently in the real world.</span>
               </li>
-              <li className="flex items-center gap-2">
-                <ChevronRight className="w-4 h-4 text-primary shrink-0" />
-                Real-world practice in various environments
+              <li className="flex items-start gap-2">
+                <ChevronRight className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                <span><strong>Gear:</strong> Professional walking tool included.</span>
               </li>
             </ul>
-            <p className="font-display text-2xl text-foreground">
-              $520{" "}
-              <span className="text-muted-foreground text-sm font-body font-normal">
-                investment
-              </span>
-            </p>
           </motion.div>
 
           {/* Grooming + Daycare Combo */}
