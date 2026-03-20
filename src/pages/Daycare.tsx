@@ -909,7 +909,7 @@ const Daycare = () => {
         alt="A Furry Tail Ending facility with branded van"
         className="w-full h-72 md:h-[75vh] object-cover object-top"
       />
-      <div className="absolute bottom-0 left-0 right-0 h-[30%] bg-gradient-to-t from-background to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-[20%] bg-gradient-to-t from-background to-transparent" />
     </section>
 
     {/* ═══════════ HOURS & LOGISTICS ═══════════ */}
