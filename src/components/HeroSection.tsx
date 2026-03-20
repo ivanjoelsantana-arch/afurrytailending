@@ -32,7 +32,7 @@ const HeroSection = () =>
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.4, duration: 0.7 }}>
-        Professional Grooming · Dog Daycare · Boarding                    
+        Professional Grooming · Dog Daycare · Boarding · Retail                    
       </motion.p>
 
       <motion.h1
