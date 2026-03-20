@@ -25,22 +25,22 @@ const FacilitiesSection = () => (
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
         <motion.div
-          className="relative w-full max-w-2xl mx-auto rounded-2xl overflow-hidden group"
+          className="relative rounded-2xl overflow-hidden group"
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
         >
-          <div className="relative aspect-[4/5] min-h-[34rem] md:min-h-[42rem]">
+          <div className="aspect-[3/4] md:aspect-[4/3] lg:aspect-[16/10] relative">
             <img
               src={outdoorImg}
               alt="6000 sqft outdoor dog play park"
-              className="absolute inset-0 w-full h-full object-cover object-bottom group-hover:scale-105 transition-transform duration-700"
+              className="absolute inset-0 w-full h-full object-cover object-[center_90%] group-hover:scale-105 transition-transform duration-700"
             />
           </div>
-          <div className="absolute top-6 left-6 right-6 md:top-8 md:left-8 md:right-auto md:max-w-sm">
+          <div className="absolute top-1/3 left-0 right-0 text-center px-8">
             <h3 className="font-display text-2xl text-cream mb-2 drop-shadow-lg">Outdoor Play Park</h3>
-            <p className="text-cream/90 text-sm drop-shadow-md">
+            <p className="text-cream/90 text-sm drop-shadow-md max-w-md mx-auto">
               6,000 sq ft of fully fenced green space with agility equipment and
               shaded rest areas.
             </p>
