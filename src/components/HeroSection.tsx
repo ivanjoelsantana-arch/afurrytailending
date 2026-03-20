@@ -6,19 +6,19 @@ const CTA_URL = "#check-availability";
 
 const HeroSection = () =>
 <section className="relative min-h-screen flex flex-col overflow-hidden my-[54px]">
-    {/* Background image */}
+    {/* Background image — anchored center-right to keep subjects visible */}
     <img
     src={heroImg}
     alt="Happy dogs playing at A Furry Tail Ending"
-    className="absolute inset-0 w-full h-full object-cover object-[center_75%]" />
+    className="absolute inset-0 w-full h-full object-cover object-[70%_75%]" />
 
     <div className="absolute inset-0 bg-hero-overlay" />
 
-    {/* Logo — direct child, top-center, flat overlay */}
+    {/* Logo — top-left corner */}
     <motion.img
     src={logo}
     alt="A Furry Tail Ending"
-    className="relative z-10 mx-auto h-40 md:h-56 w-auto mt-6 opacity-60"
+    className="absolute z-10 top-8 left-8 md:top-10 md:left-10 h-20 md:h-40 w-auto opacity-60"
     initial={{ opacity: 0, scale: 0.85 }}
     animate={{ opacity: 1, scale: 1 }}
     transition={{ duration: 0.8, ease: "easeOut" }} />
