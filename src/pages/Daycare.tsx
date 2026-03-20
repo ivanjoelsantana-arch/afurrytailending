@@ -264,11 +264,11 @@ const Daycare = () => {
       <Navbar />
 
     {/* ═══════════ HERO ═══════════ */}
-    <section className="relative min-h-[70vh] flex items-center overflow-hidden mt-14">
+    <section className="relative min-h-[85vh] flex items-center overflow-hidden mt-14">
       <img
         src={heroImg}
         alt="Happy dogs playing at daycare"
-        className="absolute inset-0 w-full h-full object-cover"
+        className="absolute inset-0 w-full h-full object-cover object-top"
       />
       <div className="absolute inset-0 bg-hero-overlay" />
 
