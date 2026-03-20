@@ -10,6 +10,7 @@ import {
 "@/components/ui/accordion";
 import groomImg from "@/assets/services-groom-new.png";
 import bathImg from "@/assets/services-bath-new.png";
+import GroomingShowcase from "@/components/GroomingShowcase";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -148,6 +149,9 @@ const Services = () =>
         </div>
       </div>
     </section>
+
+    {/* Grooming Showcase */}
+    <GroomingShowcase />
 
     {/* À La Carte */}
     <section className="md:py-14 bg-warm-gradient py-10">
