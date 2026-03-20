@@ -359,35 +359,30 @@ const Daycare = () => {
     </section>
 
     {/* ═══════════ PLAY PARK FEATURE ═══════════ */}
-    <section className="overflow-hidden">
-      <motion.div
-        className="relative w-full"
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.6 }}
-      >
-        <img
-          src={playParkImg}
-          alt="Dogs playing in our expansive 6,000 sqft outdoor play park"
-          className="w-full h-auto max-h-[38vh] md:max-h-[42vh] object-contain brightness-110"
-        />
-      </motion.div>
+    <section className="relative min-h-[50vh] flex items-center overflow-hidden">
+      <img
+        src={playParkImg}
+        alt="Dogs playing in our expansive 6,000 sqft outdoor play park"
+        className="absolute inset-0 w-full h-full object-cover brightness-110"
+      />
+      <div className="absolute inset-0 bg-hero-overlay" />
 
-      <motion.div
-        className="flex justify-center py-6 md:py-8"
-        initial={{ opacity: 0, y: 12 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, delay: 0.2 }}
-      >
-        <a
-          href="#check-availability"
-          className="inline-block px-10 py-4 rounded-lg bg-primary text-primary-foreground font-bold text-lg tracking-wide hover:bg-primary/90 transition-all shadow-warm hover:shadow-xl hover:-translate-y-0.5 active:scale-[0.97]"
+      <div className="relative z-10 container mx-auto px-4 py-10 md:py-14 text-center">
+        <motion.h2
+          className="font-display text-3xl md:text-5xl lg:text-6xl text-cream leading-tight drop-shadow-lg"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
         >
-          Explore the Play Park
-        </a>
-      </motion.div>
+          Expansive Fun in Our New{" "}
+          <span className="italic font-medium">6,000 sqft</span>{" "}
+          <br className="hidden md:block" />
+          Fenced Outdoor Play Park!
+        </motion.h2>
+      </div>
+
+      <div className="absolute -bottom-px left-0 right-0 h-16 bg-gradient-to-t from-background to-transparent" />
     </section>
 
     {/* ═══════════ EVALUATION INFO ═══════════ */}
