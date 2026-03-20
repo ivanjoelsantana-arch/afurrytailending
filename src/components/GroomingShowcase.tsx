@@ -17,6 +17,13 @@ const showcaseItems: ShowcaseItem[] = [
   { src: "/images/grooming/groom-5.png", caption: "Standard Poodle Cut" },
   { src: "/images/grooming/groom-6.png", caption: "Puppy's First Groom" },
   { src: "/images/grooming/groom-7.png", caption: "De-shedding Treatment", label: "Before & After" },
+  { src: "/images/grooming/groom-8.png", caption: "Cocker Spaniel Finish" },
+  { src: "/images/grooming/groom-9.png", caption: "Wire Fox Terrier Profile" },
+  { src: "/images/grooming/groom-10.png", caption: "Rough Collie Groom" },
+  { src: "/images/grooming/groom-11.png", caption: "Senior Shepherd De-shed", label: "Before & After" },
+  { src: "/images/grooming/groom-12.png", caption: "Fresh Towel Dry" },
+  { src: "/images/grooming/groom-13.png", caption: "Irish Setter Coat Finish" },
+  { src: "/images/grooming/groom-14.png", caption: "Maltese Face Trim" },
   { src: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&h=800&fit=crop", caption: "Breed-Specific Styling" },
   { src: "https://images.unsplash.com/photo-1535930749574-1399327ce78f?w=600&h=800&fit=crop", caption: "Hand Scissor Finish", label: "Before & After" },
   { src: "https://images.unsplash.com/photo-1518882570713-c6bbc7524a76?w=600&h=800&fit=crop", caption: "Spa Bath & Blow-Out" },
@@ -56,7 +63,9 @@ const GroomingShowcase = () => {
     onSelect();
     emblaApi.on("select", onSelect);
     emblaApi.on("reInit", onSelect);
-    return () => { emblaApi.off("select", onSelect); };
+    return () => {
+      emblaApi.off("select", onSelect);
+    };
   }, [emblaApi, onSelect]);
 
   const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
@@ -90,12 +99,8 @@ const GroomingShowcase = () => {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6 }}
         >
-          <p className="text-primary font-bold text-sm tracking-widest uppercase mb-3">
-            Our Work
-          </p>
-          <h2 className="font-display text-3xl md:text-4xl text-foreground mb-4">
-            Grooming Showcase
-          </h2>
+          <p className="text-primary font-bold text-sm tracking-widest uppercase mb-3">Our Work</p>
+          <h2 className="font-display text-3xl md:text-4xl text-foreground mb-4">Grooming Showcase</h2>
           <p className="text-muted-foreground text-lg max-w-xl mx-auto">
             A glimpse at the transformations our team delivers every day.
           </p>
@@ -131,11 +136,6 @@ const GroomingShowcase = () => {
                             loading="lazy"
                           />
                         </div>
-                        <div className="px-4 py-3">
-                          <p className="font-body text-sm text-muted-foreground truncate">
-                            {item.caption}
-                          </p>
-                        </div>
                       </motion.div>
                     );
                   })}
@@ -147,14 +147,14 @@ const GroomingShowcase = () => {
           {/* Arrow buttons – desktop only */}
           <button
             onClick={scrollPrev}
-            className={`absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-card/90 shadow-card hidden md:flex items-center justify-center text-foreground opacity-0 group-hover/carousel:opacity-100 transition-opacity duration-300 hover:bg-card active:scale-95 ${!canScrollPrev ? 'pointer-events-none !opacity-0' : ''}`}
+            className={`absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-card/90 shadow-card hidden md:flex items-center justify-center text-foreground opacity-0 group-hover/carousel:opacity-100 transition-opacity duration-300 hover:bg-card active:scale-95 ${!canScrollPrev ? "pointer-events-none !opacity-0" : ""}`}
             aria-label="Previous"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
           <button
             onClick={scrollNext}
-            className={`absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-card/90 shadow-card hidden md:flex items-center justify-center text-foreground opacity-0 group-hover/carousel:opacity-100 transition-opacity duration-300 hover:bg-card active:scale-95 ${!canScrollNext ? 'pointer-events-none !opacity-0' : ''}`}
+            className={`absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-card/90 shadow-card hidden md:flex items-center justify-center text-foreground opacity-0 group-hover/carousel:opacity-100 transition-opacity duration-300 hover:bg-card active:scale-95 ${!canScrollNext ? "pointer-events-none !opacity-0" : ""}`}
             aria-label="Next"
           >
             <ArrowRight className="w-4 h-4" />
@@ -201,9 +201,7 @@ const GroomingShowcase = () => {
                     {showcaseItems[lightboxIndex].label}
                   </span>
                 )}
-                <span className="font-display text-lg text-card">
-                  {showcaseItems[lightboxIndex].caption}
-                </span>
+                <span className="font-display text-lg text-card">{showcaseItems[lightboxIndex].caption}</span>
               </div>
 
               <button
