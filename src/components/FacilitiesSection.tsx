@@ -34,9 +34,9 @@ const FacilitiesSection = () => (
           <img
             src={outdoorImg}
             alt="6000 sqft outdoor dog play park"
-            className="w-full h-80 md:h-[28rem] object-cover group-hover:scale-105 transition-transform duration-700"
+            className="w-full h-[28rem] md:h-[36rem] object-cover object-bottom group-hover:scale-105 transition-transform duration-700"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-charcoal/50 via-transparent to-transparent" />
           <div className="absolute bottom-0 left-0 right-0 p-8">
             <h3 className="font-display text-2xl text-cream mb-2">Outdoor Play Park</h3>
             <p className="text-cream/80 text-sm">
