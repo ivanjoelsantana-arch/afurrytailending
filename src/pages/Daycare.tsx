@@ -902,91 +902,61 @@ const Daycare = () => {
       </div>
     </section>
 
-    {/* ═══════════ LOGISTICS & HOURS ═══════════ */}
-    <section className="overflow-hidden">
-      {/* Mobile: stacked image then card | Desktop: layered overlay */}
-      <div className="relative">
-        {/* Building image */}
-        <img
-          src={facilityBuildingImg}
-          alt="A Furry Tail Ending facility with branded van"
-          className="w-full h-60 md:h-[75vh] object-cover object-top"
-        />
+    {/* ═══════════ FACILITY PHOTO ═══════════ */}
+    <section>
+      <img
+        src={facilityBuildingImg}
+        alt="A Furry Tail Ending facility with branded van"
+        className="w-full h-72 md:h-[75vh] object-cover object-top"
+      />
+    </section>
 
-        {/* Desktop only: card overlaid on the image, centered below signage */}
-        <div className="hidden md:flex absolute inset-0 items-end justify-center pb-14">
-          <motion.div
-            className="w-full max-w-lg backdrop-blur-md bg-background/60 rounded-2xl p-10 border border-border/30 shadow-lg"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-          >
-            <div className="flex items-center gap-3 mb-6">
-              <Clock className="w-5 h-5 text-primary" />
-              <h3 className="font-display text-xl md:text-2xl text-foreground">
-                Hours &amp; Logistics
-              </h3>
-            </div>
-            <div className="space-y-5">
-              <div className="flex gap-3">
-                <CalendarDays className="w-4 h-4 text-accent shrink-0 mt-1" />
-                <p className="text-foreground text-sm leading-relaxed">
-                  <strong className="font-semibold">Hours:</strong> Monday – Friday, 7:30 AM – 6:00 PM. Saturday daycare is available by request—please inquire to book.
-                </p>
-              </div>
-              <div className="flex gap-3">
-                <Smartphone className="w-4 h-4 text-primary shrink-0 mt-1" />
-                <p className="text-foreground text-sm leading-relaxed">
-                  <strong className="font-semibold">Booking:</strong> Reserve your spot via the Gingr Pet Parent app (Facility Code: 939034), by phone, or in person. Same-day bookings are welcome based on availability!
-                </p>
-              </div>
-              <div className="flex gap-3">
-                <CreditCard className="w-4 h-4 text-primary shrink-0 mt-1" />
-                <p className="text-foreground text-sm leading-relaxed">
-                  <strong className="font-semibold">Payment:</strong> We accept all major forms of payment.
-                </p>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </div>
-
-      {/* Mobile only: card stacked below the image */}
-      <div className="md:hidden px-4 -mt-6 relative z-10 pb-6">
+    {/* ═══════════ HOURS & LOGISTICS ═══════════ */}
+    <section className="py-16 md:py-20 bg-muted/40">
+      <div className="container mx-auto px-4 flex justify-center">
         <motion.div
-          className="w-full backdrop-blur-md bg-background/80 rounded-2xl p-7 border border-border/30 shadow-lg"
-          initial={{ opacity: 0, y: 16 }}
+          className="w-full max-w-xl bg-card rounded-2xl p-8 md:p-10 border border-border shadow-card"
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.7 }}
         >
-          <div className="flex items-center gap-3 mb-5">
+          <div className="flex items-center gap-3 mb-8">
             <Clock className="w-5 h-5 text-primary" />
-            <h3 className="font-display text-xl text-foreground">
+            <h3 className="font-display text-xl md:text-2xl text-foreground">
               Hours &amp; Logistics
             </h3>
           </div>
-          <div className="space-y-4">
+
+          <dl className="space-y-6">
             <div className="flex gap-3">
-              <CalendarDays className="w-4 h-4 text-accent shrink-0 mt-1" />
-              <p className="text-foreground text-sm leading-relaxed">
+              <dt className="shrink-0 mt-1">
+                <CalendarDays className="w-4 h-4 text-accent" />
+                <span className="sr-only">Hours</span>
+              </dt>
+              <dd className="text-foreground text-sm leading-relaxed">
                 <strong className="font-semibold">Hours:</strong> Monday – Friday, 7:30 AM – 6:00 PM. Saturday daycare is available by request—please inquire to book.
-              </p>
+              </dd>
             </div>
             <div className="flex gap-3">
-              <Smartphone className="w-4 h-4 text-primary shrink-0 mt-1" />
-              <p className="text-foreground text-sm leading-relaxed">
+              <dt className="shrink-0 mt-1">
+                <Smartphone className="w-4 h-4 text-primary" />
+                <span className="sr-only">Booking</span>
+              </dt>
+              <dd className="text-foreground text-sm leading-relaxed">
                 <strong className="font-semibold">Booking:</strong> Reserve your spot via the Gingr Pet Parent app (Facility Code: 939034), by phone, or in person. Same-day bookings are welcome based on availability!
-              </p>
+              </dd>
             </div>
             <div className="flex gap-3">
-              <CreditCard className="w-4 h-4 text-primary shrink-0 mt-1" />
-              <p className="text-foreground text-sm leading-relaxed">
+              <dt className="shrink-0 mt-1">
+                <CreditCard className="w-4 h-4 text-primary" />
+                <span className="sr-only">Payment</span>
+              </dt>
+              <dd className="text-foreground text-sm leading-relaxed">
                 <strong className="font-semibold">Payment:</strong> We accept all major forms of payment.
-              </p>
+              </dd>
             </div>
-          </div>
+          </dl>
         </motion.div>
       </div>
     </section>
