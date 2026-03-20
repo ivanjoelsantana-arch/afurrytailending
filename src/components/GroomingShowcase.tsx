@@ -197,17 +197,8 @@ const GroomingShowcase = () => {
               <img
                 src={showcaseItems[lightboxIndex].src}
                 alt={showcaseItems[lightboxIndex].caption}
-                className="rounded-2xl max-h-[75vh] w-auto object-contain shadow-lg"
+                className="rounded-2xl max-h-[85vh] w-auto object-contain shadow-lg"
               />
-
-              <div className="mt-4 flex items-center gap-3">
-                {showcaseItems[lightboxIndex].label && (
-                  <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold tracking-wide uppercase">
-                    {showcaseItems[lightboxIndex].label}
-                  </span>
-                )}
-                <span className="font-display text-lg text-card">{showcaseItems[lightboxIndex].caption}</span>
-              </div>
 
               <button
                 onClick={lightboxPrev}
