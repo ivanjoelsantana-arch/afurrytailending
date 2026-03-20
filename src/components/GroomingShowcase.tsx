@@ -31,6 +31,7 @@ const showcaseItems: ShowcaseItem[] = [
   { src: "/images/grooming/groom-19.png", caption: "Puppy Face Trim" },
   { src: "/images/grooming/groom-20.png", caption: "Doodle Bath & Cut" },
   { src: "/images/grooming/groom-21.png", caption: "Coat Blowout Result", label: "Before & After" },
+  { src: "/images/grooming/groom-24.png", caption: "Golden Retriever Smile" },
 ];
 
 // Split items into pairs for 2-row grid: each "slide" is a column of 2
