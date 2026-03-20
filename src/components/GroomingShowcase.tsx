@@ -24,9 +24,15 @@ const showcaseItems: ShowcaseItem[] = [
   { src: "/images/grooming/groom-12.png", caption: "Fresh Towel Dry" },
   { src: "/images/grooming/groom-13.png", caption: "Irish Setter Coat Finish" },
   { src: "/images/grooming/groom-14.png", caption: "Maltese Face Trim" },
-  { src: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&h=800&fit=crop", caption: "Breed-Specific Styling" },
-  { src: "https://images.unsplash.com/photo-1535930749574-1399327ce78f?w=600&h=800&fit=crop", caption: "Hand Scissor Finish", label: "Before & After" },
-  { src: "https://images.unsplash.com/photo-1518882570713-c6bbc7524a76?w=600&h=800&fit=crop", caption: "Spa Bath & Blow-Out" },
+  { src: "/images/grooming/groom-15.png", caption: "Poodle Show Finish" },
+  { src: "/images/grooming/groom-16.png", caption: "Double Coat Trim" },
+  { src: "/images/grooming/groom-17.png", caption: "Seasonal De-shed" },
+  { src: "/images/grooming/groom-18.png", caption: "Toy Poodle Styling" },
+  { src: "/images/grooming/groom-19.png", caption: "Puppy Face Trim" },
+  { src: "/images/grooming/groom-20.png", caption: "Doodle Bath & Cut" },
+  { src: "/images/grooming/groom-21.png", caption: "Coat Blowout Result", label: "Before & After" },
+  { src: "/images/grooming/groom-22.png", caption: "Spaniel Groom Detail" },
+  { src: "/images/grooming/groom-23.png", caption: "Terrier Profile Cut" },
 ];
 
 // Split items into pairs for 2-row grid: each "slide" is a column of 2
