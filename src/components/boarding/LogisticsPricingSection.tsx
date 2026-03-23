@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import {
   Home,
+  Scissors,
   CheckCircle2,
   Smartphone,
   Mail,
