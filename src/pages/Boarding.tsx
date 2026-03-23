@@ -21,6 +21,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import heroImg from "@/assets/boarding-hero.avif";
+import PersonalizedCareSection from "@/components/boarding/PersonalizedCareSection";
 
 const GINGR_URL = "#check-availability";
 
