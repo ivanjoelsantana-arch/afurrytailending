@@ -268,6 +268,41 @@ const LogisticsPricingSection = () => (
       </div>
     </section>
 
+    {/* ═══════════ GROOMING ADD-ON ═══════════ */}
+    <section className="py-16 md:py-20">
+      <div className="container mx-auto px-4 max-w-3xl">
+        <motion.div
+          className="rounded-2xl p-8 md:p-12 border border-accent/20 shadow-card bg-[hsl(38_40%_95%)]"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center">
+              <Scissors className="w-6 h-6 text-accent" />
+            </div>
+            <h2 className="font-display text-2xl md:text-3xl text-foreground">
+              Fresh &amp; Clean for the Ride Home
+            </h2>
+          </div>
+
+          <p className="font-body text-muted-foreground leading-relaxed mb-6">
+            Enhance your dog's stay with our professional grooming services. Whether they need a simple nail trim and brush-out or a full bath and tidy, we'll ensure they return home looking and feeling their best. Our grooming schedule fills up quickly, so please book these services in advance.
+          </p>
+
+          <div className="rounded-xl bg-primary/5 border border-primary/15 p-5 flex items-start gap-3">
+            <span className="text-2xl shrink-0">🐾</span>
+            <p className="font-body text-foreground text-sm leading-relaxed">
+              <span className="font-bold">Extended Stay Perk:</span> Receive{" "}
+              <span className="font-bold text-primary">25% off</span> grooming
+              services when your dog stays with us for 7 days or more.
+            </p>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+
     {/* ═══════════ BOOKING & CONTACT CTA ═══════════ */}
     <section className="py-14 md:py-20 bg-primary relative overflow-hidden">
       <div className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-primary-foreground/5" />
