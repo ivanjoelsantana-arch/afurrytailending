@@ -92,3 +92,37 @@
     box-shadow: 0 4px 24px -4px hsla(20, 15%, 15%, 0.08), 0 1px 4px -1px hsla(20, 15%, 15%, 0.04);
   }
 }
+
+/* Marquee gallery animation */
+.marquee-track {
+  display: flex;
+  width: 100%;
+}
+
+.marquee-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  animation: marquee-scroll var(--marquee-duration, 35s) linear infinite;
+  animation-direction: var(--marquee-direction, normal);
+  will-change: transform;
+}
+
+.marquee-paused {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (min-width: 768px) {
+  .marquee-inner {
+    gap: 1.25rem;
+  }
+}
