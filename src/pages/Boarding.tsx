@@ -9,6 +9,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import heroImg from "@/assets/boarding-hero.avif";
 import PersonalizedCareSection from "@/components/boarding/PersonalizedCareSection";
+import SanctuaryGallery from "@/components/boarding/SanctuaryGallery";
 import LogisticsPricingSection from "@/components/boarding/LogisticsPricingSection";
 
 const GINGR_URL = "#check-availability";
@@ -146,6 +147,9 @@ const Boarding = () => (
 
     {/* ═══════════ PERSONALIZED CARE ═══════════ */}
     <PersonalizedCareSection />
+
+    {/* ═══════════ GALLERY ═══════════ */}
+    <SanctuaryGallery />
 
     {/* ═══════════ LOGISTICS & PRICING ═══════════ */}
     <LogisticsPricingSection />
