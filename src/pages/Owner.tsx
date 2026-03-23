@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import MemoryWall from "@/components/MemoryWall";
 import heroImg from "@/assets/owner-hero.avif";
 import scrapbook1 from "@/assets/scrapbook-1.avif";
 import scrapbook2 from "@/assets/scrapbook-2.avif";
@@ -101,6 +102,7 @@ const Owner = () => (
       </div>
     </section>
 
+    <MemoryWall />
     <Footer />
   </>
 );
