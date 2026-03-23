@@ -43,6 +43,7 @@ const memories: Memory[] = [
 const MemoryWall = () => {
   const isMobile = useIsMobile();
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [mousePos, setMousePos] = useState<Record<number, { x: number; y: number }>>({});
 
   // Draggable state for desktop
   const [positions, setPositions] = useState<Record<number, {x: number;y: number;}>>({});
@@ -70,6 +71,13 @@ const MemoryWall = () => {
     window.addEventListener("mousemove", onMove);
     window.addEventListener("mouseup", onUp);
   }, [positions]);
+
+  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLElement>, index: number) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    setMousePos((prev) => ({ ...prev, [index]: { x, y } }));
+  }, []);
 
   return (
     <section className="relative py-16 md:py-24 overflow-hidden">
@@ -108,7 +116,7 @@ const MemoryWall = () => {
           viewport={{ once: true }}
           transition={{ delay: 0.2, duration: 0.6 }}>
           
-          A scrapbook of memories over the years               
+          A scrapbook of memories over the years               
         </motion.p>
 
         {isMobile ? (
@@ -129,7 +137,18 @@ const MemoryWall = () => {
               className="absolute -top-3 left-1/2 -translate-x-1/2 w-16 h-5 rounded-sm opacity-50"
               style={{ background: "hsla(38, 40%, 75%, 0.7)", transform: `translateX(-50%) rotate(${mem.rotate > 0 ? 2 : -2}deg)` }} />
             
-                <div className="bg-white p-2 pb-8 rounded-sm shadow-card">
+                <div
+                  className="bg-card p-2 pb-8 rounded-sm"
+                  style={{
+                    boxShadow: `
+                      0 1px 2px hsla(20, 15%, 15%, 0.08),
+                      0 4px 12px hsla(20, 15%, 15%, 0.06),
+                      0 8px 24px hsla(20, 15%, 15%, 0.04),
+                      inset 0 1px 0 hsla(0, 0%, 100%, 0.6),
+                      inset 0 -1px 0 hsla(20, 15%, 15%, 0.04)
+                    `
+                  }}
+                >
                   <img src={mem.src} alt={mem.caption} className="w-full h-auto block rounded-sm" loading="lazy" />
                 </div>
               </motion.figure>
@@ -141,6 +160,7 @@ const MemoryWall = () => {
             {memories.map((mem, i) => {
             const pos = positions[i] || { x: 0, y: 0 };
             const isHovered = hoveredIndex === i;
+            const glarePos = mousePos[i] || { x: 50, y: 50 };
 
             return (
               <motion.figure
@@ -157,27 +177,64 @@ const MemoryWall = () => {
                 }}
                 onMouseEnter={() => setHoveredIndex(i)}
                 onMouseLeave={() => setHoveredIndex(null)}
+                onMouseMove={(e) => handleMouseMove(e, i)}
                 onMouseDown={(e) => handleDragStart(e, i)}
                 initial={{ opacity: 0, scale: 0.85 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: i * 0.06 }}
                 whileHover={{
-                  scale: 1.1,
+                  scale: 1.08,
                   rotate: 0,
-                  boxShadow: "0 20px 60px -15px hsla(20, 15%, 15%, 0.25)",
                   transition: { duration: 0.3 }
                 }}>
                 
-                  {/* Polaroid frame */}
-                  <div className="bg-white p-2 pb-10 rounded-sm shadow-card transition-shadow duration-300 hover:shadow-warm">
+                  {/* Polaroid frame with bevel + lifted shadow */}
+                  <div
+                    className="relative bg-card p-2 pb-10 rounded-sm transition-shadow duration-300 overflow-hidden"
+                    style={{
+                      boxShadow: isHovered
+                        ? `
+                          0 2px 4px hsla(20, 15%, 15%, 0.1),
+                          0 8px 24px hsla(20, 15%, 15%, 0.12),
+                          0 20px 48px -8px hsla(20, 15%, 15%, 0.15),
+                          0 28px 64px -12px hsla(20, 15%, 15%, 0.08),
+                          inset 0 1px 0 hsla(0, 0%, 100%, 0.7),
+                          inset 0 -1px 0 hsla(20, 15%, 15%, 0.06),
+                          inset 1px 0 0 hsla(0, 0%, 100%, 0.3),
+                          inset -1px 0 0 hsla(20, 15%, 15%, 0.03)
+                        `
+                        : `
+                          0 1px 3px hsla(20, 15%, 15%, 0.08),
+                          0 4px 12px hsla(20, 15%, 15%, 0.06),
+                          0 8px 24px -4px hsla(20, 15%, 15%, 0.05),
+                          inset 0 1px 0 hsla(0, 0%, 100%, 0.6),
+                          inset 0 -1px 0 hsla(20, 15%, 15%, 0.04),
+                          inset 1px 0 0 hsla(0, 0%, 100%, 0.2),
+                          inset -1px 0 0 hsla(20, 15%, 15%, 0.02)
+                        `
+                    }}
+                  >
                     <img
-                    src={mem.src}
-                    alt={mem.caption}
-                    className="w-full h-auto block rounded-sm"
-                    draggable={false}
-                    loading="lazy" />
-                  
+                      src={mem.src}
+                      alt={mem.caption}
+                      className="w-full h-auto block rounded-sm"
+                      draggable={false}
+                      loading="lazy"
+                    />
+                    {/* Gloss / glare overlay */}
+                    <div
+                      className="absolute inset-0 pointer-events-none transition-opacity duration-200 rounded-sm"
+                      style={{
+                        opacity: isHovered ? 1 : 0,
+                        background: `radial-gradient(
+                          ellipse 60% 50% at ${glarePos.x}% ${glarePos.y}%,
+                          hsla(0, 0%, 100%, 0.18) 0%,
+                          hsla(0, 0%, 100%, 0.06) 40%,
+                          transparent 70%
+                        )`
+                      }}
+                    />
                   </div>
                 </motion.figure>);
 
