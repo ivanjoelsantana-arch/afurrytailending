@@ -34,7 +34,7 @@ const memories: Memory[] = [
   { src: memory06, caption: "Negril clinic crew", rotate: 2, x: "64%", y: "30%", width: "25%", zBase: 6 },
   { src: memory07, caption: "The 2020 move", rotate: -3, x: "2%", y: "54%", width: "26%", zBase: 7 },
   { src: memory08, caption: "Brooks joins the family", rotate: 4, x: "32%", y: "52%", width: "25%", zBase: 8 },
-  { src: memory09, caption: "Our beautiful facility", rotate: -2, x: "56%", y: "54%", width: "34%", zBase: 9 },
+  { src: memory09, caption: "Our beautiful facility", rotate: -2, x: "60%", y: "54%", width: "27%", zBase: 9 },
   { src: memory11, caption: "New memory", rotate: -4, x: "4%", y: "76%", width: "26%", zBase: 10 },
   { src: memory12, caption: "New memory", rotate: 2, x: "34%", y: "78%", width: "25%", zBase: 11 },
   { src: memory10, caption: "Forever grateful ♥", rotate: 3, x: "62%", y: "76%", width: "26%", zBase: 12 },
@@ -143,7 +143,7 @@ const MemoryWall = () => {
           </div>
         ) : (
           /* ── Desktop: Floating memory wall ── */
-          <div className="relative w-full" style={{ paddingBottom: "130%" }}>
+          <div className="relative w-full" style={{ paddingBottom: "110%" }}>
             {memories.map((mem, i) => {
               const pos = positions[i] || { x: 0, y: 0 };
               const isHovered = hoveredIndex === i;
