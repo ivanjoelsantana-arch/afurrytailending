@@ -2,12 +2,14 @@ import { motion } from "framer-motion";
 import {
   Home,
   CheckCircle2,
-  Scissors,
   Smartphone,
   Mail,
   ChevronRight,
-  ClipboardList,
-  PawPrint,
+  CalendarDays,
+  ShoppingBag,
+  Bed,
+  Heart,
+  CreditCard,
 } from "lucide-react";
 
 const fadeUp = {
@@ -19,22 +21,31 @@ const fadeUp = {
   }),
 };
 
-const checklist = [
+const logistics = [
   {
-    title: "Mandatory Evaluation",
-    text: "All new guests require an initial evaluation to ensure they are comfortable in our care.",
+    icon: Smartphone,
+    title: "Booking",
+    text: "The easiest way to reserve a spot is through the Gingr Pet Parent app (Facility Code: 939034). We are also happy to assist you in person, over the phone, or via email.",
   },
   {
-    title: "Social Atmosphere",
-    text: "Whether your dog thrives in a pack or prefers solo relaxation, they receive the same high-quality, attentive care.",
+    icon: ShoppingBag,
+    title: "Packing List",
+    text: "Please pack enough food for the entire stay (plus a little extra) in a sealed, labeled container with feeding instructions. We provide all necessary bowls.",
   },
   {
-    title: "Food & Bowls",
-    text: "Please provide enough food for the entire stay in a labeled, sealed container with feeding instructions. We provide all bowls.",
-  },
-  {
+    icon: Bed,
     title: "Personal Comfort",
-    text: "You are welcome to bring bedding from home to help your dog settle in. Please note we do not provide bedding for crates and are not responsible for damaged personal items.",
+    text: "You are welcome to bring bedding from home to help your dog settle in. Please note that we do not provide bedding for crates and cannot be held responsible for damaged personal items.",
+  },
+  {
+    icon: Heart,
+    title: "Social Preferences",
+    text: "Whether your dog is a social butterfly or prefers a quiet, solo environment, they will receive the same high-quality, attentive care tailored to their needs.",
+  },
+  {
+    icon: CreditCard,
+    title: "Payment & Rates",
+    text: "We accept all forms of payment. Please note that all pricing is calculated per calendar day, rather than per night or 24-hour period.",
   },
 ];
 
@@ -179,7 +190,7 @@ const LogisticsPricingSection = () => (
       </div>
     </section>
 
-    {/* ═══════════ GUEST CHECKLIST ═══════════ */}
+    {/* ═══════════ PREPARING FOR THEIR STAY ═══════════ */}
     <section className="py-16 md:py-20">
       <div className="container mx-auto px-4 max-w-3xl">
         <motion.div
@@ -195,30 +206,32 @@ const LogisticsPricingSection = () => (
         >
           <div className="flex items-center gap-3 mb-8">
             <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center">
-              <ClipboardList className="w-6 h-6 text-accent" />
+              <CalendarDays className="w-6 h-6 text-accent" />
             </div>
-            <h2 className="font-display text-2xl md:text-3xl text-foreground">
+            <h2 className="font-display text-2xl md:text-3xl text-charcoal">
               Preparing for Their Stay
             </h2>
           </div>
 
-          <div className="space-y-5">
-            {checklist.map((item, i) => (
+          <div className="space-y-6">
+            {logistics.map((item, i) => (
               <motion.div
                 key={item.title}
-                className="flex items-start gap-3"
+                className="flex items-start gap-4"
                 custom={i}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
                 variants={fadeUp}
               >
-                <PawPrint className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
+                  <item.icon className="w-[18px] h-[18px] text-primary" />
+                </div>
                 <div>
                   <h4 className="font-display text-base text-foreground mb-1">
                     {item.title}
                   </h4>
-                  <p className="text-muted-foreground text-sm leading-relaxed">
+                  <p className="font-body text-muted-foreground text-sm leading-relaxed">
                     {item.text}
                   </p>
                 </div>
@@ -226,35 +239,31 @@ const LogisticsPricingSection = () => (
             ))}
           </div>
         </motion.div>
-      </div>
-    </section>
 
-    {/* ═══════════ GROOMING ADD-ONS ═══════════ */}
-    <section className="py-10 md:py-14 bg-warm-gradient">
-      <div className="container mx-auto px-4 max-w-2xl">
+        {/* CTA below card */}
         <motion.div
-          className="bg-card rounded-2xl p-8 md:p-10 border border-border shadow-card text-center"
-          initial={{ opacity: 0, y: 20 }}
+          className="mt-10 text-center"
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
         >
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-accent/10 text-accent mb-5">
-            <Scissors size={22} strokeWidth={1.8} />
-          </div>
-          <h3 className="font-display text-xl md:text-2xl text-foreground mb-3">
-            Grooming Add-ons
-          </h3>
-          <p className="text-muted-foreground text-sm leading-relaxed max-w-lg mx-auto">
-            Enhance their stay with a fresh grooming session. From nail trims to full grooms, please book in advance to secure a spot during your dog's visit.
-          </p>
           <a
-            href="/services"
-            className="inline-flex items-center gap-1 mt-5 text-primary font-semibold text-sm hover:underline"
+            href="#check-availability"
+            className="inline-flex items-center gap-2 px-10 py-4 rounded-lg bg-primary text-primary-foreground font-bold text-lg tracking-wide hover:bg-primary/90 transition-all shadow-warm hover:shadow-xl hover:-translate-y-0.5"
           >
-            View Grooming Services
-            <ChevronRight className="w-4 h-4" />
+            <Smartphone className="w-5 h-5" />
+            Book via Gingr App
           </a>
+          <p className="mt-4 text-muted-foreground text-sm">
+            Questions?{" "}
+            <a
+              href="mailto:afurrytailending@gmail.com"
+              className="text-primary font-semibold hover:underline"
+            >
+              Email us
+            </a>
+          </p>
         </motion.div>
       </div>
     </section>
