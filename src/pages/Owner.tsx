@@ -70,7 +70,7 @@ const Owner = () => (
 
           <P>Every step led us to a new adventure and an opportunity to grow and meet new people. Over the years I have trained in/competed in competitive obedience, agility, herding, conformation, dock diving, rally obedience, trick training, and achieved CGN titles and successfully trained a St. John Ambulance Therapy Dog.</P>
 
-          <ScrapbookPhoto side="left" caption="Oakley as a puppy — ears and all" src={scrapbook2} />
+          <ScrapbookPhoto side="left" caption="Dock diving with Oakley" src={scrapbook2} />
 
           <P>I left my job in the big city the summer of 2014 to open A Furry Tail Ending's doors September 2014. A Furry Tail Ending opened as a Canadian Professional Pet Stylist all-breed grooming salon with the hopes of evolving to offer more services down the road. We were one of the first businesses south of Winnipeg to offer Raw Pet Food to Southern Manitoba, and we are happy to say this industry has massively increased over the years!</P>
 
