@@ -48,73 +48,68 @@ const bottomRow: GalleryImage[] = [
 
 const allImages = [...topRow, ...bottomRow];
 
-function useDragScroll() {
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const isDragging = useRef(false);
-  const dragStart = useRef({ x: 0, scrollLeft: 0 });
-
-  const onMouseDown = (e: React.MouseEvent) => {
-    const el = scrollRef.current;
-    if (!el) return;
-    isDragging.current = false;
-    dragStart.current = { x: e.pageX, scrollLeft: el.scrollLeft };
-    const onMouseMove = (ev: MouseEvent) => {
-      const dx = ev.pageX - dragStart.current.x;
-      if (Math.abs(dx) > 4) isDragging.current = true;
-      el.scrollLeft = dragStart.current.scrollLeft - dx;
-    };
-    const onMouseUp = () => {
-      document.removeEventListener("mousemove", onMouseMove);
-      document.removeEventListener("mouseup", onMouseUp);
-      setTimeout(() => { isDragging.current = false; }, 50);
-    };
-    document.addEventListener("mousemove", onMouseMove);
-    document.addEventListener("mouseup", onMouseUp);
-  };
-
-  return { scrollRef, isDragging, onMouseDown };
-}
-
-const ScrollableRow = ({
+const MarqueeRow = ({
   images,
   globalOffset,
+  direction = "left",
+  duration = 35,
   onImageClick,
 }: {
   images: GalleryImage[];
   globalOffset: number;
+  direction?: "left" | "right";
+  duration?: number;
   onImageClick: (globalIdx: number) => void;
 }) => {
-  const { scrollRef, isDragging, onMouseDown } = useDragScroll();
+  const [paused, setPaused] = useState(false);
+  const clickGuard = useRef(false);
+
+  // Duplicate images for seamless loop
+  const doubled = [...images, ...images];
 
   return (
-    <div className="relative">
+    <div className="relative overflow-hidden">
+      {/* Edge fades */}
       <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-8 md:w-16 z-10 bg-gradient-to-r from-background to-transparent" />
       <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-8 md:w-16 z-10 bg-gradient-to-l from-background to-transparent" />
+
       <div
-        ref={scrollRef}
-        onMouseDown={onMouseDown}
-        className="flex items-start gap-4 md:gap-5 overflow-x-auto px-8 md:px-16 pb-4 cursor-grab active:cursor-grabbing"
-        style={{ scrollbarWidth: "thin", WebkitOverflowScrolling: "touch" }}
+        className="marquee-track"
+        style={{
+          ["--marquee-duration" as string]: `${duration}s`,
+          ["--marquee-direction" as string]: direction === "left" ? "normal" : "reverse",
+        }}
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => { setPaused(false); clickGuard.current = false; }}
+        onTouchStart={() => setPaused(true)}
+        onTouchEnd={() => setPaused(false)}
       >
-        {images.map((img, i) => (
-          <motion.div
-            key={img.src}
-            className={`flex-shrink-0 ${img.width} ${img.offsetY} overflow-hidden ${img.radius} shadow-card group select-none`}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: i * 0.06 }}
-            onClick={() => { if (!isDragging.current) onImageClick(globalOffset + i); }}
-          >
-            <img
-              src={img.src}
-              alt={img.alt}
-              loading="lazy"
-              draggable={false}
-              className={`w-full ${img.height} object-cover transition-transform duration-300 group-hover:scale-105`}
-            />
-          </motion.div>
-        ))}
+        <div
+          className={`marquee-inner ${paused ? "marquee-paused" : ""}`}
+        >
+          {doubled.map((img, i) => {
+            const realIndex = i % images.length;
+            return (
+              <div
+                key={`${img.src}-${i}`}
+                className={`flex-shrink-0 ${img.width} ${img.offsetY} overflow-hidden ${img.radius} shadow-card group select-none cursor-pointer`}
+                onClick={() => {
+                  if (!clickGuard.current) {
+                    onImageClick(globalOffset + realIndex);
+                  }
+                }}
+              >
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  loading="lazy"
+                  draggable={false}
+                  className={`w-full ${img.height} object-cover transition-transform duration-300 group-hover:scale-105`}
+                />
+              </div>
+            );
+          })}
+        </div>
       </div>
     </div>
   );
@@ -153,8 +148,8 @@ const SanctuaryGallery = () => {
       </motion.div>
 
       <div className="space-y-6 md:space-y-8">
-        <ScrollableRow images={topRow} globalOffset={0} onImageClick={setLightboxIndex} />
-        <ScrollableRow images={bottomRow} globalOffset={topRow.length} onImageClick={setLightboxIndex} />
+        <MarqueeRow images={topRow} globalOffset={0} direction="left" duration={35} onImageClick={setLightboxIndex} />
+        <MarqueeRow images={bottomRow} globalOffset={topRow.length} direction="right" duration={38} onImageClick={setLightboxIndex} />
       </div>
 
       <AnimatePresence>
