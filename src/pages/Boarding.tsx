@@ -20,7 +20,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import heroImg from "@/assets/boarding-hero.jpg";
+import heroImg from "@/assets/boarding-hero.avif";
 
 const GINGR_URL = "#check-availability";
 
