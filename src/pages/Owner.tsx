@@ -130,8 +130,8 @@ function ScrapbookPhoto({ side, caption, src }: { side: "left" | "right"; captio
       whileInView="visible"
       viewport={{ once: true }}
     >
-      <div className="aspect-[4/3] rounded-xl border-4 border-card shadow-card overflow-hidden">
-        <img src={src} alt={caption} className="w-full h-full object-cover" />
+      <div className="rounded-xl border-4 border-card shadow-card overflow-hidden">
+        <img src={src} alt={caption} className="w-full h-auto block" />
       </div>
       <figcaption className="mt-2 text-sm text-muted-foreground/70 italic text-center">{caption}</figcaption>
     </motion.figure>
