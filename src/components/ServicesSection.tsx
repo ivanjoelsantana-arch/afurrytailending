@@ -56,6 +56,7 @@ const ServicesSection = () => {
             const linkMap: Record<string, string> = {
               Grooming: "/services",
               Daycare: "/daycare",
+              Boarding: "/boarding",
             };
             const link = linkMap[s.title];
             const isInteractive = !!link;
