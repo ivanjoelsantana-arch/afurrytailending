@@ -10,6 +10,12 @@ import gallery5 from "@/assets/gallery-5.jpg";
 import gallery6 from "@/assets/gallery-6.jpg";
 import gallery7 from "@/assets/gallery-7.jpg";
 import gallery8 from "@/assets/gallery-8.jpg";
+import gallery9 from "@/assets/gallery-9.jpg";
+import gallery10 from "@/assets/gallery-10.jpg";
+import gallery11 from "@/assets/gallery-11.jpg";
+import gallery12 from "@/assets/gallery-12.jpg";
+import gallery13 from "@/assets/gallery-13.jpg";
+import gallery14 from "@/assets/gallery-14.jpg";
 
 type GalleryImage = {
   src: string;
@@ -25,6 +31,9 @@ const topRow: GalleryImage[] = [
   { src: gallery2, alt: "Happy dog relaxing on an outdoor cot", height: "h-56 md:h-64", width: "w-48 md:w-56", offsetY: "mt-8", radius: "rounded-2xl" },
   { src: gallery3, alt: "Dogs playing on the splash pad", height: "h-52 md:h-60", width: "w-52 md:w-60", offsetY: "mt-3", radius: "rounded-xl" },
   { src: gallery4, alt: "Two dogs enjoying golden hour in the yard", height: "h-64 md:h-72", width: "w-52 md:w-60", offsetY: "mt-10", radius: "rounded-t-[2rem] rounded-b-xl" },
+  { src: gallery9, alt: "Chocolate lab puppy sitting on the deck", height: "h-60 md:h-68", width: "w-48 md:w-56", offsetY: "mt-2", radius: "rounded-2xl" },
+  { src: gallery10, alt: "Dog with a toy in the play room", height: "h-52 md:h-60", width: "w-52 md:w-60", offsetY: "mt-6", radius: "rounded-xl" },
+  { src: gallery11, alt: "Pack playing in the backyard on a sunny day", height: "h-56 md:h-64", width: "w-60 md:w-72", offsetY: "mt-0", radius: "rounded-t-[2rem] rounded-b-xl" },
 ];
 
 const bottomRow: GalleryImage[] = [
@@ -32,6 +41,9 @@ const bottomRow: GalleryImage[] = [
   { src: gallery6, alt: "Dog relaxing on the deck by the gazebo", height: "h-48 md:h-56", width: "w-60 md:w-72", offsetY: "mt-0", radius: "rounded-xl" },
   { src: gallery7, alt: "Cozy pup snuggled in a blanket", height: "h-72 md:h-80", width: "w-56 md:w-64", offsetY: "mt-2", radius: "rounded-t-[2rem] rounded-b-xl" },
   { src: gallery8, alt: "Poodle napping in a plush dog bed", height: "h-48 md:h-52", width: "w-56 md:w-64", offsetY: "mt-8", radius: "rounded-lg" },
+  { src: gallery12, alt: "German Shepherd napping by the fireplace", height: "h-52 md:h-60", width: "w-56 md:w-64", offsetY: "mt-3", radius: "rounded-xl" },
+  { src: gallery13, alt: "Golden retriever curled up for a nap", height: "h-56 md:h-64", width: "w-48 md:w-56", offsetY: "mt-6", radius: "rounded-2xl" },
+  { src: gallery14, alt: "Poodle wading in the lake", height: "h-64 md:h-72", width: "w-52 md:w-60", offsetY: "mt-0", radius: "rounded-t-[2rem] rounded-b-xl" },
 ];
 
 const allImages = [...topRow, ...bottomRow];
