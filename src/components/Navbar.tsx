@@ -9,10 +9,9 @@ const Navbar = () => {
 
   const links = [
     { label: "About", href: "#about" },
-    { label: "Facilities", href: "#facilities" },
+    { label: "Grooming", href: "/services" },
     { label: "Daycare", href: "/daycare" },
     { label: "Boarding", href: "/boarding" },
-    { label: "Grooming", href: "/services" },
     { label: "Contact", href: "#contact" },
   ];
 
