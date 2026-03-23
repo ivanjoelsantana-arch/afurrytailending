@@ -77,7 +77,7 @@ const Boarding = () => (
       <img
         src={heroImg}
         alt="Dog relaxing in a cozy boarding suite"
-        className="absolute inset-0 w-full h-full object-cover object-center"
+        className="absolute inset-0 w-full h-full object-cover object-[center_calc(50%-50px)]"
       />
       <div className="absolute inset-0 bg-hero-overlay" />
 
