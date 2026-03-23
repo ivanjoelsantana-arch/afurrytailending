@@ -123,6 +123,9 @@ const Boarding = () => (
       <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent" />
     </section>
 
+    {/* ═══════════ PERSONALIZED CARE ═══════════ */}
+    <PersonalizedCareSection />
+
     {/* ═══════════ BOARDING EXPERIENCE ═══════════ */}
     <section className="py-10 md:py-14 bg-warm-gradient">
       <div className="container mx-auto px-4">
