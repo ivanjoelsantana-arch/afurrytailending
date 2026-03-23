@@ -3,28 +3,14 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 
-import ff1 from "@/assets/freedom-friday-1.jpg";
-import ff2 from "@/assets/freedom-friday-2.jpg";
-import ff3 from "@/assets/freedom-friday-3.jpg";
-import ff4 from "@/assets/freedom-friday-4.jpg";
-import ff5 from "@/assets/freedom-friday-5.jpg";
-import ff6 from "@/assets/freedom-friday-6.jpg";
-import ff7 from "@/assets/freedom-friday-7.jpg";
-import ff8 from "@/assets/freedom-friday-8.jpg";
-import ff9 from "@/assets/freedom-friday-9.jpg";
-import ff10 from "@/assets/freedom-friday-10.jpg";
-import ff11 from "@/assets/freedom-friday-11.jpg";
-import ff12 from "@/assets/freedom-friday-12.jpg";
-import boardingNew from "@/assets/boarding-new.jpg";
-import daycarePlay from "@/assets/daycare-play-park.jpg";
-import daycareNew from "@/assets/daycare-new.jpg";
-import daycareV2 from "@/assets/daycare-v2.jpg";
-import facilityBuilding from "@/assets/facility-building.jpg";
-import facilityIndoor from "@/assets/facility-indoor.jpg";
-import facilityOutdoor from "@/assets/facility-outdoor.jpg";
-import groomingNew from "@/assets/grooming-new.jpg";
-import heroDogsNew from "@/assets/hero-dogs-new.jpg";
-import adventureWalk from "@/assets/adventure-walk-thumb.png";
+import gallery1 from "@/assets/gallery-1.jpg";
+import gallery2 from "@/assets/gallery-2.jpg";
+import gallery3 from "@/assets/gallery-3.jpg";
+import gallery4 from "@/assets/gallery-4.jpg";
+import gallery5 from "@/assets/gallery-5.jpg";
+import gallery6 from "@/assets/gallery-6.jpg";
+import gallery7 from "@/assets/gallery-7.jpg";
+import gallery8 from "@/assets/gallery-8.jpg";
 
 type GalleryImage = {
   src: string;
@@ -34,28 +20,14 @@ type GalleryImage = {
 };
 
 const images: GalleryImage[] = [
-  { src: ff1, alt: "Dogs playing freely in the sanctuary", featured: true, orientation: "landscape" },
-  { src: ff2, alt: "Pups socializing in the play area", orientation: "portrait" },
-  { src: ff3, alt: "Happy dog enjoying outdoor time", orientation: "landscape" },
-  { src: boardingNew, alt: "Cozy boarding suite setup", featured: true, orientation: "portrait" },
-  { src: ff4, alt: "Dogs running together in the yard", orientation: "landscape" },
-  { src: ff5, alt: "Furry friends resting after play", orientation: "portrait" },
-  { src: daycarePlay, alt: "Open play park at the facility", orientation: "landscape" },
-  { src: ff6, alt: "Dog enjoying a sunny afternoon", orientation: "portrait" },
-  { src: ff7, alt: "Pack of dogs on an adventure walk", orientation: "landscape" },
-  { src: facilityOutdoor, alt: "Outdoor fenced play area", featured: true, orientation: "landscape" },
-  { src: ff8, alt: "Playful pup in the sanctuary", orientation: "portrait" },
-  { src: ff9, alt: "Dogs relaxing in the shade", orientation: "landscape" },
-  { src: daycareNew, alt: "Daycare fun with friends", orientation: "portrait" },
-  { src: ff10, alt: "Golden hour at the sanctuary", orientation: "landscape" },
-  { src: facilityIndoor, alt: "Indoor play and rest area", orientation: "portrait" },
-  { src: ff11, alt: "Dogs enjoying structured play", orientation: "landscape" },
-  { src: groomingNew, alt: "Fresh groom after a stay", orientation: "portrait" },
-  { src: heroDogsNew, alt: "Happy dogs together", orientation: "landscape" },
-  { src: ff12, alt: "Evening wind-down at the sanctuary", orientation: "portrait" },
-  { src: facilityBuilding, alt: "The sanctuary building exterior", orientation: "landscape" },
-  { src: daycareV2, alt: "Dogs at daycare playtime", orientation: "portrait" },
-  { src: adventureWalk, alt: "Trail adventure with the pack", orientation: "landscape" },
+  { src: gallery1, alt: "Jessie with the pack at the sanctuary", featured: true, orientation: "landscape" },
+  { src: gallery2, alt: "Happy dog relaxing on an outdoor cot", orientation: "portrait" },
+  { src: gallery3, alt: "Dogs playing on the splash pad", orientation: "portrait" },
+  { src: gallery4, alt: "Two dogs enjoying golden hour in the yard", featured: true, orientation: "portrait" },
+  { src: gallery5, alt: "Dogs swimming in the lake", orientation: "portrait" },
+  { src: gallery6, alt: "Dogs playing in the backyard", orientation: "portrait" },
+  { src: gallery7, alt: "Cozy pup snuggled in a blanket", featured: true, orientation: "portrait" },
+  { src: gallery8, alt: "Poodle napping in a plush dog bed", orientation: "landscape" },
 ];
 
 // Distribute images into columns for masonry
@@ -65,17 +37,14 @@ function distributeToColumns(imgs: GalleryImage[], colCount: number) {
   return cols;
 }
 
-// Stagger offsets per column for scrapbook feel
 const columnOffsets = ["mt-0", "mt-8", "mt-3", "mt-10"];
 
-// Varied border radius styles
 function getRadius(index: number, featured?: boolean) {
-  if (featured) return "rounded-t-[2rem] rounded-b-xl"; // soft arch top
+  if (featured) return "rounded-t-[2rem] rounded-b-xl";
   const variants = ["rounded-xl", "rounded-2xl", "rounded-lg", "rounded-xl"];
   return variants[index % variants.length];
 }
 
-// Varied spacing between items
 function getSpacing(index: number) {
   const variants = ["mb-4", "mb-6", "mb-3", "mb-5"];
   return variants[index % variants.length];
@@ -87,7 +56,8 @@ const SanctuaryGallery = () => {
   const [showAll, setShowAll] = useState(false);
 
   const mobileImages = showAll ? images : images.slice(0, 5);
-  const columns = distributeToColumns(images, isMobile ? 1 : 4);
+  const colCount = isMobile ? 1 : Math.min(4, images.length);
+  const columns = distributeToColumns(images, isMobile ? 1 : colCount);
 
   const openLightbox = useCallback((imgSrc: string) => {
     const idx = images.findIndex((i) => i.src === imgSrc);
@@ -134,11 +104,11 @@ const SanctuaryGallery = () => {
 
         {/* Desktop: Masonry */}
         {!isMobile && (
-          <div className="grid grid-cols-4 gap-4 max-w-6xl mx-auto">
+          <div className={`grid gap-4 max-w-6xl mx-auto`} style={{ gridTemplateColumns: `repeat(${colCount}, minmax(0, 1fr))` }}>
             {columns.map((col, colIdx) => (
-              <div key={colIdx} className={`flex flex-col ${columnOffsets[colIdx]}`}>
+              <div key={colIdx} className={`flex flex-col ${columnOffsets[colIdx % columnOffsets.length]}`}>
                 {col.map((img, imgIdx) => {
-                  const globalIdx = colIdx + imgIdx * 4;
+                  const globalIdx = colIdx + imgIdx * colCount;
                   const isFeatured = img.featured;
                   return (
                     <motion.div
@@ -170,7 +140,7 @@ const SanctuaryGallery = () => {
           </div>
         )}
 
-        {/* Mobile: Filmstrip / Stack */}
+        {/* Mobile: Stack */}
         {isMobile && (
           <div className="space-y-4">
             {mobileImages.map((img, i) => (
@@ -193,7 +163,7 @@ const SanctuaryGallery = () => {
                 />
               </motion.div>
             ))}
-            {!showAll && (
+            {!showAll && images.length > 5 && (
               <button
                 onClick={() => setShowAll(true)}
                 className="w-full py-3 rounded-xl border border-border text-foreground font-display text-sm tracking-wide hover:bg-muted/60 transition-colors"
@@ -224,10 +194,7 @@ const SanctuaryGallery = () => {
             </button>
 
             <button
-              onClick={(e) => {
-                e.stopPropagation();
-                navigate(-1);
-              }}
+              onClick={(e) => { e.stopPropagation(); navigate(-1); }}
               className="absolute left-4 md:left-8 text-cream/70 hover:text-cream transition-colors z-10"
               aria-label="Previous image"
             >
@@ -247,10 +214,7 @@ const SanctuaryGallery = () => {
             />
 
             <button
-              onClick={(e) => {
-                e.stopPropagation();
-                navigate(1);
-              }}
+              onClick={(e) => { e.stopPropagation(); navigate(1); }}
               className="absolute right-4 md:right-8 text-cream/70 hover:text-cream transition-colors z-10"
               aria-label="Next image"
             >
