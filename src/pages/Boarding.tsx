@@ -3,13 +3,6 @@ import {
   Home,
   TreePine,
   ShieldCheck,
-  Clock,
-  CalendarDays,
-  CreditCard,
-  Smartphone,
-  Phone,
-  ChevronRight,
-  PawPrint,
   CheckCircle2,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
