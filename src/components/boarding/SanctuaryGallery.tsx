@@ -25,7 +25,7 @@ const images: GalleryImage[] = [
   { src: gallery3, alt: "Dogs playing on the splash pad", orientation: "portrait" },
   { src: gallery4, alt: "Two dogs enjoying golden hour in the yard", featured: true, orientation: "portrait" },
   { src: gallery5, alt: "Dogs swimming in the lake", orientation: "portrait" },
-  { src: gallery6, alt: "Dogs playing in the backyard", orientation: "portrait" },
+  { src: gallery6, alt: "Dog relaxing on the deck by the gazebo", orientation: "landscape" },
   { src: gallery7, alt: "Cozy pup snuggled in a blanket", featured: true, orientation: "portrait" },
   { src: gallery8, alt: "Poodle napping in a plush dog bed", orientation: "landscape" },
 ];
