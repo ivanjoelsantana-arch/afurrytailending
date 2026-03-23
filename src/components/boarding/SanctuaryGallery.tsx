@@ -1,7 +1,6 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
-import { useIsMobile } from "@/hooks/use-mobile";
 
 import gallery1 from "@/assets/gallery-1.jpg";
 import gallery2 from "@/assets/gallery-2.jpg";
@@ -16,163 +15,118 @@ type GalleryImage = {
   src: string;
   alt: string;
   featured?: boolean;
-  orientation: "landscape" | "portrait";
+  height: string; // tailwind h- class
+  width: string; // tailwind w- class
+  offsetY: string; // tailwind mt- class for stagger
+  radius: string;
 };
 
 const images: GalleryImage[] = [
-  { src: gallery1, alt: "Jessie with the pack at the sanctuary", featured: true, orientation: "landscape" },
-  { src: gallery2, alt: "Happy dog relaxing on an outdoor cot", orientation: "portrait" },
-  { src: gallery3, alt: "Dogs playing on the splash pad", orientation: "portrait" },
-  { src: gallery4, alt: "Two dogs enjoying golden hour in the yard", featured: true, orientation: "portrait" },
-  { src: gallery5, alt: "Dogs swimming in the lake", orientation: "portrait" },
-  { src: gallery6, alt: "Dog relaxing on the deck by the gazebo", orientation: "landscape" },
-  { src: gallery7, alt: "Cozy pup snuggled in a blanket", featured: true, orientation: "portrait" },
-  { src: gallery8, alt: "Poodle napping in a plush dog bed", orientation: "landscape" },
+  { src: gallery1, alt: "Jessie with the pack at the sanctuary", featured: true, height: "h-72 md:h-80", width: "w-72 md:w-80", offsetY: "mt-0", radius: "rounded-t-[2rem] rounded-b-xl" },
+  { src: gallery2, alt: "Happy dog relaxing on an outdoor cot", height: "h-56 md:h-64", width: "w-48 md:w-56", offsetY: "mt-8", radius: "rounded-2xl" },
+  { src: gallery3, alt: "Dogs playing on the splash pad", height: "h-52 md:h-60", width: "w-52 md:w-60", offsetY: "mt-3", radius: "rounded-xl" },
+  { src: gallery4, alt: "Two dogs enjoying golden hour in the yard", featured: true, height: "h-64 md:h-72", width: "w-52 md:w-60", offsetY: "mt-10", radius: "rounded-t-[2rem] rounded-b-xl" },
+  { src: gallery5, alt: "Dogs swimming in the lake", height: "h-48 md:h-56", width: "w-48 md:w-56", offsetY: "mt-2", radius: "rounded-lg" },
+  { src: gallery6, alt: "Dog relaxing on the deck by the gazebo", height: "h-44 md:h-52", width: "w-60 md:w-72", offsetY: "mt-8", radius: "rounded-xl" },
+  { src: gallery7, alt: "Cozy pup snuggled in a blanket", featured: true, height: "h-72 md:h-80", width: "w-56 md:w-64", offsetY: "mt-0", radius: "rounded-t-[2rem] rounded-b-xl" },
+  { src: gallery8, alt: "Poodle napping in a plush dog bed", height: "h-44 md:h-48", width: "w-56 md:w-64", offsetY: "mt-6", radius: "rounded-2xl" },
 ];
 
-// Distribute images into columns for masonry
-function distributeToColumns(imgs: GalleryImage[], colCount: number) {
-  const cols: GalleryImage[][] = Array.from({ length: colCount }, () => []);
-  imgs.forEach((img, i) => cols[i % colCount].push(img));
-  return cols;
-}
-
-const columnOffsets = ["mt-0", "mt-8", "mt-3", "mt-10"];
-
-function getRadius(index: number, featured?: boolean) {
-  if (featured) return "rounded-t-[2rem] rounded-b-xl";
-  const variants = ["rounded-xl", "rounded-2xl", "rounded-lg", "rounded-xl"];
-  return variants[index % variants.length];
-}
-
-function getSpacing(index: number) {
-  const variants = ["mb-4", "mb-6", "mb-3", "mb-5"];
-  return variants[index % variants.length];
-}
-
 const SanctuaryGallery = () => {
-  const isMobile = useIsMobile();
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-  const [showAll, setShowAll] = useState(false);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const dragStart = useRef({ x: 0, scrollLeft: 0 });
 
-  const mobileImages = showAll ? images : images.slice(0, 5);
-  const colCount = isMobile ? 1 : Math.min(4, images.length);
-  const columns = distributeToColumns(images, isMobile ? 1 : colCount);
-
-  const openLightbox = useCallback((imgSrc: string) => {
-    const idx = images.findIndex((i) => i.src === imgSrc);
-    setLightboxIndex(idx);
-  }, []);
+  const openLightbox = useCallback((idx: number) => {
+    if (!isDragging) setLightboxIndex(idx);
+  }, [isDragging]);
 
   const closeLightbox = useCallback(() => setLightboxIndex(null), []);
 
-  const navigate = useCallback(
-    (dir: -1 | 1) => {
-      setLightboxIndex((prev) => {
-        if (prev === null) return null;
-        const next = prev + dir;
-        if (next < 0) return images.length - 1;
-        if (next >= images.length) return 0;
-        return next;
-      });
-    },
-    []
-  );
+  const navigate = useCallback((dir: -1 | 1) => {
+    setLightboxIndex((prev) => {
+      if (prev === null) return null;
+      const next = prev + dir;
+      if (next < 0) return images.length - 1;
+      if (next >= images.length) return 0;
+      return next;
+    });
+  }, []);
+
+  // Desktop drag-to-scroll
+  const onMouseDown = (e: React.MouseEvent) => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setIsDragging(false);
+    dragStart.current = { x: e.pageX, scrollLeft: el.scrollLeft };
+    const onMouseMove = (ev: MouseEvent) => {
+      const dx = ev.pageX - dragStart.current.x;
+      if (Math.abs(dx) > 4) setIsDragging(true);
+      el.scrollLeft = dragStart.current.scrollLeft - dx;
+    };
+    const onMouseUp = () => {
+      document.removeEventListener("mousemove", onMouseMove);
+      document.removeEventListener("mouseup", onMouseUp);
+      setTimeout(() => setIsDragging(false), 50);
+    };
+    document.addEventListener("mousemove", onMouseMove);
+    document.addEventListener("mouseup", onMouseUp);
+  };
 
   return (
     <section className="py-16 md:py-20">
-      <div className="container mx-auto px-4">
-        {/* Header */}
-        <motion.div
-          className="text-center max-w-3xl mx-auto mb-10 md:mb-14"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+      {/* Header */}
+      <motion.div
+        className="text-center max-w-3xl mx-auto mb-10 md:mb-14 px-4"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.7 }}
+      >
+        <p className="text-primary font-bold text-sm tracking-widest uppercase mb-3">
+          Gallery
+        </p>
+        <h2 className="font-display text-3xl md:text-5xl text-foreground mb-4">
+          Life at the <span className="italic">Sanctuary</span>
+        </h2>
+        <p className="text-muted-foreground text-lg leading-relaxed">
+          Real moments from our dogs' days—playtime, adventures, and cozy evenings.
+        </p>
+      </motion.div>
+
+      {/* Scrollable row */}
+      <div className="relative">
+        {/* Fade hints */}
+        <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-8 md:w-16 z-10 bg-gradient-to-r from-background to-transparent" />
+        <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-8 md:w-16 z-10 bg-gradient-to-l from-background to-transparent" />
+
+        <div
+          ref={scrollRef}
+          onMouseDown={onMouseDown}
+          className="flex items-start gap-4 md:gap-5 overflow-x-auto px-8 md:px-16 pb-4 cursor-grab active:cursor-grabbing scrollbar-thin scrollbar-track-transparent scrollbar-thumb-border hover:scrollbar-thumb-muted-foreground/30"
+          style={{ scrollbarWidth: "thin", WebkitOverflowScrolling: "touch" }}
         >
-          <p className="text-primary font-bold text-sm tracking-widest uppercase mb-3">
-            Gallery
-          </p>
-          <h2 className="font-display text-3xl md:text-5xl text-foreground mb-4">
-            Life at the <span className="italic">Sanctuary</span>
-          </h2>
-          <p className="text-muted-foreground text-lg leading-relaxed">
-            Real moments from our dogs' days—playtime, adventures, and cozy
-            evenings.
-          </p>
-        </motion.div>
-
-        {/* Desktop: Masonry */}
-        {!isMobile && (
-          <div className={`grid gap-4 max-w-6xl mx-auto`} style={{ gridTemplateColumns: `repeat(${colCount}, minmax(0, 1fr))` }}>
-            {columns.map((col, colIdx) => (
-              <div key={colIdx} className={`flex flex-col ${columnOffsets[colIdx % columnOffsets.length]}`}>
-                {col.map((img, imgIdx) => {
-                  const globalIdx = colIdx + imgIdx * colCount;
-                  const isFeatured = img.featured;
-                  return (
-                    <motion.div
-                      key={img.src}
-                      className={`overflow-hidden cursor-pointer ${getRadius(globalIdx, isFeatured)} ${getSpacing(imgIdx)} shadow-card group`}
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.5, delay: imgIdx * 0.08 }}
-                      onClick={() => openLightbox(img.src)}
-                    >
-                      <img
-                        src={img.src}
-                        alt={img.alt}
-                        loading="lazy"
-                        className={`w-full object-cover transition-transform duration-300 group-hover:scale-105 ${
-                          isFeatured
-                            ? "h-72 md:h-80"
-                            : img.orientation === "portrait"
-                            ? "h-56 md:h-64"
-                            : "h-40 md:h-48"
-                        }`}
-                      />
-                    </motion.div>
-                  );
-                })}
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* Mobile: Stack */}
-        {isMobile && (
-          <div className="space-y-4">
-            {mobileImages.map((img, i) => (
-              <motion.div
-                key={img.src}
-                className={`overflow-hidden cursor-pointer ${getRadius(i, img.featured)} shadow-card group`}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.06 }}
-                onClick={() => openLightbox(img.src)}
-              >
-                <img
-                  src={img.src}
-                  alt={img.alt}
-                  loading="lazy"
-                  className={`w-full object-cover transition-transform duration-300 group-hover:scale-105 ${
-                    img.featured ? "h-56" : "h-44"
-                  }`}
-                />
-              </motion.div>
-            ))}
-            {!showAll && images.length > 5 && (
-              <button
-                onClick={() => setShowAll(true)}
-                className="w-full py-3 rounded-xl border border-border text-foreground font-display text-sm tracking-wide hover:bg-muted/60 transition-colors"
-              >
-                View More Photos
-              </button>
-            )}
-          </div>
-        )}
+          {images.map((img, i) => (
+            <motion.div
+              key={img.src}
+              className={`flex-shrink-0 ${img.width} ${img.offsetY} overflow-hidden ${img.radius} shadow-card group select-none`}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.06 }}
+              onClick={() => openLightbox(i)}
+            >
+              <img
+                src={img.src}
+                alt={img.alt}
+                loading="lazy"
+                draggable={false}
+                className={`w-full ${img.height} object-cover transition-transform duration-300 group-hover:scale-105`}
+              />
+            </motion.div>
+          ))}
+        </div>
       </div>
 
       {/* Lightbox */}
@@ -185,22 +139,12 @@ const SanctuaryGallery = () => {
             exit={{ opacity: 0 }}
             onClick={closeLightbox}
           >
-            <button
-              onClick={closeLightbox}
-              className="absolute top-6 right-6 text-cream/80 hover:text-cream transition-colors z-10"
-              aria-label="Close lightbox"
-            >
+            <button onClick={closeLightbox} className="absolute top-6 right-6 text-cream/80 hover:text-cream transition-colors z-10" aria-label="Close lightbox">
               <X size={28} />
             </button>
-
-            <button
-              onClick={(e) => { e.stopPropagation(); navigate(-1); }}
-              className="absolute left-4 md:left-8 text-cream/70 hover:text-cream transition-colors z-10"
-              aria-label="Previous image"
-            >
+            <button onClick={(e) => { e.stopPropagation(); navigate(-1); }} className="absolute left-4 md:left-8 text-cream/70 hover:text-cream transition-colors z-10" aria-label="Previous image">
               <ChevronLeft size={36} />
             </button>
-
             <motion.img
               key={images[lightboxIndex].src}
               src={images[lightboxIndex].src}
@@ -212,15 +156,9 @@ const SanctuaryGallery = () => {
               transition={{ duration: 0.25 }}
               onClick={(e) => e.stopPropagation()}
             />
-
-            <button
-              onClick={(e) => { e.stopPropagation(); navigate(1); }}
-              className="absolute right-4 md:right-8 text-cream/70 hover:text-cream transition-colors z-10"
-              aria-label="Next image"
-            >
+            <button onClick={(e) => { e.stopPropagation(); navigate(1); }} className="absolute right-4 md:right-8 text-cream/70 hover:text-cream transition-colors z-10" aria-label="Next image">
               <ChevronRight size={36} />
             </button>
-
             <p className="absolute bottom-6 text-cream/60 text-sm font-body">
               {lightboxIndex + 1} / {images.length}
             </p>
