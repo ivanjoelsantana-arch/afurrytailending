@@ -8,7 +8,7 @@ const Navbar = () => {
   const [open, setOpen] = useState(false);
 
   const links = [
-    { label: "Meet the Owner", href: "#about" },
+    { label: "Meet the Owner", href: "/owner" },
     { label: "Grooming", href: "/services" },
     { label: "Daycare", href: "/daycare" },
     { label: "Boarding", href: "/boarding" },
