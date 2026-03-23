@@ -101,13 +101,12 @@ const Boarding = () => (
           <span className="italic font-medium">Premium Boarding in Altona</span>
         </motion.h1>
         <motion.p
-          className="text-cream/80 font-body text-lg md:text-xl max-w-3xl mx-auto mb-10 leading-relaxed"
+          className="font-display text-xl md:text-[1.35rem] text-cream/90 max-w-2xl mx-auto mt-7 mb-10 leading-relaxed tracking-wide"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.3 }}
         >
-          Overnight stays designed for comfort, socialization, and absolute peace
-          of mind. Your pup isn't just staying with us—they're joining the family.
+          To us, you're family. We care for your best friend exactly like our own.
         </motion.p>
         <motion.a
           href={GINGR_URL}
