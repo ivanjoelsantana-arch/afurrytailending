@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
-import storytellingImg from "@/assets/boarding-storytelling.jpg";
+import storytellingImg from "@/assets/boarding-storytelling.png";
 
 const pillLabels = ["Trail Adventures", "Evening Movies", "Sniffaris"];
 
