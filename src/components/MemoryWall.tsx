@@ -14,6 +14,9 @@ import memory09 from "@/assets/memory-09.avif";
 import memory10 from "@/assets/memory-10.avif";
 import memory11 from "@/assets/memory-11.avif";
 import memory12 from "@/assets/memory-12.avif";
+import memory13 from "@/assets/memory-13.avif";
+import memory14 from "@/assets/memory-14.avif";
+import memory15 from "@/assets/memory-15.jpeg";
 
 interface Memory {
   src: string;
@@ -26,18 +29,21 @@ interface Memory {
 }
 
 const memories: Memory[] = [
-{ src: memory01, caption: "Kylie & Jessie — day one", rotate: -3, x: "2%", y: "2%", width: "28%", zBase: 1 },
-{ src: memory02, caption: "Growing up together", rotate: -2, x: "34%", y: "0%", width: "26%", zBase: 2 },
-{ src: memory03, caption: "Oakley as a pup", rotate: 5, x: "64%", y: "3%", width: "24%", zBase: 3 },
-{ src: memory04, caption: "Show ring days", rotate: 3, x: "5%", y: "30%", width: "27%", zBase: 4 },
-{ src: memory05, caption: "Helping in Jamaica", rotate: -5, x: "35%", y: "28%", width: "26%", zBase: 5 },
-{ src: memory09, caption: "Our beautiful facility", rotate: 2, x: "64%", y: "30%", width: "25%", zBase: 6 },
-{ src: memory07, caption: "The 2020 move", rotate: -3, x: "2%", y: "54%", width: "26%", zBase: 7 },
-{ src: memory08, caption: "Brooks joins the family", rotate: 4, x: "32%", y: "52%", width: "25%", zBase: 8 },
-{ src: memory06, caption: "Negril clinic crew", rotate: -2, x: "60%", y: "54%", width: "27%", zBase: 9 },
-{ src: memory11, caption: "New memory", rotate: -4, x: "4%", y: "76%", width: "26%", zBase: 10 },
-{ src: memory12, caption: "New memory", rotate: 2, x: "34%", y: "78%", width: "25%", zBase: 11 },
-{ src: memory10, caption: "Forever grateful ♥", rotate: 3, x: "62%", y: "76%", width: "26%", zBase: 12 }];
+{ src: memory01, caption: "Kylie & Jessie — day one", rotate: -3, x: "1%", y: "1%", width: "24%", zBase: 1 },
+{ src: memory02, caption: "Growing up together", rotate: -2, x: "26%", y: "0%", width: "23%", zBase: 2 },
+{ src: memory03, caption: "Oakley as a pup", rotate: 5, x: "51%", y: "2%", width: "22%", zBase: 3 },
+{ src: memory13, caption: "New memory", rotate: -4, x: "75%", y: "1%", width: "23%", zBase: 4 },
+{ src: memory04, caption: "Show ring days", rotate: 3, x: "3%", y: "22%", width: "24%", zBase: 5 },
+{ src: memory05, caption: "Helping in Jamaica", rotate: -5, x: "28%", y: "20%", width: "23%", zBase: 6 },
+{ src: memory09, caption: "Our beautiful facility", rotate: 2, x: "53%", y: "22%", width: "22%", zBase: 7 },
+{ src: memory14, caption: "New memory", rotate: 4, x: "76%", y: "21%", width: "22%", zBase: 8 },
+{ src: memory07, caption: "The 2020 move", rotate: -3, x: "1%", y: "42%", width: "23%", zBase: 9 },
+{ src: memory08, caption: "Brooks joins the family", rotate: 4, x: "26%", y: "40%", width: "22%", zBase: 10 },
+{ src: memory06, caption: "Negril clinic crew", rotate: -2, x: "50%", y: "42%", width: "24%", zBase: 11 },
+{ src: memory15, caption: "New memory", rotate: 3, x: "75%", y: "41%", width: "23%", zBase: 12 },
+{ src: memory11, caption: "New memory", rotate: -4, x: "3%", y: "62%", width: "23%", zBase: 13 },
+{ src: memory12, caption: "New memory", rotate: 2, x: "28%", y: "64%", width: "22%", zBase: 14 },
+{ src: memory10, caption: "Forever grateful ♥", rotate: 3, x: "52%", y: "62%", width: "23%", zBase: 15 }];
 
 
 const MemoryWall = () => {
