@@ -7,12 +7,9 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import heroImg from "@/assets/boarding-hero.avif";
+import PersonalizedCareSection from "@/components/boarding/PersonalizedCareSection";
+import LogisticsPricingSection from "@/components/boarding/LogisticsPricingSection";
 import heroImg from "@/assets/boarding-hero.avif";
 import PersonalizedCareSection from "@/components/boarding/PersonalizedCareSection";
 
