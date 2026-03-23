@@ -132,12 +132,6 @@ const MemoryWall = () => {
                 <div className="bg-white p-2 pb-8 rounded-sm shadow-card">
                   <img src={mem.src} alt={mem.caption} className="w-full h-auto block rounded-sm" loading="lazy" />
                 </div>
-                <figcaption
-              className="absolute bottom-2 left-0 right-0 text-center text-xs italic"
-              style={{ color: "hsl(20 15% 30%)", fontFamily: "'Lato', sans-serif" }}>
-              
-                  {mem.caption}
-                </figcaption>
               </motion.figure>
           )}
           </div>) : (
@@ -185,12 +179,6 @@ const MemoryWall = () => {
                     loading="lazy" />
                   
                   </div>
-                  <figcaption
-                  className="absolute bottom-3 left-0 right-0 text-center text-xs italic"
-                  style={{ color: "hsl(20 15% 30%)", fontFamily: "'Lato', sans-serif" }}>
-                  
-                    {mem.caption}
-                  </figcaption>
                 </motion.figure>);
 
           })}
