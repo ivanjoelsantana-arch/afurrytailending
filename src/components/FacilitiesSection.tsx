@@ -23,15 +23,15 @@ const FacilitiesSection = () => (
         </p>
       </motion.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 overflow-hidden">
         <motion.div
-          className="relative rounded-2xl overflow-hidden group max-w-3xl mx-auto md:max-w-none md:mx-0"
+          className="relative rounded-2xl overflow-hidden group w-full"
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
         >
-          <div className="aspect-[4/5] md:aspect-[4/3] min-h-[60vh] md:min-h-0 relative">
+          <div className="aspect-[4/5] md:aspect-[4/3] relative">
             <img
               src={outdoorImg}
               alt="6000 sqft outdoor dog play park"
@@ -48,17 +48,19 @@ const FacilitiesSection = () => (
         </motion.div>
 
         <motion.div
-          className="relative rounded-2xl overflow-hidden group"
+          className="relative rounded-2xl overflow-hidden group w-full"
           initial={{ opacity: 0, x: 30 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
         >
-          <img
-            src={indoorImg}
-            alt="Climate-controlled indoor facility"
-            className="w-full h-80 md:h-[28rem] object-cover group-hover:scale-105 transition-transform duration-700"
-          />
+          <div className="aspect-[4/5] md:aspect-[4/3] relative">
+            <img
+              src={indoorImg}
+              alt="Climate-controlled indoor facility"
+              className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            />
+          </div>
           <div className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-transparent" />
           <div className="absolute bottom-0 left-0 right-0 p-8">
             <h3 className="font-display text-2xl text-cream mb-2">Indoor Play Areas</h3>
