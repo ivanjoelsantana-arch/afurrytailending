@@ -1,9 +1,8 @@
 import { motion } from "framer-motion";
 import {
-  Home,
+  Moon,
   TreePine,
   ShieldCheck,
-  CheckCircle2,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -25,16 +24,16 @@ const fadeUp = {
 
 const features = [
   {
-    icon: Home,
-    title: "Cozy Suites",
-    description:
-      "Temperature-controlled, home-like suites with plush bedding, evening cuddles, and calming bedtime routines so your pup sleeps soundly every night.",
-  },
-  {
     icon: TreePine,
     title: "All-Day Play",
     description:
       "Every boarding stay includes full access to our 6,000 sqft outdoor play park and structured daycare activities—so they're happily tired by nightfall.",
+  },
+  {
+    icon: Moon,
+    title: "Restful Nights",
+    description:
+      "Every dog settles into their own private kennel for a calm, structured wind-down. Quiet surroundings and a consistent evening routine mean deep, undisturbed sleep every night.",
   },
   {
     icon: ShieldCheck,
