@@ -22,6 +22,9 @@ import memory17 from "@/assets/memory-17.jpeg";
 import memory18 from "@/assets/memory-18.jpeg";
 import memory19 from "@/assets/memory-19.jpeg";
 import memory20 from "@/assets/memory-20.jpeg";
+import memory21 from "@/assets/memory-21.jpeg";
+import memory22 from "@/assets/memory-22.jpeg";
+import memory23 from "@/assets/memory-23.jpeg";
 
 interface Memory {
   src: string;
@@ -53,7 +56,10 @@ const memories: Memory[] = [
 { src: memory17, caption: "", rotate: 4, x: "5%", y: "82%", width: "24%", zBase: 17 },
 { src: memory18, caption: "", rotate: -3, x: "38%", y: "84%", width: "23%", zBase: 18 },
 { src: memory19, caption: "", rotate: 2, x: "70%", y: "83%", width: "22%", zBase: 19 },
-{ src: memory20, caption: "", rotate: -2, x: "28%", y: "103%", width: "24%", zBase: 20 }];
+{ src: memory20, caption: "", rotate: -2, x: "28%", y: "103%", width: "24%", zBase: 20 },
+{ src: memory21, caption: "", rotate: 3, x: "55%", y: "104%", width: "21%", zBase: 21 },
+{ src: memory22, caption: "", rotate: -4, x: "2%", y: "103%", width: "23%", zBase: 22 },
+{ src: memory23, caption: "", rotate: 2, x: "78%", y: "102%", width: "20%", zBase: 23 }];
 
 
 const MemoryWall = () => {
