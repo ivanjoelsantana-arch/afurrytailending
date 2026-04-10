@@ -25,6 +25,7 @@ import memory20 from "@/assets/memory-20.jpeg";
 import memory21 from "@/assets/memory-21.jpeg";
 import memory22 from "@/assets/memory-22.jpeg";
 import memory23 from "@/assets/memory-23.jpeg";
+import memory24 from "@/assets/memory-24.jpeg";
 
 interface Memory {
   src: string;
@@ -59,7 +60,8 @@ const memories: Memory[] = [
 { src: memory20, caption: "", rotate: -2, x: "28%", y: "103%", width: "24%", zBase: 20 },
 { src: memory21, caption: "", rotate: 3, x: "55%", y: "104%", width: "21%", zBase: 21 },
 { src: memory22, caption: "", rotate: -4, x: "2%", y: "103%", width: "23%", zBase: 22 },
-{ src: memory23, caption: "", rotate: 2, x: "78%", y: "102%", width: "20%", zBase: 23 }];
+{ src: memory23, caption: "", rotate: 2, x: "78%", y: "102%", width: "20%", zBase: 23 },
+{ src: memory24, caption: "", rotate: -3, x: "5%", y: "124%", width: "22%", zBase: 24 }];
 
 
 const MemoryWall = () => {
@@ -182,7 +184,7 @@ const MemoryWall = () => {
           </div>) : (
 
         /* ── Desktop: Floating memory wall ── */
-        <div className="relative w-full" style={{ paddingBottom: "155%" }}>
+        <div className="relative w-full" style={{ paddingBottom: "170%" }}>
             {memories.map((mem, i) => {
             const pos = positions[i] || { x: 0, y: 0 };
             const isHovered = hoveredIndex === i;
