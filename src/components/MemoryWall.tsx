@@ -76,12 +76,13 @@ const MemoryWall = () => {
     dragRef.current = { startX: e.clientX - pos.x, startY: e.clientY - pos.y, index };
 
     const onMove = (ev: MouseEvent) => {
-      if (!dragRef.current) return;
+      const drag = dragRef.current;
+      if (!drag) return;
       setPositions((prev) => ({
         ...prev,
-        [dragRef.current!.index]: {
-          x: ev.clientX - dragRef.current!.startX,
-          y: ev.clientY - dragRef.current!.startY
+        [drag.index]: {
+          x: ev.clientX - drag.startX,
+          y: ev.clientY - drag.startY
         }
       }));
     };
