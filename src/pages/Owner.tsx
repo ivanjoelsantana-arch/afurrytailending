@@ -7,6 +7,9 @@ import scrapbook1 from "@/assets/scrapbook-1.avif";
 import scrapbook2 from "@/assets/scrapbook-2.avif";
 import scrapbook3 from "@/assets/scrapbook-3.avif";
 import scrapbook4 from "@/assets/scrapbook-4.jpeg";
+import storyBrooksOakley from "@/assets/story-brooks-oakley.jpeg";
+import storyBrooksBanks from "@/assets/story-brooks-banks.jpeg";
+import storyDogShow from "@/assets/story-dog-show.jpeg";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -89,9 +92,15 @@ const Owner = () => (
 
           <P>Oakley passed peacefully in my arms August 29th 2025. His last few years with us were a gift that we didn't take for granted. We road tripped all the way to Lumby BC late summer 2024 with my best friend and his best friend. We camped in a tent on a creek bed surrounded by mountains and fresh air. I have 13 years of friendship and memories to be thankful for. Losing you was earth shattering but it's impossible not to find joy in remembering such a beautifully lived life.</P>
 
+          <StoryPhoto src={storyBrooksOakley} alt="Brooks and Oakley in the fall leaves" />
+
           <P>Oak & Ky sent us a gift from the stars. His name is Banks. He joined our family in October 2026. He is a solid black German Shepherd dog with a little white patch on his chest (like Kylie). I admired him from afar over the summer months but my days and nights were spent committed to my old man Oak. A while after Oakley's passing I messaged Banks' breeder asking her to keep me in mind for the future when she had more puppies. Who would have ever guessed that the little black male that I was watching all summer was still waiting for me. When I went to go meet him it was undeniable that Oak & Ky had sent him to me. He was beautiful, he was calm, when you looked into his eyes you saw an old soul but he was also super super silly. He is exactly what my heart needed.</P>
 
+          <StoryPhoto src={storyBrooksBanks} alt="Brooks and Banks together" />
+
           <P>Banks will turn a year old on May 1 2026. We just attended our first dog show in Winnipeg Easter weekend where Banks picked up his first 2 points towards his Canadian Championship. I hope for him to compete in Sprinter Trials in May with my son. And over the next few months we'll be trying out Barn Hunt, Herding and teaching him to love the water in hopes of attempting Dock Diving in the future. It's been a long time since I have been active in dog sports and I am very excited for what the future holds for team Banks. I am also hoping that our clients/friends will join us along the way with their dogs!</P>
+
+          <StoryPhoto src={storyDogShow} alt="Jessie and Banks at the dog show" />
 
           <motion.p
             className="text-center text-foreground font-display text-xl md:text-2xl italic pt-6"
@@ -123,6 +132,20 @@ function P({ children }: { children: React.ReactNode }) {
     >
       {children}
     </motion.p>
+  );
+}
+
+function StoryPhoto({ src, alt }: { src: string; alt: string }) {
+  return (
+    <motion.div
+      className="w-full my-4 rounded-xl overflow-hidden"
+      variants={fadeUp}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true }}
+    >
+      <img src={src} alt={alt} className="w-full h-auto block" />
+    </motion.div>
   );
 }
 
