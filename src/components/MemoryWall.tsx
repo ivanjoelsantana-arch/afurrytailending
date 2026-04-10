@@ -220,7 +220,7 @@ const MemoryWall = () => {
                 
                    {/* Polaroid frame with bevel + lifted shadow */}
                   <div
-                    className="relative bg-card p-2 rounded-sm transition-shadow duration-300 overflow-hidden flex flex-col"
+                    className="relative bg-card p-2 rounded-sm transition-shadow duration-300 overflow-hidden flex flex-col mx-[15px]"
                     style={{
                       boxShadow: isHovered
                         ? `
