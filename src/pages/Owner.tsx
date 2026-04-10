@@ -92,15 +92,21 @@ const Owner = () => (
 
           <P>Oakley passed peacefully in my arms August 29th 2025. His last few years with us were a gift that we didn't take for granted. We road tripped all the way to Lumby BC late summer 2024 with my best friend and his best friend. We camped in a tent on a creek bed surrounded by mountains and fresh air. I have 13 years of friendship and memories to be thankful for. Losing you was earth shattering but it's impossible not to find joy in remembering such a beautifully lived life.</P>
 
-          <StoryPhoto src={storyBrooksOakley} alt="Brooks and Oakley in the fall leaves" />
+          <motion.figure className="w-3/4 md:w-2/3 ml-auto my-4" variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+            <div className="rounded-xl overflow-hidden"><img src={storyBrooksOakley} alt="Brooks and Oakley in the fall leaves" className="w-full h-auto block" /></div>
+          </motion.figure>
 
           <P>Oak & Ky sent us a gift from the stars. His name is Banks. He joined our family in October 2026. He is a solid black German Shepherd dog with a little white patch on his chest (like Kylie). I admired him from afar over the summer months but my days and nights were spent committed to my old man Oak. A while after Oakley's passing I messaged Banks' breeder asking her to keep me in mind for the future when she had more puppies. Who would have ever guessed that the little black male that I was watching all summer was still waiting for me. When I went to go meet him it was undeniable that Oak & Ky had sent him to me. He was beautiful, he was calm, when you looked into his eyes you saw an old soul but he was also super super silly. He is exactly what my heart needed.</P>
 
-          <StoryPhoto src={storyBrooksBanks} alt="Brooks and Banks together" />
+          <motion.figure className="w-3/4 md:w-2/3 mr-auto my-4" variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+            <div className="rounded-xl overflow-hidden"><img src={storyBrooksBanks} alt="Brooks and Banks together" className="w-full h-auto block" /></div>
+          </motion.figure>
 
           <P>Banks will turn a year old on May 1 2026. We just attended our first dog show in Winnipeg Easter weekend where Banks picked up his first 2 points towards his Canadian Championship. I hope for him to compete in Sprinter Trials in May with my son. And over the next few months we'll be trying out Barn Hunt, Herding and teaching him to love the water in hopes of attempting Dock Diving in the future. It's been a long time since I have been active in dog sports and I am very excited for what the future holds for team Banks. I am also hoping that our clients/friends will join us along the way with their dogs!</P>
 
-          <StoryPhoto src={storyDogShow} alt="Jessie and Banks at the dog show" />
+          <motion.figure className="w-3/4 md:w-2/3 ml-auto my-4" variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+            <div className="rounded-xl overflow-hidden"><img src={storyDogShow} alt="Jessie and Banks at the dog show" className="w-full h-auto block" /></div>
+          </motion.figure>
 
           <motion.p
             className="text-center text-foreground font-display text-xl md:text-2xl italic pt-6"
@@ -135,21 +141,7 @@ function P({ children }: { children: React.ReactNode }) {
   );
 }
 
-function StoryPhoto({ src, alt }: { src: string; alt: string }) {
-  return (
-    <motion.figure
-      className="w-3/4 md:w-2/3 mx-auto my-4"
-      variants={fadeUp}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
-    >
-      <div className="rounded-xl overflow-hidden">
-        <img src={src} alt={alt} className="w-full h-auto block" />
-      </div>
-    </motion.figure>
-  );
-}
+
 
 function ScrapbookPhoto({ side, caption, src }: { side: "left" | "right"; caption: string; src: string }) {
   const alignment = side === "right" ? "ml-auto" : "mr-auto";
