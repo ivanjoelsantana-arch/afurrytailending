@@ -159,7 +159,7 @@ const MemoryWall = () => {
         /* ── Desktop: Floating memory wall ── */
         <div className="relative w-full" style={{ minHeight: "2100px" }}>
             {memories.map((mem, i) => {
-            const pos = positions[i] || { x: 0, y: 0 };
+            const pos = { x: 0, y: 0 };
             const isHovered = hoveredIndex === i;
             const glarePos = mousePos[i] || { x: 50, y: 50 };
 
