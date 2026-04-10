@@ -146,7 +146,7 @@ const MemoryWall = () => {
               style={{ background: "hsla(38, 40%, 75%, 0.7)", transform: `translateX(-50%) rotate(${mem.rotate > 0 ? 2 : -2}deg)` }} />
             
                 <div
-                  className="bg-card p-2 pb-2 rounded-sm"
+                  className="bg-card p-2 rounded-sm flex flex-col"
                   style={{
                     boxShadow: `
                       0 1px 2px hsla(20, 15%, 15%, 0.08),
@@ -158,7 +158,9 @@ const MemoryWall = () => {
                   }}
                 >
                   <img src={mem.src} alt={mem.caption} className="w-full h-auto block rounded-sm" loading="lazy" />
-                  <p className="text-center text-base font-bold text-muted-foreground italic mt-2 mb-1 px-1" style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}>{mem.caption}</p>
+                  <div className="flex items-center justify-center py-3 px-1">
+                    <p className="text-center text-base font-bold text-muted-foreground italic" style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}>{mem.caption}</p>
+                  </div>
                 </div>
               </motion.figure>
           )}
@@ -198,9 +200,9 @@ const MemoryWall = () => {
                   transition: { duration: 0.3 }
                 }}>
                 
-                  {/* Polaroid frame with bevel + lifted shadow */}
+                   {/* Polaroid frame with bevel + lifted shadow */}
                   <div
-                    className="relative bg-card p-2 pb-10 rounded-sm transition-shadow duration-300 overflow-hidden"
+                    className="relative bg-card p-2 rounded-sm transition-shadow duration-300 overflow-hidden flex flex-col"
                     style={{
                       boxShadow: isHovered
                         ? `
@@ -231,7 +233,9 @@ const MemoryWall = () => {
                       draggable={false}
                       loading="lazy"
                     />
-                    <p className="text-center text-sm md:text-base font-bold text-muted-foreground italic mt-2 mb-1 px-1 pointer-events-none" style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}>{mem.caption}</p>
+                    <div className="flex items-center justify-center py-3 px-1 pointer-events-none">
+                      <p className="text-center text-sm md:text-base font-bold text-muted-foreground italic" style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}>{mem.caption}</p>
+                    </div>
                     {/* Gloss / glare overlay */}
                     <div
                       className="absolute inset-0 pointer-events-none transition-opacity duration-200 rounded-sm"
