@@ -7,6 +7,9 @@ import scrapbook1 from "@/assets/scrapbook-1.avif";
 import scrapbook2 from "@/assets/scrapbook-2.avif";
 import scrapbook3 from "@/assets/scrapbook-3.avif";
 import scrapbook4 from "@/assets/scrapbook-4.jpeg";
+import storyBrooksOakley from "@/assets/story-brooks-oakley.jpeg";
+import storyBrooksBanks from "@/assets/story-brooks-banks.jpeg";
+import storyDogShow from "@/assets/story-dog-show.jpeg";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -93,6 +96,8 @@ const Owner = () => (
 
           <P>Banks will turn a year old on May 1 2026. We just attended our first dog show in Winnipeg Easter weekend where Banks picked up his first 2 points towards his Canadian Championship. I hope for him to compete in Sprinter Trials in May with my son. And over the next few months we'll be trying out Barn Hunt, Herding and teaching him to love the water in hopes of attempting Dock Diving in the future. It's been a long time since I have been active in dog sports and I am very excited for what the future holds for team Banks. I am also hoping that our clients/friends will join us along the way with their dogs!</P>
 
+          <StoryPhoto src={storyDogShow} alt="Jessie and Banks at the dog show" />
+
           <motion.p
             className="text-center text-foreground font-display text-xl md:text-2xl italic pt-6"
             variants={fadeUp}
@@ -123,6 +128,20 @@ function P({ children }: { children: React.ReactNode }) {
     >
       {children}
     </motion.p>
+  );
+}
+
+function StoryPhoto({ src, alt }: { src: string; alt: string }) {
+  return (
+    <motion.div
+      className="w-full my-4 rounded-xl overflow-hidden"
+      variants={fadeUp}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true }}
+    >
+      <img src={src} alt={alt} className="w-full h-auto block" />
+    </motion.div>
   );
 }
 
