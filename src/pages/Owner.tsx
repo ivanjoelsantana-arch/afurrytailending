@@ -141,21 +141,7 @@ function P({ children }: { children: React.ReactNode }) {
   );
 }
 
-function StoryPhoto({ src, alt }: { src: string; alt: string }) {
-  return (
-    <motion.figure
-      className="w-3/4 md:w-2/3 mx-auto my-4"
-      variants={fadeUp}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
-    >
-      <div className="rounded-xl overflow-hidden">
-        <img src={src} alt={alt} className="w-full h-auto block" />
-      </div>
-    </motion.figure>
-  );
-}
+
 
 function ScrapbookPhoto({ side, caption, src }: { side: "left" | "right"; caption: string; src: string }) {
   const alignment = side === "right" ? "ml-auto" : "mr-auto";
