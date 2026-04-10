@@ -55,13 +55,13 @@ const memories: Memory[] = [
 { src: memory12, caption: "BC road trip Summer 2024", rotate: -4, x: "28%", y: "54%", width: "22%", zBase: 14, scale: 0.85 },
 { src: memory10, caption: "the original pack", rotate: 3, x: "52%", y: "56%", width: "23%", zBase: 15, scale: 0.85 },
 { src: memory16, caption: "old man oak <3", rotate: -2, x: "75%", y: "54%", width: "23%", zBase: 16, scale: 0.85 },
-{ src: memory17, caption: "", rotate: -3, x: "3%", y: "72%", width: "24%", zBase: 17, scale: 0.85 },
-{ src: memory18, caption: "", rotate: 2, x: "38%", y: "71%", width: "23%", zBase: 18, scale: 0.85 },
-{ src: memory19, caption: "", rotate: -4, x: "71%", y: "73%", width: "22%", zBase: 19, scale: 0.85 },
-{ src: memory20, caption: "", rotate: 3, x: "3%", y: "86%", width: "24%", zBase: 20, scale: 0.85 },
-{ src: memory21, caption: "", rotate: -2, x: "27%", y: "85%", width: "21%", zBase: 21, scale: 0.85 },
-{ src: memory22, caption: "", rotate: 4, x: "54%", y: "87%", width: "23%", zBase: 22, scale: 0.85 },
-{ src: memory23, caption: "", rotate: -3, x: "76%", y: "86%", width: "20%", zBase: 23, scale: 0.85 }];
+{ src: memory17, caption: "", rotate: -3, x: "3%", y: "63%", width: "24%", zBase: 17, scale: 0.85 },
+{ src: memory18, caption: "", rotate: 2, x: "38%", y: "62%", width: "23%", zBase: 18, scale: 0.85 },
+{ src: memory19, caption: "", rotate: -4, x: "71%", y: "64%", width: "22%", zBase: 19, scale: 0.85 },
+{ src: memory20, caption: "", rotate: 3, x: "3%", y: "77%", width: "24%", zBase: 20, scale: 0.85 },
+{ src: memory21, caption: "", rotate: -2, x: "27%", y: "76%", width: "21%", zBase: 21, scale: 0.85 },
+{ src: memory22, caption: "", rotate: 4, x: "54%", y: "78%", width: "23%", zBase: 22, scale: 0.85 },
+{ src: memory23, caption: "", rotate: -3, x: "76%", y: "77%", width: "20%", zBase: 23, scale: 0.85 }];
 
 
 const MemoryWall = () => {
@@ -184,7 +184,7 @@ const MemoryWall = () => {
           </div>) : (
 
         /* ── Desktop: Floating memory wall ── */
-        <div className="relative w-full" style={{ minHeight: "2700px" }}>
+        <div className="relative w-full" style={{ minHeight: "2300px" }}>
             {memories.map((mem, i) => {
             const pos = positions[i] || { x: 0, y: 0 };
             const isHovered = hoveredIndex === i;
