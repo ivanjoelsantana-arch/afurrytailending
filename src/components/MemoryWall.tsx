@@ -18,6 +18,9 @@ import memory13 from "@/assets/memory-13.avif";
 import memory14 from "@/assets/memory-14.avif";
 import memory15 from "@/assets/memory-15.jpeg";
 import memory16 from "@/assets/memory-16.avif";
+import memory17 from "@/assets/memory-17.jpeg";
+import memory18 from "@/assets/memory-18.jpeg";
+import memory19 from "@/assets/memory-19.jpeg";
 
 interface Memory {
   src: string;
