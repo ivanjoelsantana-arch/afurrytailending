@@ -137,15 +137,17 @@ function P({ children }: { children: React.ReactNode }) {
 
 function StoryPhoto({ src, alt }: { src: string; alt: string }) {
   return (
-    <motion.div
-      className="w-full my-4 rounded-xl overflow-hidden"
+    <motion.figure
+      className="w-3/4 md:w-2/3 mx-auto my-4"
       variants={fadeUp}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true }}
     >
-      <img src={src} alt={alt} className="w-full h-auto block" />
-    </motion.div>
+      <div className="rounded-xl overflow-hidden">
+        <img src={src} alt={alt} className="w-full h-auto block" />
+      </div>
+    </motion.figure>
   );
 }
 
