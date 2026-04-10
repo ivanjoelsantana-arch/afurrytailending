@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from "react";
+import { useState, useCallback } from "react";
 import { motion } from "framer-motion";
 import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -186,27 +186,23 @@ const MemoryWall = () => {
         /* ── Desktop: Floating memory wall ── */
         <div className="relative w-full" style={{ paddingBottom: "170%" }}>
             {memories.map((mem, i) => {
-            const pos = positions[i] || { x: 0, y: 0 };
             const isHovered = hoveredIndex === i;
             const glarePos = mousePos[i] || { x: 50, y: 50 };
 
             return (
               <motion.figure
                 key={i}
-                className="absolute cursor-grab active:cursor-grabbing select-none"
+                className="absolute cursor-default select-none"
                 style={{
                   left: mem.x,
                   top: mem.y,
                   width: mem.width,
                   zIndex: isHovered ? 50 : mem.zBase,
                   rotate: mem.rotate,
-                  x: pos.x,
-                  y: pos.y
                 }}
                 onMouseEnter={() => setHoveredIndex(i)}
                 onMouseLeave={() => setHoveredIndex(null)}
                 onMouseMove={(e) => handleMouseMove(e, i)}
-                onMouseDown={(e) => handleDragStart(e, i)}
                 initial={{ opacity: 0, scale: 0.85 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
