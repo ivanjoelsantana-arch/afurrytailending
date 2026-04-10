@@ -69,33 +69,6 @@ const MemoryWall = () => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [mousePos, setMousePos] = useState<Record<number, { x: number; y: number }>>({});
 
-  // Draggable state for desktop
-  const [positions, setPositions] = useState<Record<number, {x: number;y: number;}>>({});
-  const dragRef = useRef<{startX: number;startY: number;index: number;} | null>(null);
-
-  const handleDragStart = useCallback((e: React.MouseEvent, index: number) => {
-    const pos = positions[index] || { x: 0, y: 0 };
-    dragRef.current = { startX: e.clientX - pos.x, startY: e.clientY - pos.y, index };
-
-    const onMove = (ev: MouseEvent) => {
-      const drag = dragRef.current;
-      if (!drag) return;
-      setPositions((prev) => ({
-        ...prev,
-        [drag.index]: {
-          x: ev.clientX - drag.startX,
-          y: ev.clientY - drag.startY
-        }
-      }));
-    };
-    const onUp = () => {
-      dragRef.current = null;
-      window.removeEventListener("mousemove", onMove);
-      window.removeEventListener("mouseup", onUp);
-    };
-    window.addEventListener("mousemove", onMove);
-    window.addEventListener("mouseup", onUp);
-  }, [positions]);
 
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLElement>, index: number) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -193,7 +166,7 @@ const MemoryWall = () => {
             return (
               <motion.figure
                 key={i}
-                className="absolute cursor-grab active:cursor-grabbing select-none"
+                className="absolute cursor-default"
                 style={{
                   left: mem.x,
                   top: mem.y,
@@ -207,7 +180,7 @@ const MemoryWall = () => {
                 onMouseEnter={() => setHoveredIndex(i)}
                 onMouseLeave={() => setHoveredIndex(null)}
                 onMouseMove={(e) => handleMouseMove(e, i)}
-                onMouseDown={(e) => handleDragStart(e, i)}
+                
                 initial={{ opacity: 0, scale: 0.85 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
