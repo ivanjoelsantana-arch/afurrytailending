@@ -175,7 +175,7 @@ const MemoryWall = () => {
           </div>) : (
 
         /* ── Desktop: Floating memory wall ── */
-        <div className="relative w-full" style={{ paddingBottom: "130%" }}>
+        <div className="relative w-full" style={{ paddingBottom: "150%" }}>
             {memories.map((mem, i) => {
             const pos = positions[i] || { x: 0, y: 0 };
             const isHovered = hoveredIndex === i;
