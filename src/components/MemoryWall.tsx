@@ -48,7 +48,10 @@ const memories: Memory[] = [
 { src: memory11, caption: "Ky and her little human", rotate: -4, x: "3%", y: "62%", width: "23%", zBase: 13 },
 { src: memory12, caption: "BC road trip Summer 2024", rotate: 2, x: "28%", y: "64%", width: "22%", zBase: 14 },
 { src: memory10, caption: "the original pack", rotate: 3, x: "52%", y: "62%", width: "23%", zBase: 15 },
-{ src: memory16, caption: "old man oak <3", rotate: -3, x: "75%", y: "63%", width: "23%", zBase: 16 }];
+{ src: memory16, caption: "old man oak <3", rotate: -3, x: "75%", y: "63%", width: "23%", zBase: 16 },
+{ src: memory17, caption: "", rotate: 4, x: "5%", y: "82%", width: "24%", zBase: 17 },
+{ src: memory18, caption: "", rotate: -3, x: "38%", y: "84%", width: "23%", zBase: 18 },
+{ src: memory19, caption: "", rotate: 2, x: "70%", y: "83%", width: "22%", zBase: 19 }];
 
 
 const MemoryWall = () => {
