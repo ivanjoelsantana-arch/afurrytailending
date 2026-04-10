@@ -146,7 +146,7 @@ const MemoryWall = () => {
               style={{ background: "hsla(38, 40%, 75%, 0.7)", transform: `translateX(-50%) rotate(${mem.rotate > 0 ? 2 : -2}deg)` }} />
             
                 <div
-                  className="bg-card p-2 pb-0 rounded-sm"
+                  className="bg-card p-2 pb-2 rounded-sm"
                   style={{
                     boxShadow: `
                       0 1px 2px hsla(20, 15%, 15%, 0.08),
@@ -158,9 +158,7 @@ const MemoryWall = () => {
                   }}
                 >
                   <img src={mem.src} alt={mem.caption} className="w-full h-auto block rounded-sm" loading="lazy" />
-                  <div className="h-10 flex items-center justify-center px-1">
-                    <p className="text-center text-base font-bold text-muted-foreground italic leading-tight" style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}>{mem.caption}</p>
-                  </div>
+                  <p className="text-center text-base font-bold text-muted-foreground italic mt-2 mb-1 px-1" style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}>{mem.caption}</p>
                 </div>
               </motion.figure>
           )}
@@ -233,9 +231,7 @@ const MemoryWall = () => {
                       draggable={false}
                       loading="lazy"
                     />
-                    <div className="absolute bottom-0 left-0 right-0 h-10 flex items-center justify-center px-1 pointer-events-none">
-                      <p className="text-center text-sm md:text-base font-bold text-muted-foreground italic leading-tight" style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}>{mem.caption}</p>
-                    </div>
+                    <p className="text-center text-sm md:text-base font-bold text-muted-foreground italic mt-2 mb-1 px-1 pointer-events-none" style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}>{mem.caption}</p>
                     {/* Gloss / glare overlay */}
                     <div
                       className="absolute inset-0 pointer-events-none transition-opacity duration-200 rounded-sm"
