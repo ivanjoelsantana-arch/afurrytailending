@@ -30,22 +30,22 @@ interface Memory {
 }
 
 const memories: Memory[] = [
-{ src: memory01, caption: "Kylie & Jessie — day one", rotate: -3, x: "1%", y: "1%", width: "24%", zBase: 1 },
-{ src: memory02, caption: "Growing up together", rotate: -2, x: "26%", y: "0%", width: "23%", zBase: 2 },
-{ src: memory03, caption: "Oakley as a pup", rotate: 5, x: "51%", y: "2%", width: "22%", zBase: 3 },
-{ src: memory13, caption: "New memory", rotate: -4, x: "75%", y: "1%", width: "23%", zBase: 4 },
-{ src: memory04, caption: "Show ring days", rotate: 3, x: "3%", y: "22%", width: "24%", zBase: 5 },
-{ src: memory05, caption: "Helping in Jamaica", rotate: -5, x: "28%", y: "20%", width: "23%", zBase: 6 },
-{ src: memory09, caption: "Our beautiful facility", rotate: 2, x: "53%", y: "22%", width: "22%", zBase: 7 },
-{ src: memory14, caption: "New memory", rotate: 4, x: "76%", y: "21%", width: "22%", zBase: 8 },
-{ src: memory07, caption: "The 2020 move", rotate: -3, x: "1%", y: "42%", width: "23%", zBase: 9 },
-{ src: memory08, caption: "Brooks joins the family", rotate: 4, x: "26%", y: "40%", width: "22%", zBase: 10 },
-{ src: memory06, caption: "Negril clinic crew", rotate: -2, x: "50%", y: "42%", width: "24%", zBase: 11 },
-{ src: memory15, caption: "New memory", rotate: 3, x: "75%", y: "41%", width: "23%", zBase: 12 },
-{ src: memory11, caption: "New memory", rotate: -4, x: "3%", y: "62%", width: "23%", zBase: 13 },
-{ src: memory12, caption: "New memory", rotate: 2, x: "28%", y: "64%", width: "22%", zBase: 14 },
-{ src: memory10, caption: "Forever grateful ♥", rotate: 3, x: "52%", y: "62%", width: "23%", zBase: 15 },
-{ src: memory16, caption: "New memory", rotate: -3, x: "75%", y: "63%", width: "23%", zBase: 16 }];
+{ src: memory01, caption: "the day I met Oakley", rotate: -3, x: "1%", y: "1%", width: "24%", zBase: 1 },
+{ src: memory02, caption: "golden hour with my best boy", rotate: -2, x: "26%", y: "0%", width: "23%", zBase: 2 },
+{ src: memory03, caption: "me and my girl", rotate: 5, x: "51%", y: "2%", width: "22%", zBase: 3 },
+{ src: memory13, caption: "my forever cuddle girl", rotate: -4, x: "75%", y: "1%", width: "23%", zBase: 4 },
+{ src: memory04, caption: "new herding tested title", rotate: 3, x: "3%", y: "22%", width: "24%", zBase: 5 },
+{ src: memory05, caption: "Brooks and Ky", rotate: -5, x: "28%", y: "20%", width: "23%", zBase: 6 },
+{ src: memory09, caption: "dream team", rotate: 2, x: "53%", y: "22%", width: "22%", zBase: 7 },
+{ src: memory14, caption: "dog show days", rotate: 4, x: "76%", y: "21%", width: "22%", zBase: 8 },
+{ src: memory07, caption: "learning how to groom", rotate: -3, x: "1%", y: "42%", width: "23%", zBase: 9 },
+{ src: memory08, caption: "trying out kick sledding!", rotate: 4, x: "26%", y: "40%", width: "22%", zBase: 10 },
+{ src: memory06, caption: "hiking in BC with Oakley and friends", rotate: -2, x: "50%", y: "42%", width: "24%", zBase: 11 },
+{ src: memory15, caption: "always on adventures", rotate: 3, x: "75%", y: "41%", width: "23%", zBase: 12 },
+{ src: memory11, caption: "Ky and her little human", rotate: -4, x: "3%", y: "62%", width: "23%", zBase: 13 },
+{ src: memory12, caption: "BC road trip Summer 2024", rotate: 2, x: "28%", y: "64%", width: "22%", zBase: 14 },
+{ src: memory10, caption: "the original pack", rotate: 3, x: "52%", y: "62%", width: "23%", zBase: 15 },
+{ src: memory16, caption: "old man oak <3", rotate: -3, x: "75%", y: "63%", width: "23%", zBase: 16 }];
 
 
 const MemoryWall = () => {

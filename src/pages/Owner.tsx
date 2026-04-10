@@ -59,17 +59,17 @@ const Owner = () => (
         </motion.h2>
 
         <div className="space-y-6 font-body text-muted-foreground text-base md:text-lg leading-relaxed">
-          <P>I grew up dreaming of a life that involved working with animals. I took advantage of every opportunity to spend time with any and every dog I could. But it wasn't until the week that I was graduating high school (2009) that I got my very first dog, a little black "hippo" girl that I named Kylie. I learned a lot from her. She loved everyone, loved to adventure and explore, eat, dive for rocks, catch flies, bark and eat out of the garbage can.</P>
+          <P>I grew up dreaming of a life that involved working with animals. I took advantage of every opportunity to spend time with dogs. But it wasn't until the week that I was graduating high school (2009) that I got my very first dog, a little black Pug mix that I named Kylie. I learned a lot from her. She loved everyone, loved to adventure and explore, eat, dive for rocks, catch flies, bark and eat out of the garbage can.</P>
 
-          <P>When Kylie was a few years old I got a job as a Dog Daycare Attendant at a dog care facility in Winnipeg. It was right then and there that I jumped head-first into the world of dogs. This is also around the same time that I started looking to add another dog to our family.</P>
+          <P>When Kylie was a few years old I got a job as a Dog Daycare Attendant at a dog care facility in Winnipeg. It was right then and there that I jumped head-first into the world of dogs. This is also around the same time that I started looking to welcome another dog into my life.</P>
 
           <P>I worked as a Daycare Attendant / Sales Representative for a few months and then decided to give grooming a try. I started as a Bather/Prepper and very quickly moved up the ladder as a Finishing Groomer under the supervision and mentorship of some of Manitoba's top Master Groomers/Show Handlers.</P>
 
           <ScrapbookPhoto side="right" caption="Kylie — the one who started it all" src={scrapbook1} />
 
-          <P>May 2012, a little black and tan German Shepherd puppy joined the Lavallee family; we named him Oakley. He didn't know which way his ears were going or what his feet were doing, but he grew to be a very loyal friend who would do anything for me. He would chase a ball till his heart stopped, he'd swim to save my life, he loves to chase squirrels even though he'll never catch one, and he loves to be anywhere that I am—it doesn't matter what we're doing. With him came puppy classes, obedience classes, a Canine Good Neighbour certificate, and conformation shows.</P>
+          <P>May 2012, a little black and tan German Shepherd puppy joined the Lavallee family; we named him Oakley. He didn't know which way his ears were going or what his feet were doing, but he grew to be a very loyal friend who would follow me anywhere and do anything with me. He would chase a ball till his heart stopped, he loved to wade in the water at our cabin, he loved to chase squirrels even though he could never catch one and he loved snacks.</P>
 
-          <P>Every step led us to a new adventure and an opportunity to grow and meet new people. Over the years I have trained in/competed in competitive obedience, agility, herding, conformation, dock diving, rally obedience, trick training, and achieved CGN titles and successfully trained a St. John Ambulance Therapy Dog.</P>
+          <P>Every step led us to a new adventure and an opportunity to grow and meet new people. Over the years I have trained in/competed in agility, herding, conformation, dock diving, rally obedience, trick training, and achieved CGN titles and successfully trained a St. John Ambulance Therapy Dog.</P>
 
           <ScrapbookPhoto side="left" caption="Dock diving with Oakley" src={scrapbook2} />
 
@@ -85,9 +85,13 @@ const Owner = () => (
 
           <ScrapbookPhoto side="left" caption="Our 2,500 sqft facility — home sweet home" src={scrapbook4} />
 
-          <P>My first love Kylie passed unexpectedly February 10th, 2021. I waited what seemed like a lifetime for her. Then I was blessed to spend a lifetime with her. She fought battles for us before; I wasn't going to ask her to fight this one. She was by my side every step of my adult life for almost 12 years. She was without a doubt one of the best blessings I have been given in my lifetime and I will spend the rest of my life honoring you and your legacy.</P>
+          <P>My first love Kylie passed unexpectedly February 10th, 2021. I waited for what seemed like a lifetime for her, then I was blessed to spend a lifetime with her. She fought battles for us before; I wasn't going to ask her to fight this one. She was by my side every step of my adult life for almost 12 years. She was without a doubt one of the best blessings I have been given in my lifetime and I will spend the rest of my life honoring her and her legacy.</P>
 
-          <P>Oakley will turn 13 years old May 2025 and I count my blessings every day that he's still a part of mine and Brooks' life. He still loves coming to work to be with me, trips to the lake, spending summer days in the backyard, eating snacks, and very, very deep sleeps.</P>
+          <P>Oakley passed peacefully in my arms August 29th 2025. His last few years with us were a gift that we didn't take for granted. We road tripped all the way to Lumby BC late summer 2024 with my best friend and his best friend. We camped in a tent on a creek bed surrounded by mountains and fresh air. I have 13 years of friendship and memories to be thankful for. Losing you was earth shattering but it's impossible not to find joy in remembering such a beautifully lived life.</P>
+
+          <P>Oak & Ky sent us a gift from the stars. His name is Banks. He joined our family in October 2026. He is a solid black German Shepherd dog with a little white patch on his chest (like Kylie). I admired him from afar over the summer months but my days and nights were spent committed to my old man Oak. A while after Oakley's passing I messaged Banks' breeder asking her to keep me in mind for the future when she had more puppies. Who would have ever guessed that the little black male that I was watching all summer was still waiting for me. When I went to go meet him it was undeniable that Oak & Ky had sent him to me. He was beautiful, he was calm, when you looked into his eyes you saw an old soul but he was also super super silly. He is exactly what my heart needed.</P>
+
+          <P>Banks will turn a year old on May 1 2026. We just attended our first dog show in Winnipeg Easter weekend where Banks picked up his first 2 points towards his Canadian Championship. I hope for him to compete in Sprinter Trials in May with my son. And over the next few months we'll be trying out Barn Hunt, Herding and teaching him to love the water in hopes of attempting Dock Diving in the future. It's been a long time since I have been active in dog sports and I am very excited for what the future holds for team Banks. I am also hoping that our clients/friends will join us along the way with their dogs!</P>
 
           <motion.p
             className="text-center text-foreground font-display text-xl md:text-2xl italic pt-6"
