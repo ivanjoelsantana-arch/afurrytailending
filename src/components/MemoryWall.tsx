@@ -149,7 +149,7 @@ const MemoryWall = () => {
                 >
                   <img src={mem.src} alt={mem.caption} className="w-full h-auto block rounded-sm" loading="lazy" />
                   <div className="flex items-center justify-center py-3 px-1">
-                    <p className="text-center text-base font-bold text-muted-foreground italic" style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}>{mem.caption}</p>
+                    <p className="text-center text-base font-normal text-muted-foreground italic" style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}>{mem.caption}</p>
                   </div>
                 </div>
               </motion.figure>
@@ -225,7 +225,7 @@ const MemoryWall = () => {
                       loading="lazy"
                     />
                     <div className="flex items-center justify-center py-3 px-1 pointer-events-none">
-                      <p className="text-center text-sm md:text-base font-bold text-muted-foreground italic" style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}>{mem.caption}</p>
+                      <p className="text-center text-sm md:text-base font-normal text-muted-foreground italic" style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}>{mem.caption}</p>
                     </div>
                     {/* Gloss / glare overlay */}
                     <div
