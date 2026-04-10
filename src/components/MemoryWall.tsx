@@ -55,13 +55,13 @@ const memories: Memory[] = [
 { src: memory12, caption: "BC road trip Summer 2024", rotate: -4, x: "28%", y: "48%", width: "22%", zBase: 14, scale: 0.85 },
 { src: memory10, caption: "the original pack", rotate: 3, x: "52%", y: "50%", width: "23%", zBase: 15, scale: 0.85 },
 { src: memory16, caption: "old man oak <3", rotate: -2, x: "75%", y: "49%", width: "23%", zBase: 16, scale: 0.85 },
-{ src: memory17, caption: "", rotate: -3, x: "3%", y: "66%", width: "24%", zBase: 17, scale: 0.85 },
+{ src: memory17, caption: "", rotate: -3, x: "3%", y: "65%", width: "24%", zBase: 17, scale: 0.85 },
 { src: memory18, caption: "", rotate: 2, x: "38%", y: "64%", width: "23%", zBase: 18, scale: 0.85 },
 { src: memory19, caption: "", rotate: -4, x: "71%", y: "66%", width: "22%", zBase: 19, scale: 0.85 },
-{ src: memory20, caption: "", rotate: 3, x: "3%", y: "81%", width: "24%", zBase: 20, scale: 0.85 },
-{ src: memory21, caption: "", rotate: -2, x: "27%", y: "79%", width: "21%", zBase: 21, scale: 0.85 },
-{ src: memory22, caption: "", rotate: 4, x: "54%", y: "81%", width: "23%", zBase: 22, scale: 0.85 },
-{ src: memory23, caption: "", rotate: -3, x: "76%", y: "80%", width: "20%", zBase: 23, scale: 0.85 }];
+{ src: memory20, caption: "", rotate: 3, x: "3%", y: "79%", width: "24%", zBase: 20, scale: 0.85 },
+{ src: memory21, caption: "", rotate: -2, x: "27%", y: "77%", width: "21%", zBase: 21, scale: 0.85 },
+{ src: memory22, caption: "", rotate: 4, x: "54%", y: "79%", width: "23%", zBase: 22, scale: 0.85 },
+{ src: memory23, caption: "", rotate: -3, x: "76%", y: "78%", width: "20%", zBase: 23, scale: 0.85 }];
 
 
 const MemoryWall = () => {
