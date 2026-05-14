@@ -250,7 +250,9 @@ const LogisticsPricingSection = () => (
           transition={{ duration: 0.6, delay: 0.2 }}
         >
           <a
-            href="#check-availability"
+            href="https://afurrytailending.portal.gingrapp.com/public/login"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-10 py-4 rounded-lg bg-primary text-primary-foreground font-bold text-lg tracking-wide hover:bg-primary/90 transition-all shadow-warm hover:shadow-xl hover:-translate-y-0.5"
           >
             <Smartphone className="w-5 h-5" />
