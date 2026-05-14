@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import logo from "@/assets/logo-new.png";
 
-const CTA_URL = "#check-availability";
+const CTA_URL = "https://afurrytailending.portal.gingrapp.com/public/login";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
