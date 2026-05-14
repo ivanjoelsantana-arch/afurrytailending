@@ -12,6 +12,7 @@ const Navbar = () => {
     { label: "Grooming", href: "/services" },
     { label: "Daycare", href: "/daycare" },
     { label: "Boarding", href: "/boarding" },
+    { label: "Shop", href: "/shop" },
     { label: "Contact", href: "#contact" },
   ];
 

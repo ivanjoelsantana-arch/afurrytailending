@@ -8,6 +8,7 @@ import Services from "./pages/Services.tsx";
 import Daycare from "./pages/Daycare.tsx";
 import Boarding from "./pages/Boarding.tsx";
 import Owner from "./pages/Owner.tsx";
+import Shop from "./pages/Shop.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -24,6 +25,7 @@ const App = () => (
           <Route path="/daycare" element={<Daycare />} />
           <Route path="/boarding" element={<Boarding />} />
           <Route path="/owner" element={<Owner />} />
+          <Route path="/shop" element={<Shop />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
