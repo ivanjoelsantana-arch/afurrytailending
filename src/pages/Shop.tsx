@@ -25,12 +25,24 @@ const Shop = () => (
     {/* HERO */}
     <section className="relative min-h-[70vh] flex items-center justify-center mt-14">
       <img src={shopHero} alt="A Furry Tail Ending shop interior" className="absolute inset-0 w-full h-full object-cover" />
-      <div className="absolute inset-0 bg-black/30" />
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse at center, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.55) 45%, rgba(0,0,0,0.35) 100%)",
+        }}
+      />
       <div className="relative z-10 text-center px-4 max-w-4xl mx-auto py-24">
-        <h1 className="font-display text-4xl md:text-6xl lg:text-7xl text-cream leading-tight mb-6">
+        <h1
+          className="font-display text-4xl md:text-6xl lg:text-7xl text-cream leading-tight mb-6"
+          style={{ textShadow: "0px 2px 8px rgba(0,0,0,0.5)" }}
+        >
           Wait — you didn't know we <span className="italic font-medium">sell this?</span>
         </h1>
-        <p className="text-cream/90 font-body text-lg md:text-xl max-w-2xl mx-auto">
+        <p
+          className="text-cream/90 font-body text-lg md:text-xl max-w-2xl mx-auto"
+          style={{ textShadow: "0px 2px 8px rgba(0,0,0,0.5)" }}
+        >
           Premium dog food, treats, toys, and everything in between. Hand-picked by Jessie. Stocked on our shelves. Ready when you are.
         </p>
       </div>
