@@ -55,6 +55,8 @@ const HeroSection = () =>
 
       <motion.a
       href={CTA_URL}
+      target="_blank"
+      rel="noopener noreferrer"
       className="inline-block px-10 py-4 rounded-lg bg-primary text-primary-foreground font-bold text-lg tracking-wide hover:bg-primary/90 transition-all shadow-warm hover:shadow-xl hover:-translate-y-0.5"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
