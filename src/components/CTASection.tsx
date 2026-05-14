@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 
-const CTA_URL = "#check-availability";
+const CTA_URL = "https://afurrytailending.portal.gingrapp.com/public/login";
 
 const CTASection = () => (
   <section id="check-availability" className="py-10 md:py-14 bg-primary relative overflow-hidden">
