@@ -11,7 +11,7 @@ import PersonalizedCareSection from "@/components/boarding/PersonalizedCareSecti
 import SanctuaryGallery from "@/components/boarding/SanctuaryGallery";
 import LogisticsPricingSection from "@/components/boarding/LogisticsPricingSection";
 
-const GINGR_URL = "#check-availability";
+const GINGR_URL = "https://afurrytailending.portal.gingrapp.com/public/login";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
