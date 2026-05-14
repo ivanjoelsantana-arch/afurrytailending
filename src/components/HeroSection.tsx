@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import heroImg from "@/assets/hero-dogs-new.jpg";
 import logo from "@/assets/logo-new.png";
 
-const CTA_URL = "#check-availability";
+const CTA_URL = "https://afurrytailending.portal.gingrapp.com/public/login";
 
 const HeroSection = () =>
 <section className="relative min-h-screen flex flex-col overflow-hidden my-[54px]">
