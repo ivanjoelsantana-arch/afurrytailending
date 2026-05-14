@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import logo from "@/assets/logo-new.png";
 
-const CTA_URL = "#check-availability";
+const CTA_URL = "https://afurrytailending.portal.gingrapp.com/public/login";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
@@ -35,6 +35,8 @@ const Navbar = () => {
           ))}
           <a
             href={CTA_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="ml-2 px-6 py-2.5 rounded-lg bg-primary text-primary-foreground font-bold text-sm tracking-wide hover:bg-primary/90 transition-colors shadow-warm"
           >
             Check Availability
@@ -62,6 +64,8 @@ const Navbar = () => {
           ))}
           <a
             href={CTA_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={() => setOpen(false)}
             className="block text-center px-6 py-2.5 rounded-lg bg-primary text-primary-foreground font-bold text-sm"
           >

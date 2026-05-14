@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import heroImg from "@/assets/hero-dogs-new.jpg";
 import logo from "@/assets/logo-new.png";
 
-const CTA_URL = "#check-availability";
+const CTA_URL = "https://afurrytailending.portal.gingrapp.com/public/login";
 
 const HeroSection = () =>
 <section className="relative min-h-screen flex flex-col overflow-hidden my-[54px]">
@@ -55,6 +55,8 @@ const HeroSection = () =>
 
       <motion.a
       href={CTA_URL}
+      target="_blank"
+      rel="noopener noreferrer"
       className="inline-block px-10 py-4 rounded-lg bg-primary text-primary-foreground font-bold text-lg tracking-wide hover:bg-primary/90 transition-all shadow-warm hover:shadow-xl hover:-translate-y-0.5"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}

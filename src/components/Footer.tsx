@@ -26,7 +26,9 @@ const Footer = () =>
               </a>
           )}
             <a
-            href="#check-availability"
+            href="https://afurrytailending.portal.gingrapp.com/public/login"
+            target="_blank"
+            rel="noopener noreferrer"
             className="block text-cream/60 hover:text-cream text-sm transition-colors">
             
               Check Availability

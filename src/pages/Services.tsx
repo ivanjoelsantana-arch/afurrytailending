@@ -337,7 +337,7 @@ const Services = () =>
               <Phone className="w-5 h-5" />
               204-304-9229
             </a>
-            <a href="#check-availability" className="inline-flex items-center gap-2 px-10 py-4 rounded-lg border-2 border-primary-foreground/30 text-primary-foreground font-bold text-lg tracking-wide hover:bg-primary-foreground/10 transition-all">
+            <a href="https://afurrytailending.portal.gingrapp.com/public/login" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-10 py-4 rounded-lg border-2 border-primary-foreground/30 text-primary-foreground font-bold text-lg tracking-wide hover:bg-primary-foreground/10 transition-all">
             
               Client Portal
               <ChevronRight className="w-5 h-5" />

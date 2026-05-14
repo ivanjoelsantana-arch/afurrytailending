@@ -48,7 +48,7 @@ import ff12 from "@/assets/freedom-friday-12.jpg";
 import adventureWalkThumb from "@/assets/adventure-walk-thumb.png";
 import { AnimatePresence } from "framer-motion";
 
-const GINGR_URL = "#check-availability";
+const GINGR_URL = "https://afurrytailending.portal.gingrapp.com/public/login";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -302,6 +302,8 @@ const Daycare = () => {
         </motion.p>
         <motion.a
           href={GINGR_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           className="inline-block px-10 py-4 rounded-lg bg-primary text-primary-foreground font-bold text-lg tracking-wide hover:bg-primary/90 transition-all shadow-warm hover:shadow-xl hover:-translate-y-0.5"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -1027,6 +1029,8 @@ const Daycare = () => {
             </a>
             <a
               href={GINGR_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-10 py-4 rounded-lg border-2 border-primary-foreground/30 text-primary-foreground font-bold text-lg tracking-wide hover:bg-primary-foreground/10 transition-all"
             >
               Book Evaluation

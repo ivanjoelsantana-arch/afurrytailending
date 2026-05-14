@@ -85,7 +85,7 @@ const ServicesSection = () => {
                   <span
                     className="text-primary font-bold text-sm tracking-wide hover:text-primary/80 transition-colors"
                   >
-                    {isInteractive ? "Learn More →" : "Book Now →"}
+                    {isInteractive ? "Learn More →" : "Book Appointment →"}
                   </span>
                 </div>
               </motion.div>

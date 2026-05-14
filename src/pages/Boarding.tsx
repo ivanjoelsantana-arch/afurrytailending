@@ -11,7 +11,7 @@ import PersonalizedCareSection from "@/components/boarding/PersonalizedCareSecti
 import SanctuaryGallery from "@/components/boarding/SanctuaryGallery";
 import LogisticsPricingSection from "@/components/boarding/LogisticsPricingSection";
 
-const GINGR_URL = "#check-availability";
+const GINGR_URL = "https://afurrytailending.portal.gingrapp.com/public/login";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -85,6 +85,8 @@ const Boarding = () => (
         </motion.p>
         <motion.a
           href={GINGR_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           className="inline-block px-10 py-4 rounded-lg bg-primary text-primary-foreground font-bold text-lg tracking-wide hover:bg-primary/90 transition-all shadow-warm hover:shadow-xl hover:-translate-y-0.5"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}

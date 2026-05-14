@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 
-const CTA_URL = "#check-availability";
+const CTA_URL = "https://afurrytailending.portal.gingrapp.com/public/login";
 
 const CTASection = () => (
   <section id="check-availability" className="py-10 md:py-14 bg-primary relative overflow-hidden">
@@ -26,6 +26,8 @@ const CTASection = () => (
         </p>
         <a
           href={CTA_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           className="inline-block px-12 py-4 rounded-lg bg-primary-foreground text-primary font-bold text-lg tracking-wide hover:bg-primary-foreground/90 transition-all shadow-xl hover:shadow-2xl hover:-translate-y-0.5"
         >
           Check Availability
