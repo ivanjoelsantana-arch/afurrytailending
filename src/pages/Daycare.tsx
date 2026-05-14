@@ -48,7 +48,7 @@ import ff12 from "@/assets/freedom-friday-12.jpg";
 import adventureWalkThumb from "@/assets/adventure-walk-thumb.png";
 import { AnimatePresence } from "framer-motion";
 
-const GINGR_URL = "#check-availability";
+const GINGR_URL = "https://afurrytailending.portal.gingrapp.com/public/login";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
