@@ -327,7 +327,9 @@ const LogisticsPricingSection = () => (
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
             <a
-              href="#check-availability"
+              href="https://afurrytailending.portal.gingrapp.com/public/login"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-10 py-4 rounded-lg bg-primary-foreground text-primary font-bold text-lg tracking-wide hover:bg-primary-foreground/90 transition-all shadow-xl hover:shadow-2xl hover:-translate-y-0.5"
             >
               <Smartphone className="w-5 h-5" />
