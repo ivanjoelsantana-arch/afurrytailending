@@ -1029,6 +1029,8 @@ const Daycare = () => {
             </a>
             <a
               href={GINGR_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-10 py-4 rounded-lg border-2 border-primary-foreground/30 text-primary-foreground font-bold text-lg tracking-wide hover:bg-primary-foreground/10 transition-all"
             >
               Book Evaluation
