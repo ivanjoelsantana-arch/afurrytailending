@@ -242,8 +242,8 @@ const Shop = () => (
               name: "Goat Milk",
               icon: (
                 <svg viewBox="0 0 48 48" className="w-12 h-12 mx-auto" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M24 6c-2 4-2 7 0 9s2 5 0 9-2 7 0 10 2 5 0 8" />
-                  <ellipse cx="24" cy="36" rx="6" ry="3" />
+                  <path d="M20 6h8v6l3 4v24a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V16l3-4z" />
+                  <line x1="17" y1="22" x2="31" y2="22" />
                 </svg>
               ),
             },
