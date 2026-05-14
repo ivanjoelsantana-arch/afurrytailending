@@ -190,7 +190,7 @@ const Shop = () => (
     <PawDivider />
 
     {/* PULL QUOTE */}
-    <section className="py-32 md:py-40 bg-charcoal">
+    <section className="py-10 md:py-[60px] bg-charcoal">
       <div className="container mx-auto px-4 text-center max-w-4xl">
         <p className="font-display italic text-cream text-3xl md:text-5xl lg:text-6xl leading-tight">
           "If we wouldn't feed it to our own dogs, we won't sell it to yours."
