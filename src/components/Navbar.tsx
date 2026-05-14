@@ -35,6 +35,8 @@ const Navbar = () => {
           ))}
           <a
             href={CTA_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="ml-2 px-6 py-2.5 rounded-lg bg-primary text-primary-foreground font-bold text-sm tracking-wide hover:bg-primary/90 transition-colors shadow-warm"
           >
             Check Availability
