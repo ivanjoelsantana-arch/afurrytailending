@@ -107,6 +107,25 @@ const subscriptions = [
   { days: 20, price: "$400", perDay: "$20" },
 ];
 
+/* ── Daycare Videos ── */
+const daycareVideos = [
+  {
+    src: "/videos/daycare-playpark.mp4",
+    poster: "/videos/daycare-playpark-poster.jpg",
+    label: "Our 6,000 sqft Play Park",
+  },
+  {
+    src: "/videos/daycare-yard.mp4",
+    poster: "/videos/daycare-yard-poster.jpg",
+    label: "Group Play, Supervised",
+  },
+  {
+    src: "/videos/daycare-field.mp4",
+    poster: "/videos/daycare-field-poster.jpg",
+    label: "Adventure Romps",
+  },
+];
+
 /* ── Freedom Friday Photos ── */
 const freedomFridayPhotos = [
   ff1, ff2, ff3, ff4, ff5, ff6, ff7, ff8, ff9, ff10, ff11, ff12,
@@ -314,6 +333,56 @@ const Daycare = () => {
       </div>
 
       <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent" />
+    </section>
+
+    {/* ═══════════ VIDEO SHOWCASE ═══════════ */}
+    <section className="py-10 md:py-14">
+      <div className="container mx-auto px-4">
+        <motion.div
+          className="text-center max-w-3xl mx-auto mb-8"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
+          <p className="text-primary font-bold text-sm tracking-widest uppercase mb-3">
+            See It For Yourself
+          </p>
+          <h2 className="font-display text-3xl md:text-5xl text-foreground">
+            A Day at <span className="italic">Daycare</span>
+          </h2>
+        </motion.div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
+          {daycareVideos.map((v, i) => (
+            <motion.figure
+              key={v.src}
+              className="rounded-2xl overflow-hidden shadow-card border border-border bg-card"
+              custom={i}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeUp}
+            >
+              <div className="aspect-[9/16] overflow-hidden">
+                <video
+                  src={v.src}
+                  poster={v.poster}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <figcaption className="py-3 px-4 text-center text-sm font-bold text-foreground">
+                {v.label}
+              </figcaption>
+            </motion.figure>
+          ))}
+        </div>
+      </div>
     </section>
 
     {/* ═══════════ BENEFITS ═══════════ */}
