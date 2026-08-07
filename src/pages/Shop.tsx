@@ -12,14 +12,6 @@ const rawBrands = [
     rotate: "-rotate-1",
   },
   {
-    name: "Bold by Nature",
-    tag: "Single-protein recipes, simple ingredients",
-    bg: "bg-[hsl(80_20%_30%)]",
-    text: "text-cream",
-    tagText: "text-cream/80",
-    rotate: "rotate-1",
-  },
-  {
     name: "Back 2 Raw",
     tag: "Locally sourced Canadian proteins",
     bg: "bg-[hsl(30_18%_55%)]",
@@ -211,7 +203,7 @@ const Shop = () => (
             For dogs thriving on a raw diet — or pet parents ready to make the switch.
           </p>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {rawBrands.map((b) => (
             <div
               key={b.name}
