@@ -55,9 +55,20 @@ const Footer = () =>
         </div>
       </div>
 
-      <div className="mt-12 pt-8 border-t border-cream/10 text-center">
+      <div className="mt-12 pt-8 border-t border-cream/10 text-center space-y-2">
         <p className="text-cream/40 text-xs">
           © {new Date().getFullYear()} A Furry Tail Ending. All rights reserved.
+        </p>
+        <p className="text-cream/30 text-xs tracking-wide">
+          Designed by{" "}
+          <a
+            href="https://valleydigital.co"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-cream/50 hover:text-cream underline underline-offset-4 decoration-cream/20 hover:decoration-cream/50 transition-colors">
+
+            Valley Digital Co.
+          </a>
         </p>
       </div>
     </div>
