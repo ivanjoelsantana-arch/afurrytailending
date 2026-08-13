@@ -1,3 +1,4 @@
+import { Phone } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import shopHero from "@/assets/shop-interior.jpg";
@@ -335,18 +336,13 @@ const Shop = () => (
         <p className="text-muted-foreground text-lg leading-relaxed mb-10 max-w-2xl mx-auto">
           No appointment needed. No pressure. Drop in during open hours, ask Jessie anything, and bring your dog if you'd like. We'll have the kettle on.
         </p>
-        <div className="flex flex-col sm:flex-row gap-6 justify-center">
+        <div className="flex justify-center">
           <a
-            href="#contact"
-            className="inline-block px-12 py-4 rounded-lg bg-primary text-primary-foreground font-bold text-lg tracking-wide hover:bg-primary/90 transition-all shadow-xl hover:shadow-2xl hover:-translate-y-0.5"
+            href="tel:2043049229"
+            className="inline-flex items-center gap-2 px-12 py-4 rounded-lg bg-primary text-primary-foreground font-bold text-lg tracking-wide hover:bg-primary/90 transition-all shadow-xl hover:shadow-2xl hover:-translate-y-0.5"
           >
-            Visit Us
-          </a>
-          <a
-            href="#contact"
-            className="inline-block px-12 py-4 rounded-lg border-2 border-primary text-primary font-bold text-lg tracking-wide hover:bg-primary/10 transition-all"
-          >
-            Message Jessie
+            <Phone className="w-5 h-5" />
+            (204) 304-9229
           </a>
         </div>
       </div>
