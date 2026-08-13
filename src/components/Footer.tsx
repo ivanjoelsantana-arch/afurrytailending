@@ -39,14 +39,20 @@ const Footer = () =>
         <div>
           <h4 className="font-display text-lg text-cream mb-4">Get in Touch</h4>
           <div className="space-y-3">
-            <div className="flex items-center gap-3 text-cream/60 text-sm">
-              <Phone size={16} />
+            <a
+            href="tel:2043049229"
+            className="flex items-center gap-3 text-cream/60 hover:text-cream text-sm transition-colors">
+
+              <Phone size={16} className="shrink-0" />
               <span>(204) 304-9229</span>
-            </div>
-            <div className="flex items-center gap-3 text-cream/60 text-sm">
-              <Mail size={16} />
+            </a>
+            <a
+            href="mailto:afurrytailending@gmail.com"
+            className="flex items-center gap-3 text-cream/60 hover:text-cream text-sm transition-colors break-all">
+
+              <Mail size={16} className="shrink-0" />
               <span>afurrytailending@gmail.com</span>
-            </div>
+            </a>
             <div className="flex items-center gap-3 text-cream/60 text-sm">
               <MapPin size={16} />
               <span>515 2nd St. NE, Altona, MB       </span>
