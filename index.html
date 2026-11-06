@@ -26,12 +26,29 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lato:wght@300;400;700&display=swap" />
-  <link rel="preload" as="image" href="/brand/loader-logo.webp" fetchpriority="high" />
+  <script>
+    /* The intro only plays on the homepage. Decided here, before first paint, so other pages never flash it */
+    (function () {
+      var docEl = document.documentElement;
+      if (location.pathname === "/") {
+        var logo = document.createElement("link");
+        logo.rel = "preload";
+        logo.as = "image";
+        logo.href = "/brand/loader-logo.webp";
+        logo.fetchPriority = "high";
+        document.head.appendChild(logo);
+      } else {
+        docEl.classList.remove("aft-lock");
+        docEl.classList.add("aft-skip");
+      }
+    })();
+  </script>
 
   <style>
     /* ───────── Intro loader — "Once upon a time…" ───────── */
     html.aft-lock, html.aft-lock body { overflow: hidden; }
     html.aft-lock { scrollbar-gutter: stable; }
+    html.aft-skip #aft-loader { display: none; }
 
     #aft-loader {
       --ivory-0: #fffdf8;
@@ -269,7 +286,7 @@
           <div class="aft-motes"></div>
           <p class="aft-once" data-text="Once upon a time…"></p>
           <div class="aft-logo">
-            <img src="/brand/loader-logo.webp" alt="" width="680" height="410" fetchpriority="high" />
+            <img alt="" width="680" height="410" fetchpriority="high" />
             <svg class="aft-sheen" viewBox="0 0 680 410" preserveAspectRatio="none">
               <defs>
                 <linearGradient id="aft-sheen-light" x1="0" x2="1" y1="0" y2="0">
@@ -278,7 +295,7 @@
                   <stop offset="1" stop-color="#fff" stop-opacity="0" />
                 </linearGradient>
                 <mask id="aft-sheen-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="680" height="410" style="mask-type: alpha">
-                  <image href="/brand/loader-logo.webp" width="680" height="410" />
+                  <image width="680" height="410" />
                 </mask>
               </defs>
               <g mask="url(#aft-sheen-mask)">
@@ -299,6 +316,11 @@
         var root = document.getElementById("aft-loader");
         if (!root) return;
         var docEl = document.documentElement;
+        if (docEl.classList.contains("aft-skip")) return void root.remove();
+
+        root.querySelector(".aft-logo img").src = "/brand/loader-logo.webp";
+        root.querySelector(".aft-sheen image").setAttribute("href", "/brand/loader-logo.webp");
+
         var introParam = new URLSearchParams(location.search).get("intro");
         var hold = introParam === "hold";
 

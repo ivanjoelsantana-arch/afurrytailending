@@ -8,7 +8,7 @@ const Footer = () =>
         <div>
           <img src={logo} alt="A Furry Tail Ending" className="h-20 w-auto mb-4 brightness-110" />
           <p className="text-cream/60 text-sm leading-relaxed max-w-xs">
-            Where every dog is treated like royalty. Premium daycare, boarding,
+            Where every dog is treated like our own. Premium daycare, boarding,
             and grooming services.
           </p>
         </div>
